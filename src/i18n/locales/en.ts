@@ -304,6 +304,10 @@ const ENLocale: I18nStrings = {
   "hero.trustedBy": "Built to work with leading AI & edge ecosystems",
   "pricing.guarantee":
     "All plans include 24/7 support and a 14-day money-back guarantee.",
+  "themeSwitcher.label": "Theme",
+  "themeSwitcher.light": "Light theme",
+  "themeSwitcher.system": "System theme",
+  "themeSwitcher.dark": "Dark theme",
 };
 
 export default ENLocale;

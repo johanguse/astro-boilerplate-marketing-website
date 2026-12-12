@@ -1,0 +1,112 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { GetStaticPaths } from "astro";
+import { SITE } from "@/config";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
+import LegalLayout from "@/layouts/LegalLayout.astro";
+
+export const prerender = true;
+
+export const getStaticPaths = (async () =>
+  SUPPORTED_LOCALES.map((locale) => ({
+    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
+  }))) satisfies GetStaticPaths;
+
+const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const lastUpdated = "April 12, 2026";
+const privacyHref = getRelativeLocaleUrl(locale, "/legal/privacy");
+const dpaHref = getRelativeLocaleUrl(locale, "/legal/dpa");
+const gdprHref = getRelativeLocaleUrl(locale, "/legal/gdpr");
+---
+
+<LegalLayout
+  title="Cookie Policy"
+  description="How we use essential, analytics, and marketing cookies and how to manage your consent."
+  lastUpdated={lastUpdated}
+>
+  <h2>1. Overview</h2>
+  <p>
+    This Cookie Policy explains how {SITE.author} ("we," "our," or "us") uses
+    cookies and local browser storage on {SITE.siteName}. Non-essential
+    analytics and marketing cookies remain disabled by default until you give
+    explicit consent.
+  </p>
+
+  <h2>2. Manage Your Preferences</h2>
+  <p>
+    You can review, update, or withdraw your cookie preferences at any time by
+    opening{" "}
+    <button
+      type="button"
+      data-cc="show-preferencesModal"
+      class="cursor-pointer font-medium underline underline-offset-2"
+    >
+      Cookie Preferences
+    </button>
+    .
+  </p>
+
+  <h2>3. Cookies We Use</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Cookie / Storage Key</th>
+        <th>Purpose</th>
+        <th>Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Strictly Necessary</td>
+        <td><code>cc_cookie</code></td>
+        <td>Stores your cookie consent choices across pages.</td>
+        <td>12 months</td>
+      </tr>
+      <tr>
+        <td>Preferences</td>
+        <td><code>theme</code> (localStorage)</td>
+        <td>Remembers your Light, Dark, or System color theme preference.</td>
+        <td>Persistent</td>
+      </tr>
+      <tr>
+        <td>Analytics (Opt-in)</td>
+        <td><code>_ga</code>, <code>_gid</code>, <code>ph_*</code></td>
+        <td>
+          Aggregated traffic and product usage analytics via Google Tag Manager
+          and PostHog (loaded only after consent).
+        </td>
+        <td>Up to 12 months</td>
+      </tr>
+      <tr>
+        <td>Marketing (Opt-in)</td>
+        <td><code>_fbp</code>, <code>_gcl_*</code></td>
+        <td>
+          Campaign attribution and conversion measurement (loaded only after
+          consent).
+        </td>
+        <td>Up to 90 days</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Browser Controls &amp; Global Privacy Control</h2>
+  <p>
+    Most browsers allow you to block or delete cookies in their privacy
+    settings. Blocking strictly necessary storage may affect theme persistence
+    or security verification (Cloudflare Turnstile).
+  </p>
+
+  <h2>5. Related Policies</h2>
+  <ul>
+    <li>
+      <a href={privacyHref}>Privacy Policy</a>
+    </li>
+    <li>
+      <a href={gdprHref}>GDPR Compliance</a>
+    </li>
+    <li>
+      <a href={dpaHref}>Data Processing Addendum (DPA)</a>
+    </li>
+  </ul>
+</LegalLayout>

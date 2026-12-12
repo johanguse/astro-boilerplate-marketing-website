@@ -309,6 +309,10 @@ const FRLocale: I18nStrings = {
   "hero.trustedBy": "Conçu pour les principaux écosystèmes IA et edge",
   "pricing.guarantee":
     "Tous les plans incluent un support 24/7 et une garantie satisfait ou remboursé de 14 jours.",
+  "themeSwitcher.label": "Thème",
+  "themeSwitcher.light": "Thème clair",
+  "themeSwitcher.system": "Thème système",
+  "themeSwitcher.dark": "Thème sombre",
 };
 
 export default FRLocale;

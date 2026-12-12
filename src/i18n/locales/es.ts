@@ -310,6 +310,10 @@ const ESLocale: I18nStrings = {
     "Diseñado para integrarse con los ecosistemas líderes de IA y edge",
   "pricing.guarantee":
     "Todos los planes incluyen soporte 24/7 y garantía de devolución de 14 días.",
+  "themeSwitcher.label": "Tema",
+  "themeSwitcher.light": "Tema claro",
+  "themeSwitcher.system": "Tema del sistema",
+  "themeSwitcher.dark": "Tema oscuro",
 };
 
 export default ESLocale;

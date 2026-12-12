@@ -1,6 +1,10 @@
 ---
 import { Globe } from "lucide-react";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
+import {
+  DEFAULT_LOCALE,
+  type LocaleKey,
+  SUPPORTED_LOCALES,
+} from "@/i18n/config";
 import {
   getLocaleInfo,
   getRelativeLocalePath,
@@ -8,6 +12,13 @@ import {
   translateFor,
 } from "@/i18n/utils";
 
+interface Props {
+  placement?: "top" | "bottom";
+  otherLocalePath?: string;
+  localePaths?: Partial<Record<LocaleKey, string>>;
+}
+
+const { placement = "bottom", otherLocalePath, localePaths } = Astro.props;
 const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const t = translateFor(currentLocale);
 
@@ -15,13 +26,18 @@ const unLocalizedPathname = stripBaseAndLocale(
   currentLocale,
   Astro.url.pathname
 );
+
+const placementClass =
+  placement === "top"
+    ? "bottom-full left-0 mb-2 origin-bottom-left data-[open=false]:translate-y-1 data-[open=false]:motion-reduce:translate-y-0"
+    : "top-full right-0 mt-1.5 origin-top-right data-[open=false]:-translate-y-1 data-[open=false]:motion-reduce:translate-y-0";
 ---
 
-<div class="relative">
+<div class="relative" data-language-picker>
   <button
-    id="language-picker-btn"
     type="button"
-    class="focus-outline inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+    data-language-picker-button
+    class="focus-outline inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-muted/50 px-2.5 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground"
     aria-label={t("a11y.languagePicker")}
     aria-haspopup="menu"
     aria-expanded="false"
@@ -30,19 +46,29 @@ const unLocalizedPathname = stripBaseAndLocale(
     <span class="font-mono text-xs uppercase">{currentLocale}</span>
   </button>
   <div
-    id="language-picker-items"
-    class="absolute right-0 top-full z-50 mt-1.5 hidden min-w-36 rounded-lg border border-border bg-popover p-1 shadow-soft-lg"
+    data-language-picker-items
+    data-open="false"
+    inert
+    class={`absolute z-50 w-max min-w-36 rounded-lg border border-border bg-popover p-1 shadow-soft-lg transition-[transform,opacity,visibility] ease-[var(--ease-out-quint)] data-[open=false]:pointer-events-none data-[open=false]:invisible data-[open=false]:scale-[0.96] data-[open=false]:opacity-0 data-[open=false]:duration-100 data-[open=true]:visible data-[open=true]:scale-100 data-[open=true]:opacity-100 data-[open=true]:duration-150 motion-reduce:scale-100 ${placementClass}`}
     role="menu"
     aria-orientation="vertical"
   >
     {
       SUPPORTED_LOCALES.map((locale) => {
         const active = locale === currentLocale;
+        const href =
+          localePaths?.[locale] ??
+          getRelativeLocalePath(
+            locale,
+            locale !== currentLocale && otherLocalePath
+              ? otherLocalePath
+              : unLocalizedPathname
+          );
         return (
           <a
-            href={getRelativeLocalePath(locale, unLocalizedPathname)}
+            href={href}
             class:list={[
-              "focus-outline flex min-h-10 items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors",
+              "focus-outline flex min-h-9 items-center justify-between gap-4 rounded-md px-3 py-1.5 text-sm transition-colors duration-150",
               active
                 ? "bg-secondary font-semibold text-foreground"
                 : "text-popover-foreground hover:bg-secondary/70",
@@ -61,30 +87,58 @@ const unLocalizedPathname = stripBaseAndLocale(
 </div>
 
 <script>
-  function setupLanguagePicker() {
-    const langBtn = document.querySelector("#language-picker-btn") as HTMLButtonElement | null;
-    const langItems = document.querySelector("#language-picker-items");
-    if (!langBtn || !langItems || langBtn.dataset.bound === "true") return;
-    langBtn.dataset.bound = "true";
+  function closeAllLanguagePickers() {
+    document
+      .querySelectorAll<HTMLElement>("[data-language-picker-items]")
+      .forEach((items) => {
+        items.dataset.open = "false";
+        items.inert = true;
+      });
+    document
+      .querySelectorAll("[data-language-picker-button]")
+      .forEach((button) => {
+        button.setAttribute("aria-expanded", "false");
+      });
+  }
 
-    const closeMenu = () => {
-      langItems.classList.add("hidden");
-      langBtn.setAttribute("aria-expanded", "false");
-    };
+  function setupLanguagePickers() {
+    document.querySelectorAll("[data-language-picker]").forEach((picker) => {
+      if (
+        !(picker instanceof HTMLElement) ||
+        picker.dataset.initialized === "true"
+      ) {
+        return;
+      }
+      picker.dataset.initialized = "true";
 
-    langBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const willOpen = langItems.classList.contains("hidden");
-      langItems.classList.toggle("hidden");
-      langBtn.setAttribute("aria-expanded", String(willOpen));
-    });
+      const langBtn = picker.querySelector("[data-language-picker-button]");
+      const langItems = picker.querySelector<HTMLElement>(
+        "[data-language-picker-items]"
+      );
 
-    document.addEventListener("click", closeMenu);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
+      langBtn?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isClosed = langItems?.dataset.open !== "true";
+        closeAllLanguagePickers();
+
+        if (isClosed && langItems) {
+          langItems.dataset.open = "true";
+          langItems.inert = false;
+          langBtn.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      picker.addEventListener("click", (event) => {
+        event.stopPropagation();
+      });
     });
   }
 
-  setupLanguagePicker();
-  document.addEventListener("astro:after-swap", setupLanguagePicker);
+  document.addEventListener("click", closeAllLanguagePickers);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAllLanguagePickers();
+  });
+
+  setupLanguagePickers();
+  document.addEventListener("astro:after-swap", setupLanguagePickers);
 </script>

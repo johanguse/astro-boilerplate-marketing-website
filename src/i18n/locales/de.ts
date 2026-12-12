@@ -311,6 +311,10 @@ const DELocale: I18nStrings = {
   "hero.trustedBy": "Entwickelt für führende KI- und Edge-Ökosysteme",
   "pricing.guarantee":
     "Alle Pläne beinhalten 24/7-Support und eine 14-tägige Geld-zurück-Garantie.",
+  "themeSwitcher.label": "Design",
+  "themeSwitcher.light": "Helles Design",
+  "themeSwitcher.system": "Systemdesign",
+  "themeSwitcher.dark": "Dunkles Design",
 };
 
 export default DELocale;

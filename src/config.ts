@@ -1,5 +1,5 @@
 export const SITE = {
-  website: "https://your-domain.com/", // replace this with your deployed domain
+  website: "https://cfstack.fans/", // Production marketing website domain
   siteName: "CloudScale AI",
   author: "Johan Guse",
   profile: "https://github.com/johanguse",
@@ -13,5 +13,5 @@ export const SITE = {
   dynamicOgImage: true,
   lang: "en",
   timezone: "UTC", // Default global timezone (IANA format)
-  appUrl: "https://app.your-domain.com", // Companion SaaS app URL (e.g. cloudflare-fullstack-boilerplate)
+  appUrl: "https://app.cfstack.fans", // Companion SaaS app URL (cloudflare-fullstack-boilerplate)
 } as const;

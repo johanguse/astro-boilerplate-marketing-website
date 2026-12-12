@@ -44,8 +44,8 @@ A production-ready, multilingual SaaS marketing website built with **Astro 7**, 
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) v1.3+ (recommended)
-- [Node.js](https://nodejs.org) v24.22+ (required by the `cf` CLI)
+- [Bun](https://bun.sh) v1.3+ (package manager and script runner)
+- [Node.js](https://nodejs.org) v24.22+ (required by the `cf` CLI, which does not run on Bun)
 
 ### Local Setup
 
@@ -54,36 +54,145 @@ A production-ready, multilingual SaaS marketing website built with **Astro 7**, 
    ```bash
    bun install
    ```
-2. Start the dev server (runs in `workerd` with automatic local D1 & R2 emulation and EmDash seed bootstrapping):
+
+2. Copy the environment template (every variable is optional for local development):
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Start the dev server:
 
    ```bash
    bun run dev
    ```
-3. Open `http://localhost:4321` (and `http://localhost:4321/_emdash/admin/` for the CMS admin).
+
+   The dev server runs in `workerd` with local D1 and R2 emulation. On the first request against an empty database, EmDash initializes its schema and settings (and creates `.cloudflare/state/v3/d1/`).
+
+4. Seed starter blog posts, roadmap items, and taxonomies into local D1:
+
+   ```bash
+   bun run blog:seed
+   ```
+
+   This runs `scripts/seed-emdash.ts` to apply [`seed/blog-seed.json`](./seed/blog-seed.json) (3 English posts, 7 roadmap/changelog items, and category/tag taxonomies) directly to Miniflare's local D1 SQLite database. Restart `bun run dev` (or refresh) to view the seeded entries.
+
+5. Open the site and the CMS:
+   - `http://localhost:4321/`: marketing site
+   - `http://localhost:4321/blog/`, `/roadmap/`, `/changelog/`: EmDash-backed pages
+   - `http://localhost:4321/_emdash/admin/`: CMS admin. On first visit, create the admin account with a passkey.
+
+Local D1 and R2 data lives in `.cloudflare/state/` (git-ignored). Delete that folder to reset the CMS to the seed. See [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md#reset-local-data).
+
+## Managing Content
+
+All blog, roadmap, and changelog content is edited in EmDash at `/_emdash/admin/`, both locally and in production. Published changes appear within about 60 seconds with no rebuild or redeploy.
+
+- **Blog posts** are localized. Each translation is its own entry, linked through EmDash's translation groups, and the site emits `hreflang` alternates automatically. A post with no translation for a locale returns 404 on that locale's URL; there is no fallback to English.
+- **Roadmap items** move between `/roadmap/` and `/changelog/` by changing their `stage`. Set `stage` to `shipped` and fill `shipped_at` to publish an item to the changelog.
+- **Agents and scripts** can edit content through EmDash's MCP endpoint at `/_emdash/api/mcp`.
+
+The content model, translation workflow, and caching are documented in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md).
+
+## Environment Variables
+
+| Variable                                                | When it's read             | Purpose                                                                            |
+| :------------------------------------------------------ | :------------------------- | :--------------------------------------------------------------------------------- |
+| `PUBLIC_GTM_ID`                                         | Build                      | Google Tag Manager container (Consent Mode v2)                                     |
+| `PUBLIC_GOOGLE_SITE_VERIFICATION`                       | Build                      | Google Search Console verification meta tag                                        |
+| `PUBLIC_POSTHOG_KEY` / `PUBLIC_POSTHOG_HOST`            | Build                      | PostHog analytics (consent-gated)                                                  |
+| `TURNSTILE_SITE_KEY`                                    | Build                      | Turnstile widget on the contact form                                               |
+| `TURNSTILE_SECRET_KEY`                                  | Runtime (Worker secret)    | Server-side Turnstile verification in `/api/contact`                               |
+| `EMDASH_MEDIA_PUBLIC_URL`                               | Build                      | Public custom domain of the R2 media bucket (for example `https://images.example.com`) |
+| `CF_ACCESS_TEAM_DOMAIN`                                 | Build                      | Enables Cloudflare Access SSO for the EmDash admin                                 |
+| `CF_ACCESS_AUDIENCE`                                    | Runtime (Worker secret)    | Access application audience tag, required when `CF_ACCESS_TEAM_DOMAIN` is set      |
+
+Build-time variables come from `.env` locally and from GitHub Actions repository variables in CI (see [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)). Runtime secrets are stored on the Worker; see [Deployment](#deployment).
+
+## Deployment
+
+The site deploys to Cloudflare Workers as a single Worker that serves both the marketing pages and EmDash.
+
+1. **Create the D1 database and R2 bucket once:**
+
+   ```bash
+   npx cf d1 create astro-boilerplate-blog-db
+   npx cf r2 bucket create astro-boilerplate-blog-media
+   ```
+
+   If you choose different names, update the bindings in [`cloudflare.config.ts`](./cloudflare.config.ts). To rename the Worker, change `worker.name` in the same file.
+
+2. **Set your domain** in `SITE.website` in [`src/config.ts`](./src/config.ts).
+
+3. **Add GitHub repository settings** (`Settings > Secrets and variables > Actions`):
+   - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optionally `PUBLIC_POSTHOG_KEY`.
+   - Variables: any build-time variables from the table above that you use.
+
+4. **Store runtime secrets on the Worker.** The `cf` CLI cannot set a single secret yet, so use Wrangler through `npx` (it doesn't need to be a project dependency):
+
+   ```bash
+   npx wrangler secret put TURNSTILE_SECRET_KEY --name astro-boilerplate-marketing-website
+   npx wrangler secret put CF_ACCESS_AUDIENCE --name astro-boilerplate-marketing-website
+   ```
+
+5. **Push to `main`.** [`deploy.yml`](./.github/workflows/deploy.yml) builds the site and runs `cf deploy --prebuilt`. To deploy from your machine instead, run `bun run cf:deploy`.
+
+6. **Finish the CMS setup:** open `https://your-domain.com/_emdash/admin/` right after the first deploy to create the admin account, protect `/_emdash/*` with Cloudflare Access, and turn off EmDash's **Staging** mode when you're ready to be indexed.
+
+Steps 1 and 6 are covered in detail in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md#6-cloudflare-production-provisioning-one-time). Pull requests run lint, type-check, tests, and a build through [`ci.yml`](./.github/workflows/ci.yml).
 
 ## Commands
 
-| Command               | Action                                                   |
-| :-------------------- | :------------------------------------------------------- |
-| `bun install`         | Install dependencies                                     |
-| `bun run blog:seed`   | Seed local EmDash SQLite DB with starter posts & roadmap |
-| `bun run dev`         | Start local dev server (`http://localhost:4321`)         |
-| `bun run build`       | Production build targeting Cloudflare Workers (D1 + R2)  |
-| `bun run preview`     | Preview production build locally                         |
-| `bun run cf:deploy`   | Build and deploy via `cf deploy --prebuilt`              |
-| `bun run cf:typegen`  | Generate Cloudflare Worker binding types                 |
-| `bun run check`       | Run Biome lint + format + Tailwind class sort check      |
-| `bun run check:write` | Auto-fix Biome lint and formatting issues                |
-| `bun run type-check`  | Run `astro sync && tsc --noEmit`                         |
-| `bun run test`        | Run Vitest unit tests                                    |
+| Command               | Action                                                                                          |
+| :-------------------- | :---------------------------------------------------------------------------------------------- |
+| `bun install`         | Install dependencies                                                                            |
+| `bun run dev`         | Start the dev server in `workerd` (`http://localhost:4321`)                                     |
+| `bun run build`       | Production build targeting Cloudflare Workers (D1 + R2)                                         |
+| `bun run preview`     | Preview the production build locally in `workerd`                                               |
+| `bun run cf:deploy`   | Build and deploy with `cf deploy --prebuilt`                                                    |
+| `bun run cf:typegen`  | Regenerate Cloudflare binding types (`.cloudflare/types/`)                                      |
+| `bun run blog:seed`   | Seed local Miniflare D1 (`.cloudflare/state/v3/d1/`) with collections, taxonomies, and starter content from `seed/blog-seed.json` |
+| `bun run check`       | Biome lint, format, and Tailwind class sorting check                                            |
+| `bun run check:write` | Auto-fix Biome lint and formatting issues                                                       |
+| `bun run type-check`  | `astro sync && tsc --noEmit` (TypeScript 7; `.astro` files are not type-checked)                |
+| `bun run test`        | Run Vitest unit tests                                                                           |
+| `bun run coverage`    | Run tests with a coverage report                                                                |
+
+## Project Structure
+
+```text
+├── cloudflare.config.ts      # Worker name and bindings (ASSETS, DB, MEDIA) for the cf CLI
+├── astro.config.ts           # Astro, Cloudflare adapter, EmDash integration, env schema
+├── emdash-env.d.ts           # Generated EmDash collection types (Post, Roadmap)
+├── seed/blog-seed.json       # EmDash schema and starter content
+├── docs/                     # Setup and design guides
+└── src/
+    ├── live.config.ts        # Live content collection backed by emdashLoader()
+    ├── config.ts             # Site settings (domain, posts per page, OG images)
+    ├── components/
+    │   ├── sections/         # Static marketing sections (zero client JS)
+    │   └── ui/               # Base UI primitives (base-nova)
+    ├── i18n/                 # Locale config and typed translation dictionaries
+    ├── layouts/
+    ├── lib/
+    │   ├── blog.ts           # EmDash queries for posts, taxonomies, search, sitemap
+    │   ├── roadmap.ts        # EmDash queries for roadmap and changelog
+    │   └── posthog.ts        # Consent-gated PostHog client
+    ├── pages/                # Routes (marketing, blog, roadmap, changelog, API)
+    └── styles/               # Tailwind v4 theme and OKLCH tokens
+```
+
+## Upgrading from v3
+
+Version 4 replaces the Markdown blog in `src/data/blog/` with EmDash, removes Pagefind in favor of EmDash full-text search, and swaps Radix UI for Base UI. Existing Markdown posts need to be re-created in EmDash, or converted to PortableText and added to `seed/blog-seed.json` before the first run. The full list of changes is in [CHANGELOG.md](./CHANGELOG.md).
 
 ## Documentation
 
-- [CLAUDE.md](./CLAUDE.md) — Architecture overview, conventions, and agent guide
-- [CHANGELOG.md](./CHANGELOG.md) — Full history of boilerplate modifications
-- [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md) — Local EmDash workflow, Cloudflare D1/R2 provisioning, Cloudflare Access, and MCP setup
-- [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md) — Design tokens, typography, and component usage
-- [docs/GTM_COOKIE_CONSENT.md](./docs/GTM_COOKIE_CONSENT.md) — Cookie consent, GTM Consent Mode v2, and PostHog setup
+- [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md): EmDash content model, translations, caching, D1/R2 provisioning, Cloudflare Access, MCP, and troubleshooting
+- [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md): design tokens, typography, and component conventions
+- [docs/GTM_COOKIE_CONSENT.md](./docs/GTM_COOKIE_CONSENT.md): cookie consent, GTM Consent Mode v2, and PostHog
+- [CLAUDE.md](./CLAUDE.md): architecture overview and conventions for coding agents
+- [CHANGELOG.md](./CHANGELOG.md): release history
 
 ## License
 

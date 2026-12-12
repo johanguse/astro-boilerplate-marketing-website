@@ -10,6 +10,7 @@ import { SITE } from "@/config";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { getLocaleInfo, translateFor } from "@/i18n/utils";
 import "@/styles/global.css";
+import "@/styles/internal.css";
 
 const t = translateFor(Astro.currentLocale);
 const LOCALE = getLocaleInfo(Astro.currentLocale);
@@ -20,6 +21,7 @@ export interface Props {
   profile?: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: "website" | "article";
   canonicalURL?: string;
   pubDatetime?: Date;
@@ -35,6 +37,7 @@ const {
   author = SITE.author,
   description = t("site.desc"),
   ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
+  ogImageAlt,
   ogType = "website",
   canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href,
   pubDatetime,
@@ -46,6 +49,11 @@ const {
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url).href;
+const socialImageAlt = ogImageAlt ?? title;
+const isInternalPage =
+  Astro.url.pathname
+    .split("/")
+    .filter((part) => part && part !== Astro.currentLocale).length > 0;
 
 const defaultJsonLd = [
   {
@@ -100,10 +108,12 @@ const structuredDataList = jsonLd
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.siteName} />
+    <meta property="og:locale" content={LOCALE.langTag.replace("-", "_")} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:alt" content={socialImageAlt} />
 
     {
       pubDatetime && (
@@ -128,6 +138,7 @@ const structuredDataList = jsonLd
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
 
     <!-- Structured Data (JSON-LD) -->
     {
@@ -135,7 +146,7 @@ const structuredDataList = jsonLd
         <script
           type="application/ld+json"
           is:inline
-          set:html={JSON.stringify(schema)}
+          set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}
         />
       ))
     }
@@ -178,7 +189,45 @@ const structuredDataList = jsonLd
       />
     </noscript>
 
-    <meta name="theme-color" content="#0F172A" />
+    <meta
+      name="theme-color"
+      content="#F8FAFC"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#020617"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script is:inline>
+      (() => {
+        const themePreference = (() => {
+          try {
+            const storedPreference = localStorage.getItem("theme");
+            if (["light", "dark", "system"].includes(storedPreference ?? "")) {
+              return storedPreference;
+            }
+          } catch {
+            // Ignore storage failures; system preference is a safe default.
+          }
+
+          return "system";
+        })();
+
+        const theme =
+          themePreference === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : themePreference;
+
+        document.documentElement.setAttribute("data-theme", theme || "light");
+        document.documentElement.setAttribute(
+          "data-theme-preference",
+          themePreference || "system"
+        );
+      })();
+    </script>
 
     {
       PUBLIC_GOOGLE_SITE_VERIFICATION && (
@@ -227,7 +276,7 @@ const structuredDataList = jsonLd
       )
     }
   </head>
-  <body>
+  <body class:list={{ "internal-page": isInternalPage }}>
     <a href="#main-content" class="skip-link focus-outline">
       {t("a11y.skipToContent")}
     </a>

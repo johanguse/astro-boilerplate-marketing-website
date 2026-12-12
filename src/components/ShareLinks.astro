@@ -4,22 +4,26 @@ import { translateFor } from "@/i18n/utils";
 import LinkButton from "./LinkButton.astro";
 
 const URL = Astro.url;
-
 const t = translateFor(Astro.currentLocale);
 ---
 
 {
   SHARE_LINKS.length > 0 && (
-    <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start">
-      <span class="italic">{t("sharePost.desc")}:</span>
-      <div class="text-center">
-        {SHARE_LINKS.map((social: any) => (
+    <div class="flex flex-none flex-col items-center justify-center gap-2 md:items-start">
+      <span class="text-sm font-medium text-muted-foreground">
+        {t("sharePost.desc")}:
+      </span>
+      <div class="flex flex-wrap items-center gap-1.5">
+        {SHARE_LINKS.map((social) => (
           <LinkButton
             href={`${social.href + URL}`}
-            class="scale-90 p-2 hover:rotate-6 sm:p-1"
+            class="focus-outline inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground"
             title={social.linkTitle(t)}
           >
-            <social.icon class="inline-block size-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110" />
+            <social.icon
+              aria-hidden="true"
+              class="inline-block size-5 fill-transparent stroke-current stroke-2"
+            />
             <span class="sr-only">{social.linkTitle(t)}</span>
           </LinkButton>
         ))}

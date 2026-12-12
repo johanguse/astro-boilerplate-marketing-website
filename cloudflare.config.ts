@@ -14,6 +14,7 @@ export default defineConfig({
     compatibilityDate: "2026-02-28",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "@astrojs/cloudflare/entrypoints/server",
+    domains: ["cfstack.fans", "www.cfstack.fans"],
     placement: {
       mode: "smart",
     },

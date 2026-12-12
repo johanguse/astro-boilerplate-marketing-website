@@ -35,12 +35,18 @@
     setPostHogConsent(analyticsAccepted);
   }
 
+  const consentCookieDomain =
+    window.location.hostname === "cfstack.fans" ||
+    window.location.hostname.endsWith(".cfstack.fans")
+      ? ".cfstack.fans"
+      : window.location.hostname;
+
   run({
     disablePageInteraction: false,
 
     cookie: {
       name: "cc_cookie",
-      domain: window.location.hostname,
+      domain: consentCookieDomain,
       path: "/",
       sameSite: "Lax",
       expiresAfterDays: 365,
@@ -159,18 +165,18 @@
     },
   });
 
-  function bindCookiePreferencesTrigger() {
-    const manageCookiesBtn = document.getElementById("manage-cookies-btn");
-    if (manageCookiesBtn && manageCookiesBtn.dataset.bound !== "true") {
-      manageCookiesBtn.dataset.bound = "true";
-      manageCookiesBtn.addEventListener("click", () => {
-        showPreferences();
-      });
+  document.addEventListener("click", (event) => {
+    const trigger =
+      event.target instanceof Element
+        ? event.target.closest(
+            '#manage-cookies-btn, [data-cc="show-preferencesModal"]'
+          )
+        : null;
+    if (trigger) {
+      event.preventDefault();
+      showPreferences();
     }
-  }
-
-  bindCookiePreferencesTrigger();
-  document.addEventListener("astro:page-load", bindCookiePreferencesTrigger);
+  });
 </script>
 
 <style is:global>

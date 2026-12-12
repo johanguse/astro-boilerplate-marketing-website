@@ -1,6 +1,7 @@
 ---
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
+import PageIntro from "@/components/PageIntro.astro";
 import { SITE } from "@/config";
 import Layout from "@/layouts/Layout.astro";
 import { applyBlogCacheHeaders, setAstroRouteCache } from "@/lib/blog";
@@ -74,20 +75,11 @@ const jsonLd = [
 >
   <Header />
   <main id="main-content" class="flex-1 border-b bg-background">
-    <section class="border-b bg-gradient-mesh py-16 md:py-20">
-      <div class="container">
-        <p class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
-          CHANGELOG
-        </p>
-        <h1 class="max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          What we've shipped
-        </h1>
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Recent releases, design system updates, and edge platform upgrades
-          live in production—published directly from EmDash.
-        </p>
-      </div>
-    </section>
+    <PageIntro
+      eyebrow="CHANGELOG"
+      title="What we've shipped"
+      description="Recent releases, design system updates, and edge platform upgrades live in production—published directly from EmDash."
+    />
 
     <section class="border-b bg-muted/30 py-5">
       <div class="container flex flex-wrap items-center justify-between gap-4">

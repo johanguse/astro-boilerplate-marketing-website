@@ -1,10 +1,10 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import type { GetStaticPaths } from "astro";
-import { Sparkles } from "lucide-react";
 import { FeatureTabs } from "@/components/FeatureTabs";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
+import PageIntro from "@/components/PageIntro.astro";
 import CTASection from "@/components/sections/CTASection.astro";
 import FeatureGrid, {
   type FeatureIconKey,
@@ -107,34 +107,27 @@ const contactHref = getRelativeLocaleUrl(currentLocale, "/contact");
 >
   <Header />
   <main id="main-content" class="flex-1">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden border-b border-border bg-gradient-mesh py-20 md:py-24">
-      <div class="container max-w-4xl text-center">
-        <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold tracking-wide text-accent shadow-soft">
-          <Sparkles aria-hidden="true" className="size-3.5" />
-          <span>{t("features.hero.badge")}</span>
-        </div>
-
-        <h1 class="mb-6 text-balance text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl">
-          {t("features.hero.title")}
-        </h1>
-
-        <p class="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          {t("features.hero.subtitle")}
-        </p>
-      </div>
-    </section>
-
-    <!-- AI Features -->
-    <FeatureGrid
-      eyebrow="AI PLATFORM"
-      title={t("features.ai.title")}
-      subtitle={t("features.ai.subtitle")}
-      features={aiFeatures}
+    <PageIntro
+      eyebrow={t("features.hero.badge")}
+      title={t("features.hero.title")}
+      description={t("features.hero.subtitle")}
     />
 
+    <!-- AI Features -->
+    <div id="ai-platform">
+      <FeatureGrid
+        eyebrow="AI PLATFORM"
+        title={t("features.ai.title")}
+        subtitle={t("features.ai.subtitle")}
+        features={aiFeatures}
+      />
+    </div>
+
     <!-- Feature Tabs -->
-    <section class="section-space border-y border-border bg-muted/40">
+    <section
+      id="deep-dive"
+      class="section-space border-y border-border bg-muted/40"
+    >
       <div class="container max-w-5xl">
         <div class="mx-auto mb-12 max-w-3xl text-center">
           <p class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
@@ -153,12 +146,14 @@ const contactHref = getRelativeLocaleUrl(currentLocale, "/contact");
     </section>
 
     <!-- Technical Features -->
-    <FeatureGrid
-      eyebrow="ARCHITECTURE"
-      title={t("features.tech.title")}
-      subtitle={t("features.tech.subtitle")}
-      features={technicalFeatures}
-    />
+    <div id="architecture">
+      <FeatureGrid
+        eyebrow="ARCHITECTURE"
+        title={t("features.tech.title")}
+        subtitle={t("features.tech.subtitle")}
+        features={technicalFeatures}
+      />
+    </div>
 
     <!-- CTA -->
     <CTASection

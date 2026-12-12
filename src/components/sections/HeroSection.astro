@@ -32,28 +32,40 @@ const {
     <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
       {
         badge && (
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold tracking-wide text-accent shadow-soft">
+          <div
+            class="hero-enter mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-semibold tracking-wide text-accent shadow-soft"
+            style="--stagger-delay: 0ms"
+          >
             <Sparkles aria-hidden="true" className="size-3.5" />
             <span>{badge}</span>
           </div>
         )
       }
 
-      <h1 class="mb-6 max-w-4xl text-balance text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+      <h1
+        class="hero-enter mb-6 max-w-4xl text-4xl font-extrabold tracking-tight text-balance text-foreground sm:text-5xl md:text-6xl lg:text-7xl"
+        style="--stagger-delay: 45ms"
+      >
         {title}
       </h1>
 
-      <p class="mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+      <p
+        class="hero-enter mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
+        style="--stagger-delay: 90ms"
+      >
         {subtitle}
       </p>
 
-      <div class="flex flex-col items-center gap-3 sm:flex-row">
+      <div
+        class="hero-enter flex flex-col items-center gap-3 sm:flex-row"
+        style="--stagger-delay: 135ms"
+      >
         <a
           href={primaryCtaHref}
-          class="btn-primary min-h-12 px-7 py-3 text-base shadow-soft-lg"
+          class="group btn-primary min-h-12 px-7 py-3 text-base shadow-soft-lg"
         >
           <span>{primaryCta}</span>
-          <ArrowRight aria-hidden="true" className="size-4" />
+          <ArrowRight aria-hidden="true" className="hover-arrow size-4" />
         </a>
 
         <a

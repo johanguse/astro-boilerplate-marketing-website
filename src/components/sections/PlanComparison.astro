@@ -1,0 +1,110 @@
+---
+import { Check, Minus } from "lucide-react";
+import type { ComparisonGroup } from "@/data/plans";
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  plans: Array<{ name: string; popular?: boolean }>;
+  groups: ComparisonGroup[];
+  labels?: {
+    feature?: string;
+    included?: string;
+    notIncluded?: string;
+  };
+}
+
+const {
+  title = "Compare plans side by side",
+  subtitle = "Every plan includes Cloudflare edge hosting, TLS 1.3 encryption, and multilingual support.",
+  plans,
+  groups,
+  labels = {},
+} = Astro.props;
+
+const featureLabel = labels.feature ?? "Feature";
+const includedLabel = labels.included ?? "Included";
+const notIncludedLabel = labels.notIncluded ?? "Not included";
+---
+
+<section class="section-space border-b border-border bg-background" id="compare">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="compare-title">{title}</h2>
+      <p>{subtitle}</p>
+    </div>
+
+    <div
+      class="table-scroll focus-outline"
+      role="region"
+      aria-labelledby="compare-title"
+      tabindex="0"
+    >
+      <table class="compare-table">
+        <caption class="sr-only">{title}</caption>
+        <colgroup>
+          <col />
+          {plans.map(() => <col />)}
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="sr-only">{featureLabel}</span>
+            </th>
+            {
+              plans.map((plan) => (
+                <th
+                  scope="col"
+                  class:list={{ "is-recommended": plan.popular }}
+                >
+                  {plan.name}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        {
+          groups.map((group) => (
+            <tbody>
+              <tr>
+                <th scope="rowgroup">{group.title}</th>
+                {plans.map((plan) => (
+                  <td class:list={{ "is-recommended": plan.popular }} />
+                ))}
+              </tr>
+              {group.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  {row.cells.map((cell, i) => (
+                    <td class:list={{ "is-recommended": plans[i]?.popular }}>
+                      {typeof cell === "string" ? (
+                        cell
+                      ) : cell ? (
+                        <>
+                          <Check
+                            className="plan-check"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span class="sr-only">{includedLabel}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Minus
+                            className="plan-dash"
+                            aria-hidden="true"
+                          />
+                          <span class="sr-only">{notIncludedLabel}</span>
+                        </>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))
+        }
+      </table>
+    </div>
+  </div>
+</section>

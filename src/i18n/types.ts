@@ -252,6 +252,10 @@ export interface I18nStrings {
   "footer.newsletterDesc": string;
   "hero.trustedBy": string;
   "pricing.guarantee": string;
+  "themeSwitcher.label": string;
+  "themeSwitcher.light": string;
+  "themeSwitcher.system": string;
+  "themeSwitcher.dark": string;
 }
 
 export type I18nKeys = keyof I18nStrings;

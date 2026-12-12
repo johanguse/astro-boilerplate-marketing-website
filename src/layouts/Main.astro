@@ -23,7 +23,7 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
 <main
   data-backUrl={backUrl}
   id="main-content"
-  class="mx-auto w-full max-w-app flex-1 px-4 pb-12"
+  class="reading-index mx-auto w-full max-w-app flex-1 px-4 pb-12"
 >
   {
     "titleTransition" in props ? (
@@ -40,9 +40,7 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
     )
   }
   {
-    props.pageDesc && (
-      <p class="mt-2 mb-8 text-base text-muted-foreground">{props.pageDesc}</p>
-    )
+    props.pageDesc && <p class="reading-description">{props.pageDesc}</p>
   }
   <slot />
 </main>

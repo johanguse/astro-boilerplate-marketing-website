@@ -1,0 +1,120 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { GetStaticPaths } from "astro";
+import { SITE } from "@/config";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
+import LegalLayout from "@/layouts/LegalLayout.astro";
+
+export const prerender = true;
+
+export const getStaticPaths = (async () =>
+  SUPPORTED_LOCALES.map((locale) => ({
+    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
+  }))) satisfies GetStaticPaths;
+
+const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const lastUpdated = "April 12, 2026";
+const domain = SITE.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const privacyHref = getRelativeLocaleUrl(locale, "/legal/privacy");
+const securityHref = getRelativeLocaleUrl(locale, "/legal/security");
+const gdprHref = getRelativeLocaleUrl(locale, "/legal/gdpr");
+const cookiesHref = getRelativeLocaleUrl(locale, "/legal/cookies");
+---
+
+<LegalLayout
+  title="Data Processing Addendum (DPA)"
+  description="GDPR Article 28 Data Processing Addendum, sub-processors, and international transfer safeguards."
+  lastUpdated={lastUpdated}
+>
+  <h2>1. Scope &amp; Roles</h2>
+  <p>
+    This Data Processing Addendum ("DPA") forms part of the agreement between
+    you ("Customer" or "Controller") and {SITE.author} ("Processor") whenever we
+    process personal data on your behalf through {SITE.siteName}.
+  </p>
+
+  <h2>2. Processing Instructions</h2>
+  <p>
+    We process Customer Personal Data solely on documented instructions from
+    Customer—specifically to provide, secure, and maintain the Services—unless
+    required otherwise by applicable law.
+  </p>
+
+  <h2>3. Security &amp; Confidentiality</h2>
+  <ul>
+    <li>
+      Personnel authorized to process personal data are bound by written
+      confidentiality obligations.
+    </li>
+    <li>
+      We maintain technical and organizational safeguards including TLS 1.3 in
+      transit, encryption at rest, RBAC, and edge bot protection (see our{" "}
+      <a href={securityHref}>Security Policy</a>).
+    </li>
+    <li>
+      We notify Customer without undue delay (and within 72 hours) after
+      becoming aware of a personal data breach affecting Customer Personal Data.
+    </li>
+  </ul>
+
+  <h2>4. Authorized Sub-Processors</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Sub-Processor</th>
+        <th>Purpose</th>
+        <th>Region</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cloudflare, Inc.</td>
+        <td>
+          Edge compute (Workers), D1 database, R2 object storage, Turnstile, and
+          WAF
+        </td>
+        <td>Global / US / EU</td>
+      </tr>
+      <tr>
+        <td>Configured AI Providers (Optional)</td>
+        <td>
+          Inference processing when Customer explicitly invokes AI workflow
+          features
+        </td>
+        <td>US / EU</td>
+      </tr>
+      <tr>
+        <td>Analytics Providers (Consent-Gated)</td>
+        <td>
+          Product telemetry (PostHog / GTM) only where Customer or end-user has
+          opted in
+        </td>
+        <td>US / EU</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. International Data Transfers</h2>
+  <p>
+    Where personal data is transferred outside the EEA, UK, or Switzerland, we
+    rely on the EU Standard Contractual Clauses (Decision 2021/914), the UK
+    International Data Transfer Addendum, and applicable adequacy frameworks.
+  </p>
+
+  <h2>6. Deletion &amp; Return of Data</h2>
+  <p>
+    Upon termination of the Services or verified Customer request, we delete or
+    return Customer Personal Data within 30 days unless retention is required by
+    law.
+  </p>
+
+  <h2>7. Contact</h2>
+  <p>
+    To request a countersigned copy of this DPA or inquire about sub-processors,
+    email <a href={`mailto:legal@${domain}`}>legal@{domain}</a>. Related
+    policies: <a href={privacyHref}>Privacy Policy</a> ·{" "}
+    <a href={gdprHref}>GDPR Compliance</a> ·{" "}
+    <a href={cookiesHref}>Cookie Policy</a> ·{" "}
+    <a href={securityHref}>Security Policy</a>.
+  </p>
+</LegalLayout>

@@ -1,0 +1,272 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Check, Minus } from "lucide-react";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import { SITE } from "@/config";
+import {
+  COMPARISONS,
+  type ComparisonProfile,
+  comparePath,
+} from "@/data/comparisons";
+import Layout from "@/layouts/Layout.astro";
+
+export const prerender = true;
+
+export const getStaticPaths = (() =>
+  COMPARISONS.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison },
+  }))) satisfies GetStaticPaths;
+
+const { comparison } = Astro.props as { comparison: ComparisonProfile };
+const pageUrl = new URL(comparePath(comparison.slug), SITE.website).href;
+const checkedDate = new Date(`${comparison.lastChecked}T00:00:00Z`);
+const checkedLabel = checkedDate.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const related = COMPARISONS.filter((item) => item.slug !== comparison.slug);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: comparison.faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Compare",
+        item: new URL("/compare/", SITE.website).href,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: `${SITE.siteName} vs ${comparison.competitorName}`,
+        item: pageUrl,
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`${SITE.siteName} vs ${comparison.competitorName} | Compare`}
+  description={comparison.verdict}
+  canonicalURL={pageUrl}
+  modDatetime={checkedDate}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content" class="flex-1 border-b bg-background">
+    <section class="section-space border-b border-border bg-gradient-mesh">
+      <div class="container max-w-5xl">
+        <a
+          href="/compare/"
+          class="focus-outline inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>All comparisons</span>
+        </a>
+        <p class="hero-eyebrow mt-6">COMPARE · {comparison.category}</p>
+        <h1 class="mt-2 text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+          {SITE.siteName} vs {comparison.competitorName}
+        </h1>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+          {comparison.verdict}
+        </p>
+        <p class="mt-4 font-mono text-xs text-muted-foreground">
+          Last reviewed {checkedLabel}
+        </p>
+      </div>
+    </section>
+
+    <!-- Side-by-side matrix -->
+    <section class="section-space border-b border-border">
+      <div class="container max-w-5xl">
+        <div class="section-heading">
+          <h2 id="matrix-heading">Side-by-side capabilities</h2>
+          <p>
+            Key architecture, speed, and pricing differences at a glance.
+          </p>
+        </div>
+
+        <div
+          class="table-scroll focus-outline"
+          role="region"
+          aria-labelledby="matrix-heading"
+          tabindex="0"
+        >
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col" class="is-recommended">{SITE.siteName}</th>
+                <th scope="col">{comparison.competitorName}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                comparison.rows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.capability}</th>
+                    <td class="is-recommended">
+                      {typeof row.ours === "string" ? (
+                        row.ours
+                      ) : row.ours ? (
+                        <>
+                          <Check
+                            className="plan-check"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span class="sr-only">Included</span>
+                        </>
+                      ) : (
+                        <>
+                          <Minus className="plan-dash" aria-hidden="true" />
+                          <span class="sr-only">Not included</span>
+                        </>
+                      )}
+                    </td>
+                    <td>
+                      {typeof row.theirs === "string" ? (
+                        row.theirs
+                      ) : row.theirs ? (
+                        <>
+                          <Check
+                            className="plan-check"
+                            strokeWidth={2.5}
+                            aria-hidden="true"
+                          />
+                          <span class="sr-only">Included</span>
+                        </>
+                      ) : (
+                        <>
+                          <Minus className="plan-dash" aria-hidden="true" />
+                          <span class="sr-only">Not included</span>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- When to choose each -->
+    <section class="section-space border-b border-border bg-muted/30">
+      <div class="container max-w-5xl">
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="rounded-xl border border-accent/40 bg-card p-6 shadow-soft">
+            <p class="hero-eyebrow">RECOMMENDED FIT</p>
+            <h2 class="text-xl font-bold text-foreground">
+              Choose {SITE.siteName} if…
+            </h2>
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+              {
+                comparison.chooseOursIf.map((point) => (
+                  <li class="flex items-start gap-2.5">
+                    <Check
+                      className="mt-0.5 size-4 shrink-0 text-accent"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span class="text-foreground">{point}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-border bg-card p-6 shadow-soft">
+            <p class="hero-eyebrow text-muted-foreground">ALTERNATIVE FIT</p>
+            <h2 class="text-xl font-bold text-foreground">
+              Choose {comparison.competitorName} if…
+            </h2>
+            <ul class="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+              {
+                comparison.chooseTheirsIf.map((point) => (
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="mt-2 size-1.5 shrink-0 rounded-full bg-muted-foreground"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-space border-b border-border">
+      <div class="container max-w-3xl">
+        <h2 class="mb-8 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          Frequently asked questions
+        </h2>
+        <div class="divide-y divide-border border-y border-border">
+          {
+            comparison.faq.map((item) => (
+              <details class="group py-5">
+                <summary class="cursor-pointer list-none font-semibold text-foreground">
+                  {item.question}
+                </summary>
+                <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {item.answer}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+
+        {
+          related.length > 0 && (
+            <div class="mt-12">
+              <p class="hero-eyebrow">MORE COMPARISONS</p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                {related.map((item) => (
+                  <a
+                    href={comparePath(item.slug)}
+                    class="btn-outline text-sm"
+                  >
+                    {SITE.siteName} vs {item.competitorName} &rarr;
+                  </a>
+                ))}
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <CTASection
+      title={`Ready to try ${SITE.siteName}?`}
+      subtitle="Start free today or review our transparent monthly and annual tiers."
+      primaryCta="View Pricing"
+      primaryCtaHref="/pricing/"
+      secondaryCta="Contact Us"
+      secondaryCtaHref="/contact/"
+      variant="gradient"
+    />
+  </main>
+  <Footer />
+</Layout>

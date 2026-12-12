@@ -1,6 +1,5 @@
 ---
-import IconArrowNarrowUp from "@/assets/icons/IconArrowNarrowUp.svg";
-import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
+import { ArrowUp } from "lucide-react";
 import { translateFor } from "@/i18n/utils";
 
 const t = translateFor(Astro.currentLocale);
@@ -9,85 +8,84 @@ const t = translateFor(Astro.currentLocale);
 <div
   id="btt-btn-container"
   class:list={[
-    "fixed end-4 bottom-8 z-50",
+    "fixed end-4 bottom-6 z-40",
     "md:sticky md:end-auto md:float-end md:me-1",
-    "translate-y-14 opacity-0 transition duration-500",
+    "pointer-events-none translate-y-3 opacity-0 transition-[transform,opacity] duration-200 ease-[var(--ease-out-quint)]",
   ]}
 >
   <button
+    type="button"
     data-button="back-to-top"
+    aria-label={t("navigation.backToTop")}
     class:list={[
-      "group relative bg-background px-2 py-1",
-      "size-14 rounded-full shadow-xl",
-      "md:h-8 md:w-fit md:rounded-md md:shadow-none",
-      "md:bg-background/35 md:bg-clip-padding md:backdrop-blur-lg",
+      "focus-outline group relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-border bg-card/90 text-foreground shadow-soft-lg backdrop-blur-md transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-quint)] hover:border-accent/50 hover:text-accent active:scale-[0.97]",
+      "size-12 md:h-10 md:w-auto md:rounded-lg md:px-3.5 md:shadow-soft",
     ]}
   >
-    <span
-      id="progress-indicator"
-      class="absolute inset-0 -z-10 block size-14 scale-110 rounded-full bg-transparent md:hidden md:h-8 md:rounded-md"
-    ></span>
-
-    <IconChevronLeft class="inline-block rotate-90 md:hidden" />
-
-    <span class="sr-only text-sm group-hover:text-accent md:not-sr-only">
-      <IconArrowNarrowUp class="inline-block size-4" />
+    <ArrowUp aria-hidden="true" className="size-4 shrink-0" />
+    <span class="sr-only text-xs font-semibold md:not-sr-only">
       {t("navigation.backToTop")}
     </span>
   </button>
 </div>
 
 <script is:inline data-astro-rerun>
-  /** Scrolls the document to the top when
-   * the "Back to Top" button is clicked. */
   function backToTop() {
     const rootElement = document.documentElement;
     const btnContainer = document.querySelector("#btt-btn-container");
     const backToTopBtn = document.querySelector("[data-button='back-to-top']");
-    const progressIndicator = document.querySelector("#progress-indicator");
 
-    if (!rootElement || !btnContainer || !backToTopBtn || !progressIndicator)
-      return;
+    if (!rootElement || !btnContainer || !backToTopBtn) return;
 
-    // Attach click event handler for back-to-top button
-    backToTopBtn.addEventListener("click", () => {
-      document.body.scrollTop = 0; // For Safari
-      document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-    });
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    // Handle button visibility according to scroll position
+    const onClick = () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    };
+    backToTopBtn.addEventListener("click", onClick);
+
     let lastVisible = null;
-    function handleScroll() {
+    let rafId = 0;
+
+    function updateVisibility() {
+      rafId = 0;
       const scrollTotal = rootElement.scrollHeight - rootElement.clientHeight;
-      const scrollTop = rootElement.scrollTop;
-      const scrollPercent = Math.floor((scrollTop / scrollTotal) * 100);
-
-      progressIndicator.style.setProperty(
-        "background-image",
-        `conic-gradient(var(--accent), var(--accent) ${scrollPercent}%, transparent ${scrollPercent}%)`
-      );
-
-      const isVisible = scrollTop / scrollTotal > 0.3;
+      const isVisible =
+        scrollTotal > 0 && rootElement.scrollTop / scrollTotal > 0.25;
 
       if (isVisible !== lastVisible) {
+        btnContainer.classList.toggle("pointer-events-auto", isVisible);
+        btnContainer.classList.toggle("pointer-events-none", !isVisible);
         btnContainer.classList.toggle("opacity-100", isVisible);
-        btnContainer.classList.toggle("translate-y-0", isVisible);
         btnContainer.classList.toggle("opacity-0", !isVisible);
-        btnContainer.classList.toggle("translate-y-14", !isVisible);
+        btnContainer.classList.toggle("translate-y-0", isVisible);
+        btnContainer.classList.toggle("translate-y-3", !isVisible);
         lastVisible = isVisible;
       }
     }
 
-    let ticking = false;
-    document.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateVisibility);
       }
-    });
+    };
+
+    updateVisibility();
+    document.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        document.removeEventListener("scroll", onScroll);
+        backToTopBtn.removeEventListener("click", onClick);
+      },
+      { once: true }
+    );
   }
   backToTop();
 </script>

@@ -3,12 +3,7 @@
 
 /// <reference types="emdash/locals" />
 
-import type {
-  BylineSummary,
-  ContentBylineCredit,
-  PortableTextBlock,
-  TaxonomyTerm,
-} from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
 export interface Post {
   id: string;
@@ -17,23 +12,7 @@ export interface Post {
   title: string;
   description: string;
   content: PortableTextBlock[];
-  featured_image?: {
-    id: string;
-    src?: string;
-    alt?: string;
-    caption?: string;
-    width?: number;
-    height?: number;
-    filename?: string;
-    mimeType?: string;
-    blurhash?: string;
-    dominantColor?: string;
-    focalX?: number;
-    focalY?: number;
-    provider?: string;
-    previewUrl?: string;
-    meta?: Record<string, unknown>;
-  };
+  featured_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   author?: string;
   pub_datetime: string;
   mod_datetime?: string;
@@ -54,15 +33,7 @@ export interface Roadmap {
   status: string;
   title: string;
   stage: "in-progress" | "up-next" | "exploring" | "shipped" | "not-planned";
-  area:
-    | "Platform"
-    | "AI & Workflows"
-    | "CMS & Content"
-    | "Billing & Auth"
-    | "Performance"
-    | "Integrations"
-    | "Security"
-    | "Scope";
+  area: "Platform" | "AI & Workflows" | "CMS & Content" | "Billing & Auth" | "Performance" | "Integrations" | "Security" | "Scope";
   description: string;
   sort_order?: number;
   link_url?: string;

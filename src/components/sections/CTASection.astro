@@ -57,14 +57,14 @@ const isInverted = variant === "gradient";
         <a
           href={primaryCtaHref}
           class:list={[
-            "min-h-12 px-7 py-3 text-base",
+            "group min-h-12 px-7 py-3 text-base",
             isInverted
-              ? "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-accent-foreground no-underline shadow-soft transition-colors hover:bg-accent/90 focus-outline"
+              ? "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-accent-foreground no-underline shadow-soft transition-[color,background-color,transform] duration-150 ease-[var(--ease-out-quint)] focus-outline hover:bg-accent/90 active:scale-[0.97]"
               : "btn-primary",
           ]}
         >
           <span>{primaryCta}</span>
-          <ArrowRight aria-hidden="true" className="size-4" />
+          <ArrowRight aria-hidden="true" className="hover-arrow size-4" />
         </a>
 
         {

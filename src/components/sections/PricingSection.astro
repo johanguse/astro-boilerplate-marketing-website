@@ -1,138 +1,226 @@
 ---
-import { Check, Minus } from "lucide-react";
-import { translateFor } from "@/i18n/utils";
+import { Check } from "lucide-react";
 
-interface PricingFeature {
-  text: string;
-  included: boolean;
-}
-
-interface PricingPlan {
+export interface PricingCardPlan {
+  id: string;
   name: string;
-  price: string;
-  period: string;
   description: string;
-  features: PricingFeature[];
-  cta: string;
-  ctaHref: string;
-  popular?: boolean;
   badge?: string;
+  popular?: boolean;
+  cta: string;
+  monthly: { price: string; href: string };
+  annual: { price: string; total: string; href: string };
+  inclusions: string[];
 }
 
 interface Props {
   title?: string;
   subtitle?: string;
-  plans: PricingPlan[];
+  plans: PricingCardPlan[];
+  compareHref?: string;
+  compareLabel?: string;
+  guarantee?: string;
+  labels?: {
+    billing?: string;
+    monthly?: string;
+    yearly?: string;
+    save?: string;
+    perMonth?: string;
+    billedYearly?: string;
+    billedMonthly?: string;
+  };
 }
-
-const t = translateFor(Astro.currentLocale);
 
 const {
   title = "Simple, transparent pricing",
-  subtitle = "Choose the plan that's right for you",
+  subtitle = "Start free and scale with predictable monthly or annual billing.",
   plans,
+  compareHref = "#compare",
+  compareLabel = "Compare all features",
+  guarantee,
+  labels = {},
 } = Astro.props;
+
+const billingLabel = labels.billing ?? "Billing cycle";
+const monthlyLabel = labels.monthly ?? "Monthly";
+const yearlyLabel = labels.yearly ?? "Annual";
+const saveLabel = labels.save ?? "Save 20%";
+const perMonthLabel = labels.perMonth ?? "/month";
+const billedYearlyLabel = labels.billedYearly ?? "Billed {total}/year";
+const billedMonthlyLabel = labels.billedMonthly ?? "Billed monthly";
 ---
 
-<section class="section-space">
+<section
+  class="section-space pricing-section border-b border-border bg-background"
+  data-billing="monthly"
+  data-pricing
+>
   <div class="container">
-    <div class="mx-auto mb-14 max-w-3xl text-center">
-      <h2 class="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
-        {title}
-      </h2>
-      {
-        subtitle && (
-          <p class="text-lg leading-relaxed text-muted-foreground">
-            {subtitle}
-          </p>
-        )
-      }
+    <div class="pricing-head">
+      <div class="section-heading">
+        <h2>{title}</h2>
+        {subtitle && <p>{subtitle}</p>}
+      </div>
+
+      <div class="billing-switch" role="group" aria-label={billingLabel}>
+        <span
+          class="billing-switch-thumb"
+          data-billing-thumb
+          aria-hidden="true"
+          style="opacity:0"></span>
+        <button type="button" data-cycle="monthly" aria-pressed="true">
+          {monthlyLabel}
+        </button>
+        <button type="button" data-cycle="annual" aria-pressed="false">
+          {yearlyLabel}
+          <span class="billing-save">{saveLabel}</span>
+        </button>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <div class="plan-grid">
       {
-        plans.map((plan) => (
-          <div
-            class:list={[
-              "relative flex h-full flex-col rounded-xl border bg-card p-6 shadow-soft transition-colors duration-200",
-              plan.popular
-                ? "border-accent ring-2 ring-accent/25 shadow-soft-lg"
-                : "border-border hover:border-accent/50",
-            ]}
-          >
-            {plan.badge && (
-              <div class="absolute -top-3 left-6">
-                <span class="inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground shadow-soft">
-                  {plan.badge}
-                </span>
+        plans.map((plan) => {
+          const actionClass = plan.popular
+            ? "btn-primary"
+            : "btn-outline";
+          return (
+            <article
+              class:list={["plan-card", { "plan-recommended": plan.popular }]}
+            >
+              <div class="plan-summary">
+                <div class="plan-title">
+                  <h3>{plan.name}</h3>
+                  {plan.badge && <p class="plan-badge">{plan.badge}</p>}
+                </div>
+                <p>{plan.description}</p>
               </div>
-            )}
 
-            <div class="pb-6 pt-2">
-              <h3 class="text-xl font-bold tracking-tight text-foreground">
-                {plan.name}
-              </h3>
-              <p class="mt-1.5 min-h-10 text-sm text-muted-foreground">
-                {plan.description}
-              </p>
-
-              <div class="mt-6 flex items-baseline gap-1.5">
-                <span class="text-4xl font-extrabold tracking-tight text-foreground tabular-nums">
-                  {plan.price}
-                </span>
-                <span class="text-sm text-muted-foreground">
-                  /{plan.period}
-                </span>
+              <div class="plan-price" data-show="monthly">
+                <strong>{plan.monthly.price}</strong>
+                <span>{perMonthLabel}</span>
+                <small>
+                  {plan.monthly.price === "$0"
+                    ? "Free forever"
+                    : billedMonthlyLabel}
+                </small>
+                <a class={actionClass} href={plan.monthly.href}>
+                  {plan.cta}
+                </a>
               </div>
-            </div>
 
-            <div class="border-t border-border py-6 flex-1">
-              <ul class="space-y-3 text-sm">
-                {plan.features.map((feature) => (
-                  <li class="flex items-start gap-2.5">
-                    {feature.included ? (
-                      <Check
-                        aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-success"
-                      />
-                    ) : (
-                      <Minus
-                        aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-muted-foreground/45"
-                      />
-                    )}
-                    <span
-                      class={
-                        feature.included
-                          ? "text-foreground"
-                          : "text-muted-foreground/70"
-                      }
-                    >
-                      {feature.text}
-                    </span>
+              <div class="plan-price" data-show="annual">
+                <strong>{plan.annual.price}</strong>
+                <span>{perMonthLabel}</span>
+                <small>
+                  {plan.annual.price === "$0"
+                    ? "Free forever"
+                    : billedYearlyLabel.replace("{total}", plan.annual.total)}
+                </small>
+                <a class={actionClass} href={plan.annual.href}>
+                  {plan.cta}
+                </a>
+              </div>
+
+              <ul class="plan-inclusions">
+                {plan.inclusions.map((text) => (
+                  <li>
+                    <Check
+                      className="plan-check"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                    <span>{text}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div class="pt-4">
-              <a
-                href={plan.ctaHref}
-                class:list={[
-                  "w-full",
-                  plan.popular ? "btn-accent" : "btn-outline",
-                ]}
-              >
-                {plan.cta}
-              </a>
-            </div>
-          </div>
-        ))
+            </article>
+          );
+        })
       }
     </div>
 
-    <p class="mt-10 text-center text-sm text-muted-foreground">
-      {t("pricing.guarantee")}
-    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+      {
+        compareHref && (
+          <a class="plan-more focus-outline" href={compareHref}>
+            {compareLabel} &rarr;
+          </a>
+        )
+      }
+      {guarantee && <p class="text-sm text-muted-foreground">{guarantee}</p>}
+    </div>
   </div>
 </section>
+
+<script>
+  // Progressive enhancement: without JS the monthly prices and links show.
+  function initPricingSection() {
+    for (const section of document.querySelectorAll<HTMLElement>(
+      "[data-pricing]"
+    )) {
+      if (section.dataset.ready === "true") continue;
+      section.dataset.ready = "true";
+
+      const switchEl = section.querySelector<HTMLElement>(".billing-switch");
+      const thumb = section.querySelector<HTMLElement>("[data-billing-thumb]");
+      const buttons = Array.from(
+        section.querySelectorAll<HTMLButtonElement>("[data-cycle]")
+      );
+
+      const syncThumb = (instant = false) => {
+        if (!switchEl || !thumb) return;
+        const activeBtn = buttons.find(
+          (b) => b.getAttribute("aria-pressed") === "true"
+        );
+        if (!activeBtn) return;
+        const trackRect = thumb.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        if (trackRect.width <= 0) return;
+
+        if (instant) thumb.style.transition = "none";
+        const left = Math.max(0, btnRect.left - trackRect.left);
+        const right = Math.max(0, trackRect.right - btnRect.right);
+        thumb.style.clipPath = `inset(0 ${right}px 0 ${left}px round 0.375rem)`;
+        thumb.style.opacity = "1";
+        switchEl.dataset.hasThumb = "true";
+
+        if (instant) {
+          void thumb.offsetWidth;
+          thumb.style.transition = "";
+        }
+      };
+
+      syncThumb(true);
+      const controller = new AbortController();
+      window.addEventListener("resize", () => syncThumb(true), {
+        signal: controller.signal,
+      });
+
+      for (const button of buttons) {
+        button.addEventListener(
+          "click",
+          () => {
+            if (section.dataset.billing === button.dataset.cycle) return;
+            section.dataset.billingChanged = "true";
+            section.dataset.billing = button.dataset.cycle;
+            for (const b of buttons) {
+              b.setAttribute("aria-pressed", String(b === button));
+            }
+            syncThumb(false);
+          },
+          { signal: controller.signal }
+        );
+      }
+
+      document.addEventListener(
+        "astro:before-swap",
+        () => controller.abort(),
+        { once: true, signal: controller.signal }
+      );
+    }
+  }
+
+  initPricingSection();
+  document.addEventListener("astro:page-load", initPricingSection);
+</script>

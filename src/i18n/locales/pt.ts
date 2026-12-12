@@ -309,6 +309,10 @@ const PTLocale: I18nStrings = {
   "hero.trustedBy": "Projetado para os principais ecossistemas de IA e edge",
   "pricing.guarantee":
     "Todos os planos incluem suporte 24/7 e garantia de reembolso de 14 dias.",
+  "themeSwitcher.label": "Tema",
+  "themeSwitcher.light": "Tema claro",
+  "themeSwitcher.system": "Tema do sistema",
+  "themeSwitcher.dark": "Tema escuro",
 };
 
 export default PTLocale;

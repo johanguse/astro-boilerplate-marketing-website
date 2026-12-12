@@ -6,11 +6,7 @@
  */
 
 export type RoadmapStageId =
-  | "in-progress"
-  | "up-next"
-  | "exploring"
-  | "shipped"
-  | "not-planned";
+  "in-progress" | "up-next" | "exploring" | "shipped" | "not-planned";
 
 export const CHANGELOG_STAGE_ID = "shipped" as const;
 

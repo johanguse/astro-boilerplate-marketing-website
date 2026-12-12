@@ -1,0 +1,128 @@
+---
+import FeatureRequestForm from "@/components/FeatureRequestForm";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE } from "@/config";
+import Layout from "@/layouts/Layout.astro";
+
+export const prerender = true;
+
+const roadmapUrl = new URL("/roadmap/", SITE.website).href;
+const pageUrl = new URL("/roadmap/request/", SITE.website).href;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `Request a Feature | ${SITE.siteName}`,
+    url: pageUrl,
+    description:
+      "Suggest a feature, integration, or workflow improvement for the product roadmap.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE.website,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Roadmap",
+        item: roadmapUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Request a feature",
+        item: pageUrl,
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`Request a Feature | ${SITE.siteName}`}
+  description="Suggest a feature, integration, or workflow improvement for the product roadmap."
+  canonicalURL={pageUrl}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content" class="flex-1 border-b bg-background">
+    <section class="section-space">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <nav
+            aria-label="Breadcrumb"
+            class="mb-6 flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted-foreground"
+          >
+            <a href="/" class="hover:text-foreground">Home</a>
+            <span aria-hidden="true">&raquo;</span>
+            <a href="/roadmap/" class="hover:text-foreground">Roadmap</a>
+            <span aria-hidden="true">&raquo;</span>
+            <span aria-current="page" class="text-foreground">
+              Request a feature
+            </span>
+          </nav>
+
+          <h1 class="text-4xl font-bold tracking-tight text-foreground">
+            Request a feature
+          </h1>
+          <p class="text-base text-muted-foreground">
+            Tell us what would save your team the most time across AI workflows,
+            EmDash CMS publishing, integrations, or edge performance.
+          </p>
+
+          <div class="mt-8 border-t border-border pt-6">
+            <h2
+              class="font-mono text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase"
+            >
+              What helps us prioritize fastest
+            </h2>
+            <ul class="mt-3 space-y-2.5 text-sm text-muted-foreground">
+              <li>
+                Describe the workflow or blocker you run into today—not just a
+                feature name.
+              </li>
+              <li>
+                Mention how often you hit it and how many projects or teammates
+                it affects.
+              </li>
+              <li>
+                Check the{" "}
+                <a
+                  href="/roadmap/"
+                  class="font-medium text-foreground underline underline-offset-4 hover:text-accent"
+                >
+                  live roadmap
+                </a>{" "}
+                first—it may already be in progress or queued next.
+              </li>
+            </ul>
+          </div>
+
+          <p class="mt-6 text-sm text-muted-foreground">
+            Need account or billing help instead?{" "}
+            <a
+              href="/contact/"
+              class="font-medium text-foreground underline underline-offset-4 hover:text-accent"
+            >
+              Contact support
+            </a>
+            .
+          </p>
+        </div>
+
+        <div class="contact-form">
+          <FeatureRequestForm client:load />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

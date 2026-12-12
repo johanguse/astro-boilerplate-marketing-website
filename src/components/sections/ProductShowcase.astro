@@ -1,0 +1,51 @@
+---
+export interface WorkflowStep {
+  label: string;
+  desc: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  steps: WorkflowStep[];
+  headingId?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  steps,
+  headingId = "workflow-heading",
+} = Astro.props;
+---
+
+<section
+  class="workflow-section border-b border-border bg-secondary/40"
+  aria-labelledby={headingId}
+>
+  <div class="container">
+    <div class="workflow-head">
+      <div>
+        {eyebrow && <p class="hero-eyebrow">{eyebrow}</p>}
+        <h2 id={headingId}>{title}</h2>
+      </div>
+      <p>{subtitle}</p>
+    </div>
+
+    <ol class="workflow-grid">
+      {
+        steps.map((step, index) => (
+          <li class="workflow-card shadow-soft">
+            <span class="workflow-step" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3>{step.label}</h3>
+            <p>{step.desc}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

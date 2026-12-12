@@ -1,6 +1,7 @@
 ---
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
+import PageIntro from "@/components/PageIntro.astro";
 import { SITE } from "@/config";
 import Layout from "@/layouts/Layout.astro";
 import { applyBlogCacheHeaders, setAstroRouteCache } from "@/lib/blog";
@@ -79,20 +80,11 @@ const jsonLd = [
 >
   <Header />
   <main id="main-content" class="flex-1 border-b bg-background">
-    <section class="border-b bg-gradient-mesh py-16 md:py-20">
-      <div class="container">
-        <p class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
-          ROADMAP
-        </p>
-        <h1 class="max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          What we're building next
-        </h1>
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          A live view of what is actively in engineering, queued up next, and
-          intentionally out of scope—managed directly in EmDash.
-        </p>
-      </div>
-    </section>
+    <PageIntro
+      eyebrow="ROADMAP"
+      title="What we're building next"
+      description="A live view of what is actively in engineering, queued up next, and intentionally out of scope—managed directly in EmDash."
+    />
 
     <section class="border-b bg-muted/30 py-5">
       <div class="container flex flex-wrap items-center justify-between gap-4">
@@ -137,7 +129,7 @@ const jsonLd = [
         <p class="text-sm text-muted-foreground">
           {!isUnavailable && <>Updated {updatedLabel} ·{" "}</>}
           <a
-            href="/contact/"
+            href="/roadmap/request/"
             class="focus-outline font-medium text-foreground underline underline-offset-4 hover:text-accent"
           >
             Suggest a feature
