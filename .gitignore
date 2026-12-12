@@ -31,3 +31,8 @@ pnpm-debug.log*
 public/pagefind
 
 .wrangler/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

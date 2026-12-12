@@ -79,8 +79,8 @@ A modern, multilingual marketing website built with Astro, featuring a professio
 ### Prerequisites
 
 - [Bun](https://bun.sh) v1.3.8 or higher (recommended)
-- OR [Node.js](https://nodejs.org) v22.12.0 with [pnpm](https://pnpm.io) v10.6.5 (via Volta)
-- [Wrangler](https://developers.cloudflare.com/workers/wrangler/) for Cloudflare deployment
+- OR [Node.js](https://nodejs.org) v24.22.0+ with [pnpm](https://pnpm.io) v10.6.5 (via Volta)
+- The [`cf` CLI](https://developers.cloudflare.com/cf/) for Cloudflare deployment (installed as a dev dependency; runs on Node, not Bun)
 
 ### Installation
 
@@ -286,7 +286,7 @@ This site is configured for **Cloudflare Workers** deployment with the `@astrojs
 
 Deploy automatically via GitHub Actions (see `.github/workflows/deploy.yml`):
 
-1. **Optionally:** Configure the `name` property inside your `wrangler.json`.
+1. **Optionally:** Configure `worker.name` inside `cloudflare.config.ts`.
 2. In your **Cloudflare Dashboard (Workers & Pages > your-worker > Settings > Variables and Secrets)**, add:
    - `TURNSTILE_SITE_KEY`: Your Cloudflare Turnstile Site Key
    - `TURNSTILE_SECRET_KEY`: Your Cloudflare Turnstile Secret Key

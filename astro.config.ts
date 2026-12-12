@@ -1,5 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
-import { cacheCloudflare } from '@astrojs/cloudflare/cache';
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import { unified } from "@astrojs/markdown-remark";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
@@ -15,12 +15,18 @@ import {
 } from "./src/i18n/config";
 
 const isTest = process.env.VITEST === "true";
-const isDev = process.argv.includes("dev");
-const useCloudflare = !isTest && !isDev;
+// Since @astrojs/cloudflare v15, `astro dev` runs in the real Workers runtime (workerd).
+const useCloudflare = !isTest;
 
 export default defineConfig({
   output: "server",
-  adapter: useCloudflare ? cloudflare() : undefined,
+  adapter: useCloudflare
+    ? cloudflare({
+        // On-demand routes run in workerd. Prerendered routes (OG images via
+        // satori/resvg, RSS, blog pages) render at build time in Node.
+        prerenderEnvironment: "node",
+      })
+    : undefined,
   site: SITE.website,
   i18n: {
     locales: SUPPORTED_LOCALES,
