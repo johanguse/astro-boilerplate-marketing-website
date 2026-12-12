@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export function AvatarDemo() {
   return (
-    <div className="flex flex-wrap gap-4 items-center">
+    <div className="flex flex-wrap items-center gap-4">
       <Avatar>
         <AvatarFallback>JD</AvatarFallback>
       </Avatar>
@@ -12,7 +12,7 @@ export function AvatarDemo() {
       </Avatar>
 
       <Avatar className="h-20 w-20">
-        <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+        <AvatarFallback className="bg-primary text-2xl text-primary-foreground">
           MJ
         </AvatarFallback>
       </Avatar>

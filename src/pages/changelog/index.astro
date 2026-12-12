@@ -1,0 +1,207 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE } from "@/config";
+import Layout from "@/layouts/Layout.astro";
+import { applyBlogCacheHeaders, setAstroRouteCache } from "@/lib/blog";
+import { getPublishedChangelog } from "@/lib/roadmap";
+
+export const prerender = false;
+
+const { stage, items, updatedAt, cacheHint, isUnavailable } =
+  await getPublishedChangelog();
+
+applyBlogCacheHeaders(Astro.response.headers, { isError: isUnavailable });
+if (!isUnavailable) {
+  setAstroRouteCache(Astro, cacheHint);
+}
+
+const pageUrl = new URL("/changelog/", SITE.website).href;
+const updatedIso = updatedAt.toISOString().slice(0, 10);
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+const updatedLabel = formatDate(updatedAt);
+
+const formatShippedDate = (isoDate?: string) => {
+  if (!isoDate) return null;
+  const parsed = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return formatDate(parsed);
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${SITE.siteName} Changelog`,
+    url: pageUrl,
+    dateModified: updatedIso,
+    description:
+      "Recent releases, architecture upgrades, and capabilities shipped in production.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE.website,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Changelog",
+        item: pageUrl,
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`Changelog | ${SITE.siteName}`}
+  description="Recent product releases, platform improvements, and shipped updates."
+  canonicalURL={pageUrl}
+  modDatetime={updatedAt}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content" class="flex-1 border-b bg-background">
+    <section class="border-b bg-gradient-mesh py-16 md:py-20">
+      <div class="container">
+        <p class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+          CHANGELOG
+        </p>
+        <h1 class="max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          What we've shipped
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          Recent releases, design system updates, and edge platform upgrades
+          live in production—published directly from EmDash.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-b bg-muted/30 py-5">
+      <div class="container flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground shadow-soft">
+            <span aria-hidden="true" class="size-2 rounded-full bg-success" />
+            <span>{stage.label}</span>
+            <span class="font-mono text-xs text-muted-foreground">
+              {items.length}
+            </span>
+          </span>
+
+          <a
+            href="/roadmap/"
+            class="focus-outline inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground shadow-soft transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <span aria-hidden="true" class="size-2 rounded-full bg-accent" />
+            <span>Roadmap</span>
+            <span aria-hidden="true" class="text-xs text-muted-foreground">→</span>
+          </a>
+        </div>
+
+        <p class="text-sm text-muted-foreground">
+          {!isUnavailable && <>Updated {updatedLabel} ·{" "}</>}
+          <a
+            href="/contact/"
+            class="focus-outline font-medium text-foreground underline underline-offset-4 hover:text-accent"
+          >
+            Share feedback
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section id="shipped" class="section-space" aria-labelledby="heading-shipped">
+      <div class="container directory-layout">
+        <div class="directory-heading">
+          <p class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+            <span aria-hidden="true" class="size-2 rounded-full bg-success" />
+            <span>
+              {stage.label} ({items.length})
+            </span>
+          </p>
+          <h2 id="heading-shipped">{stage.label}</h2>
+          <p>{stage.summary}</p>
+        </div>
+
+        {
+          items.length > 0 ? (
+            <ol class="border-t border-border">
+              {items.map((item) => {
+                const shippedLabel = formatShippedDate(item.shippedAt);
+                return (
+                  <li class="list-none border-b border-border py-6 first:pt-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 class="text-lg font-semibold tracking-tight text-foreground">
+                        {item.title}
+                      </h3>
+                      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                        {shippedLabel && item.shippedAt && (
+                          <time
+                            datetime={item.shippedAt}
+                            class="text-muted-foreground"
+                          >
+                            {shippedLabel}
+                          </time>
+                        )}
+                        <span class="font-semibold tracking-wider text-accent uppercase">
+                          {item.area}
+                        </span>
+                      </div>
+                    </div>
+                    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                    {item.href && (
+                      <a
+                        href={item.href}
+                        class="focus-outline mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 hover:text-accent"
+                      >
+                        <span>{item.linkLabel ?? "Learn more"}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          ) : isUnavailable ? (
+            <div
+              class="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground shadow-soft"
+              aria-live="polite"
+            >
+              The changelog is temporarily unavailable. Seed EmDash locally with{" "}
+              <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
+                bun run blog:seed
+              </code>{" "}
+              or reload in a moment.
+            </div>
+          ) : (
+            <div class="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground shadow-soft">
+              No shipped releases are published yet. Check the{" "}
+              <a
+                href="/roadmap/"
+                class="font-medium text-foreground underline underline-offset-4 hover:text-accent"
+              >
+                product roadmap
+              </a>{" "}
+              to see what is in progress.
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

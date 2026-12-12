@@ -24,9 +24,9 @@ describe("SUPPORTED_LOCALES", () => {
   });
 
   it("should contain all locale keys as lowercase", () => {
-    SUPPORTED_LOCALES.forEach((localeKey) =>
-      expect(localeKey).toBe(localeKey.toLowerCase())
-    );
+    for (const localeKey of SUPPORTED_LOCALES) {
+      expect(localeKey).toBe(localeKey.toLowerCase());
+    }
   });
 
   it("should have all locale keys complaint with BCP-47", () => {

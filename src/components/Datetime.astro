@@ -1,15 +1,16 @@
 ---
 import { DateTime } from "luxon";
+import IconCalendar from "@/assets/icons/IconCalendar.svg";
 import { SITE } from "@/config";
 import { getLocaleInfo, translateFor } from "@/i18n/utils";
-import IconCalendar from "@/assets/icons/IconCalendar.svg";
+import { visibleModDatetime } from "@/lib/blogHelpers";
 
 export interface Props {
   class?: string;
   size?: "sm" | "lg";
-  timezone: string | undefined;
+  timezone?: string;
   pubDatetime: string | Date;
-  modDatetime: string | Date | undefined | null;
+  modDatetime?: string | Date | null;
 }
 
 const {
@@ -21,42 +22,55 @@ const {
 } = Astro.props;
 
 const currentLocale = Astro.currentLocale;
-
 const LOCALE = getLocaleInfo(currentLocale);
-
 const t = translateFor(currentLocale);
 
-/* ========== Formatted Datetime ========== */
-const latestDatetime =
-  modDatetime && modDatetime > pubDatetime ? modDatetime : pubDatetime;
-const datetime = DateTime.fromJSDate(new Date(latestDatetime))
-  .setZone(postTimezone || SITE.timezone)
-  .setLocale(LOCALE.langTag);
+const pubDate = new Date(pubDatetime);
+const modDate = modDatetime ? new Date(modDatetime) : undefined;
+const shownMod = visibleModDatetime({
+  pubDatetime: pubDate,
+  modDatetime: modDate,
+  timezone: postTimezone,
+});
 
-const date = datetime.toFormat("d MMM, yyyy"); // e.g., '22 Mar, 2025'
-const time = datetime.toFormat("hh:mm a"); // e.g., '08:30 PM'
+const tz = postTimezone || SITE.timezone;
+const pubDt = DateTime.fromJSDate(pubDate)
+  .setZone(tz)
+  .setLocale(LOCALE.langTag);
+const modDt = shownMod
+  ? DateTime.fromJSDate(shownMod).setZone(tz).setLocale(LOCALE.langTag)
+  : undefined;
+
+const pubLabel = pubDt.toFormat("d MMM yyyy");
+const modLabel = modDt?.toFormat("d MMM yyyy");
 ---
 
-<div class:list={["flex items-end space-x-2 opacity-80", className]}>
+<div
+  class:list={[
+    "flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground",
+    className,
+  ]}
+>
   <IconCalendar
+    aria-hidden="true"
     class:list={[
-      "inline-block size-6 min-w-[1.375rem]",
-      { "scale-90": size === "sm" },
+      "inline-block size-4 shrink-0",
+      { "size-5": size === "lg" },
     ]}
   />
-  {
-    modDatetime && modDatetime > pubDatetime ? (
-      <span class:list={["text-sm italic", { "sm:text-base": size === "lg" }]}>
-        {t("date.updated")}:
-      </span>
-    ) : (
-      <span class="sr-only">{t("date.published")}:</span>
-    )
-  }
-  <span class:list={["text-sm italic", { "sm:text-base": size === "lg" }]}>
-    <time datetime={datetime.toISO()}>{date}</time>
-    <span aria-hidden="true"> | </span>
-    <span class="sr-only">&nbsp;at&nbsp;</span>
-    <span class="text-nowrap">{time}</span>
+  <span class:list={["text-xs font-medium", { "sm:text-sm": size === "lg" }]}>
+    <span class="sr-only">{t("date.published")}: </span>
+    <time datetime={pubDt.toISO()}>{pubLabel}</time>
+    {
+      modDt && modLabel && (
+        <>
+          <span aria-hidden="true" class="mx-1.5">·</span>
+          <span>
+            {t("date.updated")}:{" "}
+            <time datetime={modDt.toISO()}>{modLabel}</time>
+          </span>
+        </>
+      )
+    }
   </span>
 </div>

@@ -21,4 +21,4 @@ Built with modern web technologies including Astro, React, Tailwind CSS, and pow
 
 ## Get Started
 
-Ready to transform your workflow? [Start your free trial](/signup) today!
+Ready to transform your workflow? [View pricing](/pricing) today!

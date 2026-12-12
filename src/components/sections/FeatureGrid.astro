@@ -1,57 +1,110 @@
 ---
+import {
+  Activity,
+  BarChart3,
+  Code2,
+  FileText,
+  Globe,
+  LayoutGrid,
+  PenTool,
+  Plug,
+  RefreshCw,
+  Search,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
+
+export type FeatureIconKey =
+  | "file-text"
+  | "pen-tool"
+  | "bar-chart"
+  | "shield-check"
+  | "globe"
+  | "plug"
+  | "search"
+  | "zap"
+  | "code"
+  | "layout"
+  | "activity"
+  | "refresh";
+
 interface Feature {
-  icon?: string;
+  icon?: FeatureIconKey;
   title: string;
   description: string;
 }
 
 interface Props {
+  eyebrow?: string;
   title?: string;
   subtitle?: string;
   features: Feature[];
 }
 
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+const iconMap = {
+  "file-text": FileText,
+  "pen-tool": PenTool,
+  "bar-chart": BarChart3,
+  "shield-check": ShieldCheck,
+  globe: Globe,
+  plug: Plug,
+  search: Search,
+  zap: Zap,
+  code: Code2,
+  layout: LayoutGrid,
+  activity: Activity,
+  refresh: RefreshCw,
+} as const;
 
-const { title = "Features", subtitle, features } = Astro.props;
+const { eyebrow, title = "Features", subtitle, features } = Astro.props;
 ---
 
-<section class="py-20 md:py-32">
-  <div class="container max-w-7xl">
-    {(title || subtitle) && (
-      <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-4">
-          {title}
-        </h2>
-        {subtitle && (
-          <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
-            {subtitle}
-          </p>
-        )}
-      </div>
-    )}
+<section class="section-space">
+  <div class="container">
+    {
+      (title || subtitle) && (
+        <div class="mx-auto mb-14 max-w-3xl text-center">
+          {eyebrow && (
+            <p class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+              {eyebrow}
+            </p>
+          )}
+          <h2 class="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+            {title}
+          </h2>
+          {subtitle && (
+            <p class="text-lg leading-relaxed text-muted-foreground">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      )
+    }
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {features.map((feature) => (
-        <Card
-          className="h-full border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-soft-lg rounded-2xl group cursor-pointer"
-          client:load
-        >
-          <CardHeader>
-            {feature.icon && (
-              <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
-                <span class="text-3xl">{feature.icon}</span>
-              </div>
-            )}
-            <CardTitle className="text-2xl">{feature.title}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <CardDescription className="text-base leading-relaxed">
-              {feature.description}
-            </CardDescription>
-          </CardContent>
-        </Card>
-      ))}
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((feature) => {
+          const Icon = feature.icon ? iconMap[feature.icon] : undefined;
+          return (
+            <article class="flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-soft transition-colors duration-200 hover:border-accent/50">
+              {Icon && (
+                <div
+                  aria-hidden="true"
+                  class="mb-5 flex size-11 items-center justify-center rounded-lg border border-border bg-secondary text-accent"
+                >
+                  <Icon className="size-5" />
+                </div>
+              )}
+              <h3 class="mb-2 text-lg font-semibold tracking-tight text-foreground">
+                {feature.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-muted-foreground">
+                {feature.description}
+              </p>
+            </article>
+          );
+        })
+      }
     </div>
   </div>
 </section>

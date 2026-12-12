@@ -1,0 +1,69 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { getRelativeLocalePath, translateFor } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+import {
+  applyBlogCacheHeaders,
+  CATEGORY_TAXONOMY,
+  getLocaleTerms,
+  parseLocaleParam,
+  setAstroRouteCache,
+} from "@/lib/blog";
+
+export const prerender = false;
+
+const locale = parseLocaleParam(Astro.params.locale);
+if (!locale) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+const { terms: categories, cacheHint } = await getLocaleTerms(
+  CATEGORY_TAXONOMY,
+  locale
+);
+
+applyBlogCacheHeaders(Astro.response.headers);
+setAstroRouteCache(Astro, cacheHint);
+
+const t = translateFor(locale);
+---
+
+<Layout title={`${t("categories")} | ${t("site.title")}`} description={t("categories.desc")}>
+  <Header />
+  <Main pageTitle={t("categories")} pageDesc={t("categories.desc")}>
+    {
+      categories.length === 0 ? (
+        <p class="text-muted-foreground">{t("blog.empty")}</p>
+      ) : (
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {categories.map((cat) => (
+            <a
+              href={getRelativeLocalePath(locale, `/categories/${cat.slug}/`)}
+              class="focus-outline group rounded-xl border border-border bg-card p-5 shadow-soft transition-colors hover:border-accent/60"
+            >
+              <div class="flex items-baseline justify-between gap-2">
+                <h2 class="text-lg font-semibold text-foreground group-hover:text-accent">
+                  {cat.label}
+                </h2>
+                {cat.count !== undefined && (
+                  <span class="font-mono text-xs text-muted-foreground">
+                    {cat.count}
+                  </span>
+                )}
+              </div>
+              {cat.description && (
+                <p class="mt-2 text-sm text-muted-foreground">
+                  {cat.description}
+                </p>
+              )}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </Main>
+  <Footer />
+</Layout>

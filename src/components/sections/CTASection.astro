@@ -1,4 +1,6 @@
 ---
+import { ArrowRight } from "lucide-react";
+
 interface Props {
   title: string;
   subtitle?: string;
@@ -9,64 +11,77 @@ interface Props {
   variant?: "default" | "gradient";
 }
 
-import { Button } from "@/components/ui/button";
-
 const {
   title,
   subtitle,
   primaryCta = "Get Started",
-  primaryCtaHref = "#",
+  primaryCtaHref = "/pricing",
   secondaryCta,
-  secondaryCtaHref = "#",
+  secondaryCtaHref = "/contact",
   variant = "default",
 } = Astro.props;
 
-const bgClass =
-  variant === "gradient"
-    ? "bg-gradient-to-br from-primary via-primary to-accent"
-    : "bg-muted/50";
-const textClass = variant === "gradient" ? "text-white" : "text-foreground";
+const isInverted = variant === "gradient";
 ---
 
-<section class={`py-20 md:py-32 ${bgClass}`}>
-  <div class="container max-w-5xl">
-    <div class="text-center">
-      <h2 class={`text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl mb-6 ${textClass}`}>
+<section class="section-space border-t border-border">
+  <div class="container">
+    <div
+      class:list={[
+        "rounded-2xl border px-8 py-14 text-center shadow-soft-lg md:px-14 md:py-20",
+        isInverted
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-card text-foreground",
+      ]}
+    >
+      <h2 class="mx-auto mb-4 max-w-3xl text-balance text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
         {title}
       </h2>
 
-      {subtitle && (
-        <p class={`mx-auto mb-10 max-w-3xl text-xl leading-relaxed ${variant === "gradient" ? "text-white/90" : "text-muted-foreground"}`}>
-          {subtitle}
-        </p>
-      )}
-
-      <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
-        <Button
-          asChild
-          size="lg"
-          variant={variant === "gradient" ? "secondary" : "default"}
-          className="rounded-2xl px-8 py-6 text-lg shadow-soft-lg transition-all duration-300 hover:shadow-soft-xl"
-          client:load
-        >
-          <a href={primaryCtaHref}>
-            {primaryCta}
-          </a>
-        </Button>
-
-        {secondaryCta && (
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className={`rounded-2xl px-8 py-6 text-lg shadow-soft transition-all duration-300 hover:shadow-soft-lg ${variant === "gradient" ? "border-white/30 text-white hover:bg-white/10" : ""}`}
-            client:load
+      {
+        subtitle && (
+          <p
+            class:list={[
+              "mx-auto mb-10 max-w-2xl text-lg leading-relaxed",
+              isInverted
+                ? "text-primary-foreground/85"
+                : "text-muted-foreground",
+            ]}
           >
-            <a href={secondaryCtaHref}>
+            {subtitle}
+          </p>
+        )
+      }
+
+      <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href={primaryCtaHref}
+          class:list={[
+            "min-h-12 px-7 py-3 text-base",
+            isInverted
+              ? "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent font-semibold text-accent-foreground no-underline shadow-soft transition-colors hover:bg-accent/90 focus-outline"
+              : "btn-primary",
+          ]}
+        >
+          <span>{primaryCta}</span>
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </a>
+
+        {
+          secondaryCta && (
+            <a
+              href={secondaryCtaHref}
+              class:list={[
+                "min-h-12 px-7 py-3 text-base",
+                isInverted
+                  ? "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-primary-foreground/25 bg-transparent font-semibold text-primary-foreground no-underline transition-colors hover:bg-primary-foreground/10 focus-outline"
+                  : "btn-outline",
+              ]}
+            >
               {secondaryCta}
             </a>
-          </Button>
-        )}
+          )
+        }
       </div>
     </div>
   </div>

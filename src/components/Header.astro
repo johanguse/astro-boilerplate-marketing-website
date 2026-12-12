@@ -1,145 +1,177 @@
 ---
-import { translateFor } from "@/i18n/utils";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { Layers, Moon, Sun } from "lucide-react";
+import { SITE } from "@/config";
+import { DEFAULT_LOCALE } from "@/i18n/config";
+import { stripBaseAndLocale, translateFor } from "@/i18n/utils";
 import LanguagePicker from "./LanguagePicker.astro";
-import { Button } from "@/components/ui/button";
 import { MobileMenu } from "./MobileMenu";
-import { Sun as IconSunHigh, Moon as IconMoon } from "lucide-react";
 
 const { pathname } = Astro.url;
-const currentLocale = Astro.currentLocale;
+const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const t = translateFor(currentLocale);
 
-const currentPath =
-  pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+const unlocalizedPath = stripBaseAndLocale(currentLocale, pathname);
+const normalizedPath =
+  unlocalizedPath.endsWith("/") && unlocalizedPath !== "/"
+    ? unlocalizedPath.slice(0, -1)
+    : unlocalizedPath;
 
 const isActive = (path: string) => {
-  const currentPathArray = currentPath.split("/").filter((p) => p.trim());
-  const pathArray = path.split("/").filter((p) => p.trim());
-  return currentPath === path || currentPathArray[0] === pathArray[0];
+  if (path === "/") return normalizedPath === "/";
+  return normalizedPath === path || normalizedPath.startsWith(`${path}/`);
 };
 
 const navLinks = [
-  { href: "/", label: t("home") },
-  { href: "/features", label: t("features") },
-  { href: "/pricing", label: t("pricing") },
-  { href: "/blog", label: t("blog") },
-  { href: "/about", label: t("about") },
+  {
+    href: getRelativeLocaleUrl(currentLocale, "/features"),
+    rawPath: "/features",
+    label: t("features"),
+  },
+  {
+    href: getRelativeLocaleUrl(currentLocale, "/pricing"),
+    rawPath: "/pricing",
+    label: t("pricing"),
+  },
+  {
+    href: getRelativeLocaleUrl(currentLocale, "/blog"),
+    rawPath: "/blog",
+    label: t("blog"),
+  },
+  {
+    href: "/roadmap/",
+    rawPath: "/roadmap",
+    label: t("roadmap"),
+  },
+  {
+    href: "/changelog/",
+    rawPath: "/changelog",
+    label: t("changelog"),
+  },
+  {
+    href: getRelativeLocaleUrl(currentLocale, "/about"),
+    rawPath: "/about",
+    label: t("about"),
+  },
 ];
+
+const contactHref = getRelativeLocaleUrl(currentLocale, "/contact");
+const pricingHref = getRelativeLocaleUrl(currentLocale, "/pricing");
 ---
 
-<header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-  <div class="container flex h-16 items-center justify-between">
-    <!-- Logo -->
-    <div class="flex items-center gap-6">
+<header class="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md">
+  <div class="container flex h-16 items-center justify-between gap-4">
+    <!-- Brand & Desktop Navigation -->
+    <div class="flex items-center gap-8">
       <a
-        href={getRelativeLocaleUrl(currentLocale ?? "en", "/")}
-        class="flex items-center space-x-2 font-bold text-xl"
+        href={getRelativeLocaleUrl(currentLocale, "/")}
+        class="focus-outline flex items-center gap-2.5 rounded-lg text-lg font-bold tracking-tight text-foreground"
       >
-        <span class="text-primary">⚡</span>
-        <span>{t("site.title")}</span>
+        <span
+          aria-hidden="true"
+          class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-soft"
+        >
+          <Layers className="size-4" />
+        </span>
+        <span>{SITE.siteName}</span>
       </a>
-      
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6">
-        {navLinks.map(link => (
-          <a
-            href={getRelativeLocaleUrl(currentLocale ?? "en", link.href)}
-            class:list={[
-              "text-sm font-medium transition-colors hover:text-primary",
-              isActive(link.href) ? "text-foreground" : "text-muted-foreground"
-            ]}
-          >
-            {link.label}
-          </a>
-        ))}
+
+      <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+        {
+          navLinks.map((link) => {
+            const active = isActive(link.rawPath);
+            return (
+              <a
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                class:list={[
+                  "focus-outline inline-flex min-h-10 items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-secondary font-semibold text-foreground"
+                    : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
+                ]}
+              >
+                {link.label}
+              </a>
+            );
+          })
+        }
       </nav>
     </div>
 
     <!-- Right side actions -->
-    <div class="flex items-center gap-4">
-      <!-- Language Picker -->
+    <div class="flex items-center gap-2">
       <div class="hidden sm:block">
         <LanguagePicker />
       </div>
-      
-      <!-- Theme Toggle -->
+
       <button
         id="theme-btn"
-        class="focus-outline p-2 hover:text-accent transition-colors"
+        type="button"
+        class="focus-outline inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         title={t("toggleLightAndDark")}
         aria-label={t("toggleLightAndDark")}
-        aria-live="polite"
       >
-        <IconSunHigh id="sun-svg" className="scale-125 hover:rotate-12 transition-transform" />
-        <IconMoon id="moon-svg" className="hidden scale-125 hover:-rotate-12 transition-transform" />
+        <Sun id="sun-svg" aria-hidden="true" className="size-5" />
+        <Moon id="moon-svg" aria-hidden="true" className="hidden size-5" />
       </button>
 
-      <!-- CTA Buttons (Desktop) -->
-      <div class="hidden lg:flex items-center gap-2">
-        <Button variant="ghost" size="sm" client:load>
-          <a href="/login" class="no-underline">{t("signIn")}</a>
-        </Button>
-        <Button size="sm" className="rounded-xl" client:load>
-          <a href="/signup" class="no-underline">{t("startFree")}</a>
-        </Button>
+      <div class="hidden items-center gap-2 lg:flex">
+        <a
+          href={contactHref}
+          class="focus-outline inline-flex min-h-10 items-center justify-center rounded-lg px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          {t("contact")}
+        </a>
+        <a href={pricingHref} class="btn-primary min-h-10 px-4 py-2">
+          {t("startFree")}
+        </a>
       </div>
 
-      <!-- Mobile Menu -->
-      <MobileMenu navLinks={navLinks} client:load />
+      <MobileMenu
+        navLinks={navLinks.map(({ href, label }) => ({ href, label }))}
+        contactHref={contactHref}
+        contactLabel={t("contact")}
+        ctaHref={pricingHref}
+        ctaLabel={t("startFree")}
+        menuLabel={t("a11y.openMenu")}
+        client:idle
+      />
     </div>
   </div>
 </header>
 
 <script>
-  function setupTheme() {
-    const theme = (() => {
-      if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-        return localStorage.getItem("theme");
-      }
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        return "dark";
-      }
-      return "light";
-    })();
-
-    if (theme === "light") {
-      document.documentElement.setAttribute("data-theme", "light");
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
-
-    window.localStorage.setItem("theme", theme || "light");
-  }
-
-  setupTheme();
-  document.addEventListener("astro:after-swap", setupTheme);
-
-  function attachThemeToggle() {
-    const themeBtn = document.querySelector("#theme-btn");
+  function syncThemeIcons() {
     const sunSvg = document.querySelector("#sun-svg");
     const moonSvg = document.querySelector("#moon-svg");
+    const currentTheme =
+      document.documentElement.getAttribute("data-theme") ??
+      localStorage.getItem("theme") ??
+      "light";
 
-    const theme = localStorage.getItem("theme");
-    if (theme === "dark") {
+    if (currentTheme === "dark") {
       sunSvg?.classList.add("hidden");
       moonSvg?.classList.remove("hidden");
+    } else {
+      sunSvg?.classList.remove("hidden");
+      moonSvg?.classList.add("hidden");
     }
+  }
 
-    themeBtn?.addEventListener("click", () => {
-      const currentTheme = document.documentElement.getAttribute("data-theme");
+  function attachThemeToggle() {
+    syncThemeIcons();
+    const themeBtn = document.querySelector("#theme-btn") as HTMLButtonElement | null;
+    if (!themeBtn || themeBtn.dataset.bound === "true") return;
+    themeBtn.dataset.bound = "true";
+
+    themeBtn.addEventListener("click", () => {
+      const currentTheme =
+        document.documentElement.getAttribute("data-theme") ?? "light";
       const newTheme = currentTheme === "light" ? "dark" : "light";
-      
       document.documentElement.setAttribute("data-theme", newTheme);
       localStorage.setItem("theme", newTheme);
-      
-      if (newTheme === "dark") {
-        sunSvg?.classList.add("hidden");
-        moonSvg?.classList.remove("hidden");
-      } else {
-        sunSvg?.classList.remove("hidden");
-        moonSvg?.classList.add("hidden");
-      }
+      syncThemeIcons();
     });
   }
 

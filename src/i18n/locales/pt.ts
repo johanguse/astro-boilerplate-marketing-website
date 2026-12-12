@@ -114,7 +114,7 @@ const PTLocale: I18nStrings = {
   "home.hero.title": "Superpoderes de IA para o seu negócio",
   "home.hero.subtitle":
     "Transforme seu fluxo de trabalho com inteligência documental alimentada por IA, geração de conteúdo e análise. Comece grátis, escale conforme você cresce.",
-  "home.hero.badge": "🚀 Alimentado por GPT-4 e Claude",
+  "home.hero.badge": "Alimentado por GPT-4 e Claude",
   "home.features.title": "Tudo o que você precisa para ter sucesso",
   "home.features.subtitle":
     "Recursos de IA prontos para produção que geram valor empresarial real",
@@ -174,7 +174,7 @@ const PTLocale: I18nStrings = {
   "features.meta.title": "Recursos - Plataforma SaaS com IA",
   "features.meta.description":
     "Descubra recursos poderosos de IA incluindo inteligência de documentos, geração de conteúdo, análises e mais.",
-  "features.hero.badge": "🚀 Alimentado por GPT-4 e Claude",
+  "features.hero.badge": "Alimentado por GPT-4 e Claude",
   "features.hero.title": "Superpoderes de IA para seu negócio",
   "features.hero.subtitle":
     "Tudo o que você precisa para construir, escalar e gerenciar uma aplicação SaaS alimentada por IA. Do processamento de documentos à geração de conteúdo e análises.",
@@ -222,7 +222,8 @@ const PTLocale: I18nStrings = {
   "features.tech.async.title": "Processamento Assíncrono",
   "features.tech.async.desc":
     "Processamento de trabalhos em segundo plano com Celery para operações de IA pesadas que não bloqueiam seu app.",
-  "features.cta.title": "Pronto para experimentar a produtividade alimentada por IA?",
+  "features.cta.title":
+    "Pronto para experimentar a produtividade alimentada por IA?",
   "features.cta.subtitle":
     "Comece com nosso plano gratuito e faça upgrade conforme você cresce",
   // Pricing page
@@ -248,8 +249,7 @@ const PTLocale: I18nStrings = {
   "pricing.plan.pro.badge": "Mais Popular",
   "pricing.plan.pro.cta": "Começar Pro",
   "pricing.plan.business.name": "Empresarial",
-  "pricing.plan.business.description":
-    "Capacidades de IA de nível empresarial",
+  "pricing.plan.business.description": "Capacidades de IA de nível empresarial",
   "pricing.plan.business.cta": "Contatar Vendas",
   "pricing.period.month": "mês",
   "pricing.feature.aiCredits": "{count} Créditos de IA/mês",
@@ -282,6 +282,33 @@ const PTLocale: I18nStrings = {
     "Junte-se a milhares de equipes já usando nossa plataforma de IA",
   "pricing.cta.primary": "Iniciar Teste Gratuito",
   "pricing.cta.secondary": "Contatar Vendas",
+  categories: "Categorias",
+  "categories.desc": "Explore artigos por tópico.",
+  category: "Categoria",
+  "category.desc": 'Todos os artigos na categoria "{name}".',
+  "blog.summary": "Exibindo {start}–{end} de {total} artigos",
+  "blog.empty": "Nenhum artigo publicado ainda.",
+  "blog.read": "Ler artigo",
+  "preview.banner": "Modo de visualização — este rascunho não está publicado.",
+  "search.resultsCount": '{count} resultado(s) para "{query}"',
+  "search.noResults": 'Nenhum artigo encontrado para "{query}".',
+  roadmap: "Roadmap",
+  changelog: "Changelog",
+  contact: "Contato",
+  "footer.product": "Produto",
+  "footer.company": "Empresa",
+  "footer.legal": "Legal",
+  "footer.privacy": "Privacidade",
+  "footer.terms": "Termos de Serviço",
+  "footer.security": "Segurança",
+  "footer.gdpr": "GDPR",
+  "footer.manageCookies": "Preferências de Cookies",
+  "footer.stayUpdated": "Fique atualizado",
+  "footer.newsletterDesc":
+    "Atualizações de produto e notas de engenharia direto do nosso changelog.",
+  "hero.trustedBy": "Projetado para os principais ecossistemas de IA e edge",
+  "pricing.guarantee":
+    "Todos os planos incluem suporte 24/7 e garantia de reembolso de 14 dias.",
 };
 
 export default PTLocale;

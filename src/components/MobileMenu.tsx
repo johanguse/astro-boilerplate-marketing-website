@@ -1,36 +1,68 @@
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+interface MobileMenuProps {
+  navLinks: Array<{ href: string; label: string }>;
+  contactHref: string;
+  contactLabel: string;
+  ctaHref: string;
+  ctaLabel: string;
+  menuLabel: string;
+}
 
 export function MobileMenu({
   navLinks,
-}: {
-  navLinks: Array<{ href: string; label: string }>;
-}) {
+  contactHref,
+  contactLabel,
+  ctaHref,
+  ctaLabel,
+  menuLabel,
+}: MobileMenuProps) {
   return (
     <Sheet>
-      <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden">
-          <Menu className="h-5 w-5" />
-          <span className="sr-only">Toggle menu</span>
-        </Button>
+      <SheetTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-11 md:hidden"
+            aria-label={menuLabel}
+          />
+        }
+      >
+        <Menu aria-hidden="true" className="size-5" />
       </SheetTrigger>
       <SheetContent side="right">
-        <nav className="flex flex-col gap-4 mt-8">
+        <SheetHeader>
+          <SheetTitle>Navigation</SheetTitle>
+        </SheetHeader>
+        <nav
+          aria-label="Mobile navigation"
+          className="mt-4 flex flex-col gap-1"
+        >
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-lg font-medium hover:text-primary transition-colors"
+              className="flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-foreground transition-colors focus-outline hover:bg-secondary"
             >
               {link.label}
             </a>
           ))}
-          <div className="flex flex-col gap-2 mt-4 pt-4 border-t">
-            <Button variant="ghost" className="w-full justify-start">
-              Sign In
-            </Button>
-            <Button className="w-full">Start Free</Button>
+          <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+            <a href={contactHref} className="w-full btn-outline">
+              {contactLabel}
+            </a>
+            <a href={ctaHref} className="w-full btn-primary">
+              {ctaLabel}
+            </a>
           </div>
         </nav>
       </SheetContent>

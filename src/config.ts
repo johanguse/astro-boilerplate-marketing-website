@@ -1,21 +1,17 @@
-export const BLOG_PATH = "src/data/blog";
-
 export const SITE = {
   website: "https://your-domain.com/", // replace this with your deployed domain
+  siteName: "CloudScale AI",
   author: "Johan Guse",
-  profile: "https://your-github-username.github.io",
+  profile: "https://github.com/johanguse",
   ogImage: "og-image.jpg",
   lightAndDarkMode: true,
   postPerIndex: 4,
-  postPerPage: 4,
+  postPerPage: 6,
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
   showArchives: true,
-  showBackButton: true, // show back button in post detail
-  editPost: {
-    enabled: true,
-    url: "https://github.com/your-username/your-repo/edit/main/",
-  },
+  showBackButton: true,
   dynamicOgImage: true,
-  lang: "en", // html lang code. Set this empty and default will be "en"
-  timezone: "Asia/Bangkok", // Default global timezone (IANA format) https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  lang: "en",
+  timezone: "UTC", // Default global timezone (IANA format)
+  appUrl: "https://app.your-domain.com", // Companion SaaS app URL (e.g. cloudflare-fullstack-boilerplate)
 } as const;

@@ -1,112 +1,24 @@
-import satori from "satori";
-// import { html } from "satori-html";
+import satori from "@cf-wasm/satori";
+import { SITE } from "@/config";
 import { translateFor } from "@/i18n/utils";
 import loadGoogleFonts from "../loadGoogleFont";
 
-// const markup = html`<div
-//       style={{
-//         background: "#fefbfb",
-//         width: "100%",
-//         height: "100%",
-//         display: "flex",
-//         alignItems: "center",
-//         justifyContent: "center",
-//       }}
-//     >
-//       <div
-//         style={{
-//           position: "absolute",
-//           top: "-1px",
-//           right: "-1px",
-//           border: "4px solid #000",
-//           background: "#ecebeb",
-//           opacity: "0.9",
-//           borderRadius: "4px",
-//           display: "flex",
-//           justifyContent: "center",
-//           margin: "2.5rem",
-//           width: "88%",
-//           height: "80%",
-//         }}
-//       />
-
-//       <div
-//         style={{
-//           border: "4px solid #000",
-//           background: "#fefbfb",
-//           borderRadius: "4px",
-//           display: "flex",
-//           justifyContent: "center",
-//           margin: "2rem",
-//           width: "88%",
-//           height: "80%",
-//         }}
-//       >
-//         <div
-//           style={{
-//             display: "flex",
-//             flexDirection: "column",
-//             justifyContent: "space-between",
-//             margin: "20px",
-//             width: "90%",
-//             height: "90%",
-//           }}
-//         >
-//           <p
-//             style={{
-//               fontSize: 72,
-//               fontWeight: "bold",
-//               maxHeight: "84%",
-//               overflow: "hidden",
-//             }}
-//           >
-//             {post.data.title}
-//           </p>
-//           <div
-//             style={{
-//               display: "flex",
-//               justifyContent: "space-between",
-//               width: "100%",
-//               marginBottom: "8px",
-//               fontSize: 28,
-//             }}
-//           >
-//             <span>
-//               by{" "}
-//               <span
-//                 style={{
-//                   color: "transparent",
-//                 }}
-//               >
-//                 "
-//               </span>
-//               <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-//                 {post.data.author}
-//               </span>
-//             </span>
-
-//             <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-//               {SITE.title}
-//             </span>
-//           </div>
-//         </div>
-//       </div>
-//     </div>`;
-
 export default async (post, localeKey, localeConfig) => {
   const t = translateFor(localeKey);
-
   const { direction } = localeConfig;
 
   const siteTitle =
     direction === "rtl"
-      ? t("site.title").split(" ").reverse().join(" ")
-      : t("site.title");
+      ? SITE.siteName.split(" ").reverse().join(" ")
+      : SITE.siteName;
+
+  const rawTitle = post.title ?? post.data?.title ?? "";
+  const rawAuthor = post.author ?? post.data?.author ?? SITE.author;
 
   const postTitle =
     direction === "rtl"
-      ? `${post.data.title}`.split(" ").reverse().join(" ")
-      : post.data.title;
+      ? `${rawTitle}`.split(" ").reverse().join(" ")
+      : rawTitle;
 
   const by = t("by");
 
@@ -115,119 +27,92 @@ export default async (post, localeKey, localeConfig) => {
       type: "div",
       props: {
         style: {
-          background: "#fefbfb",
+          background: "#0F172A",
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          padding: "48px",
         },
         children: [
           {
             type: "div",
             props: {
               style: {
-                position: "absolute",
-                top: "-1px",
-                right: "-1px",
-                border: "4px solid #000",
-                background: "#ecebeb",
-                opacity: "0.9",
-                borderRadius: "4px",
+                background: "#F8FAFC",
+                border: "2px solid #E2E8F0",
+                borderRadius: "20px",
                 display: "flex",
-                justifyContent: "center",
-                margin: "2.5rem",
-                width: "88%",
-                height: "80%",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                padding: "56px",
+                width: "100%",
+                height: "100%",
               },
-            },
-          },
-          {
-            type: "div",
-            props: {
-              style: {
-                border: "4px solid #000",
-                background: "#fefbfb",
-                borderRadius: "4px",
-                display: "flex",
-                justifyContent: "center",
-                margin: "2rem",
-                width: "88%",
-                height: "80%",
-              },
-              children: {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    margin: "20px",
-                    width: "90%",
-                    height: "90%",
+              children: [
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "12px",
+                      fontSize: 24,
+                      fontWeight: 700,
+                      color: "#0369A1",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.08em",
+                    },
+                    children: siteTitle,
                   },
-                  children: [
-                    {
-                      type: "p",
-                      props: {
-                        style: {
-                          fontSize: 72,
-                          fontWeight: "bold",
-                          maxHeight: "84%",
-                          overflow: "hidden",
-                        },
-                        children: postTitle,
-                      },
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          justifyContent: "space-between",
-                          width: "100%",
-                          marginBottom: "8px",
-                          fontSize: 28,
-                        },
-                        children: [
-                          {
-                            type: "span",
-                            props: {
-                              children: [
-                                `${by} `,
-                                {
-                                  type: "span",
-                                  props: {
-                                    style: { color: "transparent" },
-                                    children: '"',
-                                  },
-                                },
-                                {
-                                  type: "span",
-                                  props: {
-                                    style: {
-                                      overflow: "hidden",
-                                      fontWeight: "bold",
-                                    },
-                                    children: post.data.author,
-                                  },
-                                },
-                              ],
-                            },
-                          },
-                          {
-                            type: "span",
-                            props: {
-                              style: { overflow: "hidden", fontWeight: "bold" },
-                              children: siteTitle,
-                            },
-                          },
-                        ],
-                      },
-                    },
-                  ],
                 },
-              },
+                {
+                  type: "p",
+                  props: {
+                    style: {
+                      fontSize: 60,
+                      fontWeight: 700,
+                      lineHeight: 1.15,
+                      color: "#020617",
+                      maxHeight: "65%",
+                      overflow: "hidden",
+                      margin: 0,
+                    },
+                    children: postTitle,
+                  },
+                },
+                {
+                  type: "div",
+                  props: {
+                    style: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      width: "100%",
+                      borderTop: "2px solid #E2E8F0",
+                      paddingTop: "24px",
+                      fontSize: 26,
+                      color: "#475569",
+                    },
+                    children: [
+                      {
+                        type: "span",
+                        props: {
+                          children: `${by} ${rawAuthor}`,
+                        },
+                      },
+                      {
+                        type: "span",
+                        props: {
+                          style: { fontWeight: 700, color: "#0F172A" },
+                          children: new URL(SITE.website).hostname,
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
             },
           },
         ],
@@ -238,7 +123,7 @@ export default async (post, localeKey, localeConfig) => {
       height: 630,
       embedFont: true,
       fonts: await loadGoogleFonts(
-        postTitle + post.data.author + siteTitle + by,
+        postTitle + rawAuthor + siteTitle + by + new URL(SITE.website).hostname,
         localeConfig.googleFontName
       ),
     }

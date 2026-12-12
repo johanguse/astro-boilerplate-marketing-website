@@ -23,7 +23,7 @@ export const localeToProfile = {
     messages: ENLocale,
     langTag: "en-US",
     direction: "ltr",
-    googleFontName: "Inter",
+    googleFontName: "Plus Jakarta Sans",
     default: true,
   },
   es: {
@@ -31,28 +31,28 @@ export const localeToProfile = {
     messages: ESLocale,
     langTag: "es-ES",
     direction: "ltr",
-    googleFontName: "Inter",
+    googleFontName: "Plus Jakarta Sans",
   },
   fr: {
     name: "Français",
     messages: FRLocale,
     langTag: "fr-FR",
     direction: "ltr",
-    googleFontName: "Inter",
+    googleFontName: "Plus Jakarta Sans",
   },
   de: {
     name: "Deutsch",
     messages: DELocale,
     langTag: "de-DE",
     direction: "ltr",
-    googleFontName: "Inter",
+    googleFontName: "Plus Jakarta Sans",
   },
   pt: {
     name: "Português",
     messages: PTLocale,
     langTag: "pt-PT",
     direction: "ltr",
-    googleFontName: "Inter",
+    googleFontName: "Plus Jakarta Sans",
   },
 } satisfies Record<string, LocaleProfile>;
 

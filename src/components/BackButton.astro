@@ -1,23 +1,23 @@
 ---
-import { translateFor } from "@/i18n/utils";
-import { SITE } from "@/config";
-import LinkButton from "./LinkButton.astro";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
+import { SITE } from "@/config";
+import { getRelativeLocalePath, translateFor } from "@/i18n/utils";
+import LinkButton from "./LinkButton.astro";
 
 const currentLocale = Astro.currentLocale;
-
 const t = translateFor(currentLocale);
+const defaultBackHref = getRelativeLocalePath(currentLocale, "/blog/");
 ---
 
 {
   SITE.showBackButton && (
-    <div class="mx-auto flex w-full max-w-app items-center justify-start px-2">
+    <div class="mx-auto flex w-full max-w-app items-center justify-start px-4">
       <LinkButton
         id="back-button"
-        href="/"
-        class="focus-outline mt-8 mb-2 flex hover:text-foreground/75"
+        href={defaultBackHref}
+        class="focus-outline mt-8 mb-2 inline-flex min-h-10 items-center gap-1 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
-        <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
+        <IconChevronLeft aria-hidden="true" class="inline-block size-5 rtl:rotate-180" />
         <span>{t("navigation.goBack")}</span>
       </LinkButton>
     </div>
@@ -25,13 +25,10 @@ const t = translateFor(currentLocale);
 }
 
 <script>
-  /* Update Search Praam */
   function updateGoBackUrl() {
     const backButton: HTMLAnchorElement | null =
       document.querySelector("#back-button");
-
     const backUrl = sessionStorage.getItem("backUrl");
-
     if (backUrl && backButton) {
       backButton.href = backUrl;
     }

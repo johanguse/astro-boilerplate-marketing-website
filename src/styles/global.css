@@ -2,115 +2,129 @@
 @import "tw-animate-css";
 @import "./typography.css";
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ─── Design System: B2B SaaS — Navy + Sky Blue (OKLCH) ──────────────────────
+   Aligned with cloudflare-fullstack-boilerplate & UI/UX Pro Max guidelines:
+   - Typography: Plus Jakarta Sans + IBM Plex Mono
+   - Surfaces: Slate-50 (#F8FAFC) + crisp white cards in light mode;
+               Slate-950 (#020617) + Slate-900 cards in dark mode
+   - Primary: Deep Navy (#0F172A) with Sky Blue (#0369A1 / #0284C7) accent ring
+   - Accessibility: WCAG AA 4.5:1+ contrast, visible focus rings, reduced motion
+──────────────────────────────────────────────────────────────────────────── */
 
 :root,
 html[data-theme="light"] {
-  /* Stripe-inspired Vibrant Palette */
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(240 10% 10%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(240 10% 10%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(240 10% 10%);
+  --radius: 0.625rem;
 
-  /* Rich Purple Primary (Stripe-inspired) */
-  --primary: hsl(257 73% 55%);
-  --primary-foreground: hsl(0 0% 100%);
+  /* Surfaces */
+  --background: oklch(0.984 0.003 247.9); /* slate-50 #F8FAFC */
+  --foreground: oklch(0.145 0.028 261.5); /* slate-950 #020617 */
+  --card: oklch(1 0 0); /* white */
+  --card-foreground: oklch(0.145 0.028 261.5);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0.028 261.5);
 
-  /* Warm Secondary Accent */
-  --secondary: hsl(31 100% 96%);
-  --secondary-foreground: hsl(31 90% 40%);
+  /* Primary — Deep Navy */
+  --primary: oklch(0.208 0.042 265.755); /* #0F172A slate-900 */
+  --primary-foreground: oklch(0.984 0.003 247.9);
 
-  /* Subtle Gray Tones */
-  --muted: hsl(240 5% 96%);
-  --muted-foreground: hsl(240 4% 46%);
+  /* Secondary — Slate-100 */
+  --secondary: oklch(0.968 0.007 247.9);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
 
-  /* Vibrant Teal Accent */
-  --accent: hsl(174 78% 45%);
-  --accent-foreground: hsl(0 0% 100%);
+  /* Muted — Slate-100 / Slate-600 (WCAG AA >= 4.5:1 on slate-50 & white) */
+  --muted: oklch(0.968 0.007 247.9);
+  --muted-foreground: oklch(0.446 0.03 256.8); /* ~#475569 slate-600 */
 
-  /* Destructive with warmth */
-  --destructive: hsl(0 72% 51%);
-  --destructive-foreground: hsl(0 0% 100%);
+  /* Accent — Sky-700 interactive highlight */
+  --accent: oklch(0.488 0.144 248.5); /* #0369A1 sky-700 */
+  --accent-foreground: oklch(1 0 0);
 
-  /* Success Green */
-  --success: hsl(142 71% 45%);
-  --success-foreground: hsl(0 0% 100%);
+  /* Adaptive contrast band (subtle cool-slate in light, deep navy in dark) */
+  --surface-ink: oklch(0.955 0.01 247.9);
+  --surface-ink-elevated: oklch(1 0 0);
+  --surface-ink-foreground: oklch(0.145 0.028 261.5);
+  --surface-ink-muted: oklch(0.446 0.03 256.8);
+  --surface-ink-border: oklch(0.895 0.012 247.9);
 
-  /* Warning Orange */
-  --warning: hsl(38 92% 50%);
-  --warning-foreground: hsl(0 0% 100%);
+  /* Semantic Status */
+  --destructive: oklch(0.555 0.225 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.527 0.154 150.069); /* emerald-700 */
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.666 0.179 58.318); /* amber-600 */
+  --warning-foreground: oklch(0.145 0.028 261.5);
 
-  /* Soft borders and inputs */
-  --border: hsl(240 6% 90%);
-  --input: hsl(240 6% 90%);
-  --ring: hsl(257 73% 55%);
+  /* Borders & Focus Ring */
+  --border: oklch(0.91 0.009 247.9); /* slate-200 #E2E8F0 */
+  --input: oklch(0.875 0.012 247.9);
+  --ring: oklch(0.488 0.144 248.5); /* sky-700 #0369A1 */
 
-  /* Increased border radius for Stripe softness */
-  --radius: 0.75rem;
-
-  /* Vibrant chart colors */
-  --chart-1: hsl(257 73% 55%);
-  --chart-2: hsl(174 78% 45%);
-  --chart-3: hsl(31 90% 55%);
-  --chart-4: hsl(142 71% 45%);
-  --chart-5: hsl(0 72% 51%);
+  /* Charts */
+  --chart-1: oklch(0.488 0.144 248.5);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.72 0.16 150);
+  --chart-5: oklch(0.64 0.19 40);
 }
 
 html[data-theme="dark"] {
-  /* Dark mode with rich contrast */
-  --background: hsl(240 10% 6%);
-  --foreground: hsl(0 0% 98%);
-  --card: hsl(240 8% 10%);
-  --card-foreground: hsl(0 0% 98%);
-  --popover: hsl(240 8% 10%);
-  --popover-foreground: hsl(0 0% 98%);
+  --background: oklch(0.129 0.021 264.7); /* slate-950 #020617 */
+  --foreground: oklch(0.984 0.003 247.9); /* slate-50 */
+  --card: oklch(0.185 0.026 264.7); /* slate-900 */
+  --card-foreground: oklch(0.984 0.003 247.9);
+  --popover: oklch(0.195 0.027 264.7);
+  --popover-foreground: oklch(0.984 0.003 247.9);
 
-  /* Brighter purple for dark mode */
-  --primary: hsl(257 73% 60%);
-  --primary-foreground: hsl(0 0% 100%);
+  /* Primary — High-contrast inverted light ink */
+  --primary: oklch(0.94 0.007 247.9);
+  --primary-foreground: oklch(0.185 0.028 264.7);
 
-  /* Warm dark secondary */
-  --secondary: hsl(31 40% 15%);
-  --secondary-foreground: hsl(31 100% 70%);
+  --secondary: oklch(0.245 0.026 264.7); /* slate-800 */
+  --secondary-foreground: oklch(0.984 0.003 247.9);
 
-  /* Dark muted tones */
-  --muted: hsl(240 5% 16%);
-  --muted-foreground: hsl(240 5% 64%);
+  --muted: oklch(0.245 0.026 264.7);
+  --muted-foreground: oklch(0.704 0.022 261.3); /* slate-400 */
 
-  /* Vibrant teal accent adjusted */
-  --accent: hsl(174 78% 50%);
-  --accent-foreground: hsl(240 10% 6%);
+  /* Accent — Sky-400 for dark mode contrast */
+  --accent: oklch(0.715 0.143 240); /* sky-400 #38BDF8 */
+  --accent-foreground: oklch(0.129 0.021 264.7);
 
-  /* Destructive adjusted for dark */
-  --destructive: hsl(0 62% 50%);
-  --destructive-foreground: hsl(0 0% 100%);
+  --surface-ink: oklch(0.105 0.02 264.7);
+  --surface-ink-elevated: oklch(0.175 0.026 264.7);
+  --surface-ink-foreground: oklch(0.984 0.003 247.9);
+  --surface-ink-muted: oklch(0.704 0.022 261.3);
+  --surface-ink-border: oklch(1 0 0 / 12%);
 
-  /* Success adjusted for dark */
-  --success: hsl(142 71% 50%);
-  --success-foreground: hsl(240 10% 6%);
+  --destructive: oklch(0.65 0.21 24);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.129 0.021 264.7);
+  --warning: oklch(0.795 0.184 86.047);
+  --warning-foreground: oklch(0.129 0.021 264.7);
 
-  /* Warning adjusted for dark */
-  --warning: hsl(38 92% 55%);
-  --warning-foreground: hsl(240 10% 6%);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.715 0.143 240);
 
-  /* Subtle dark borders */
-  --border: hsl(240 5% 20%);
-  --input: hsl(240 5% 20%);
-  --ring: hsl(257 73% 60%);
-
-  /* Vibrant chart colors for dark mode */
-  --chart-1: hsl(257 73% 60%);
-  --chart-2: hsl(174 78% 50%);
-  --chart-3: hsl(31 95% 60%);
-  --chart-4: hsl(142 71% 50%);
-  --chart-5: hsl(0 72% 55%);
+  --chart-1: oklch(0.715 0.143 240);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
 }
 
 @theme inline {
-  --font-sans: "Inter", "sans-serif";
-  --font-mono: "IBM Plex Mono", "monospace";
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-radius: var(--radius);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -135,7 +149,6 @@ html[data-theme="dark"] {
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-radius: var(--radius);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -147,52 +160,80 @@ html[data-theme="dark"] {
   * {
     @apply border-border outline-ring/50;
     scrollbar-width: auto;
-    scrollbar-color: hsl(var(--muted)) transparent;
+    scrollbar-color: var(--border) transparent;
   }
   html {
     @apply overflow-y-scroll scroll-smooth;
   }
   body {
-    @apply flex min-h-svh flex-col bg-background font-sans text-foreground selection:bg-accent/75 selection:text-background antialiased;
+    @apply flex min-h-svh flex-col overflow-x-hidden bg-background font-sans text-foreground antialiased selection:bg-accent/25 selection:text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
   }
 }
 
-/* Stripe-inspired soft shadows */
+/* Visible keyboard focus ring for interactive controls */
+@utility focus-outline {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Crisp slate-tinted elevation tokens */
 @utility shadow-soft {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 2px oklch(0.145 0.028 261.5 / 0.05),
+    0 4px 12px oklch(0.145 0.028 261.5 / 0.04);
 }
 
 @utility shadow-soft-lg {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 2px 6px oklch(0.145 0.028 261.5 / 0.06),
+    0 12px 28px oklch(0.145 0.028 261.5 / 0.08);
 }
 
 @utility shadow-soft-xl {
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 4px 12px oklch(0.145 0.028 261.5 / 0.08),
+    0 24px 56px oklch(0.145 0.028 261.5 / 0.14);
 }
 
-
-/* Gradient utilities for Stripe-style backgrounds */
-@utility bg-gradient-radial {
-  background: radial-gradient(circle at top left, var(--primary) 0%, transparent 50%),
-              radial-gradient(circle at bottom right, var(--accent) 0%, transparent 50%);
-  opacity: 0.03;
-}
-
+/* Subtle Navy + Sky ambient mesh background */
 @utility bg-gradient-mesh {
-  background: 
-    radial-gradient(at 0% 0%, hsla(257, 73%, 55%, 0.05) 0px, transparent 50%),
-    radial-gradient(at 50% 0%, hsla(174, 78%, 45%, 0.05) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(31, 90%, 55%, 0.05) 0px, transparent 50%);
+  background:
+    radial-gradient(
+      at 0% 0%,
+      color-mix(in oklab, var(--accent) 9%, transparent) 0px,
+      transparent 52%
+    ),
+    radial-gradient(
+      at 100% 10%,
+      color-mix(in oklab, var(--primary) 5%, transparent) 0px,
+      transparent 44%
+    ),
+    var(--background);
 }
 
+/* Primary & Secondary zero-JS Astro button utilities */
+@utility btn-primary {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground no-underline shadow-soft transition-[color,background-color,box-shadow,transform] duration-150 focus-outline hover:bg-primary/90 active:scale-[0.98];
+}
+
+@utility btn-accent {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-transparent bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground no-underline shadow-soft transition-[color,background-color,box-shadow,transform] duration-150 focus-outline hover:bg-accent/90 active:scale-[0.98];
+}
+
+@utility btn-outline {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground no-underline shadow-soft transition-[color,background-color,border-color,transform] duration-150 focus-outline hover:border-accent/50 hover:bg-secondary/70 active:scale-[0.98];
+}
+
+/* Unified responsive container */
 @utility container {
   margin-inline: auto;
-  padding-inline: 2rem;
+  padding-inline: 1.25rem;
+  width: 100%;
   @media (width >= --theme(--breakpoint-sm)) {
-    max-width: none;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
+    padding-inline: 2rem;
+    max-width: 80rem;
   }
 }
 
@@ -200,12 +241,93 @@ html[data-theme="dark"] {
   @apply max-w-3xl;
 }
 
-.active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-4;
+@utility section-space {
+  @apply py-16 md:py-24;
 }
 
-/* Source: https://piccalil.li/blog/a-more-modern-css-reset/ */
-/* Anything that has been anchored to should have extra scroll margin */
+/* Editorial 2-column layout for Roadmap & Changelog sections */
+.directory-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+.directory-heading {
+  position: sticky;
+  top: 5.5rem;
+}
+.directory-heading h2 {
+  @apply mb-2 text-2xl font-bold tracking-tight text-foreground;
+}
+.directory-heading p {
+  @apply text-sm leading-relaxed text-muted-foreground;
+}
+
+@media (max-width: 900px) {
+  .directory-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .directory-heading {
+    position: static;
+  }
+}
+
+.active-nav {
+  @apply font-semibold text-foreground;
+}
+
+/* Skip to content accessibility link */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px oklch(0.145 0.028 261.5 / 0.12);
+  transform: translateY(-200%);
+  transition: transform 150ms ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Subtle entrance animations */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-reveal-up {
+  animation: reveal-up 450ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Anchor scroll offset below sticky header */
 :target {
-  scroll-margin-block: 1rem;
+  scroll-margin-block: 5.5rem;
 }

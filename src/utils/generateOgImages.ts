@@ -1,6 +1,6 @@
-import { type CollectionEntry } from "astro:content";
 import { Resvg } from "@cf-wasm/resvg";
 import type { LocaleKey, LocaleProfile } from "@/i18n/config";
+import type { BlogPost } from "@/lib/blogTypes";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
 
@@ -11,7 +11,7 @@ function svgBufferToPngBuffer(svg: string): Uint8Array<ArrayBuffer> {
 }
 
 export async function generateOgImageForPost(
-  post: CollectionEntry<"blog">,
+  post: BlogPost,
   localeKey: LocaleKey,
   localeConfig: LocaleProfile
 ) {

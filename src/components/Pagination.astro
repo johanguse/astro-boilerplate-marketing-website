@@ -1,48 +1,63 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import type { Page } from "astro";
-import { getLocaleInfo, stripBaseAndLocale, translateFor } from "@/i18n/utils";
-import LinkButton from "@/components/LinkButton.astro";
 import IconArrowLeft from "@/assets/icons/IconArrowLeft.svg";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import LinkButton from "@/components/LinkButton.astro";
+import { getLocaleInfo, stripBaseAndLocale, translateFor } from "@/i18n/utils";
+import type { BlogPagination } from "@/lib/blogTypes";
 
 export interface Props {
-  page: Page<CollectionEntry<"blog">>;
+  page: BlogPagination<unknown>;
 }
 
 const t = translateFor(Astro.currentLocale);
 const LOCALE = getLocaleInfo(Astro.currentLocale);
-
 const { page } = Astro.props;
-
 const currentLocale = Astro.currentLocale;
 ---
 
 {
   page.lastPage > 1 && (
     <nav
-      class="mt-auto mb-8 flex justify-center"
+      class="mt-auto mb-8 flex items-center justify-center gap-4"
       aria-label={t("a11y.pagination")}
     >
       <LinkButton
         disabled={!page.url.prev}
-        href={stripBaseAndLocale(currentLocale, page.url.prev ?? "")}
-        class:list={["me-4 select-none", { "opacity-50": !page.url.prev }]}
-        ariaLabel="Previous"
+        href={
+          page.url.prev
+            ? stripBaseAndLocale(currentLocale, page.url.prev)
+            : ""
+        }
+        class:list={[
+          "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium select-none",
+          { "pointer-events-none opacity-45": !page.url.prev },
+        ]}
+        ariaLabel={t("pagination.prev")}
       >
-        <IconArrowLeft class="inline-block rtl:rotate-180" />{" "}
-        {t("pagination.prev")}
+        <IconArrowLeft aria-hidden="true" class="inline-block size-4 rtl:rotate-180" />
+        <span>{t("pagination.prev")}</span>
       </LinkButton>
-      {page.currentPage.toLocaleString(LOCALE.langTag)} /{" "}
-      {page.lastPage.toLocaleString(LOCALE.langTag)}
+
+      <span class="font-mono text-sm text-muted-foreground">
+        {page.currentPage.toLocaleString(LOCALE.langTag)} /{" "}
+        {page.lastPage.toLocaleString(LOCALE.langTag)}
+      </span>
+
       <LinkButton
         disabled={!page.url.next}
-        href={stripBaseAndLocale(currentLocale, page.url.next ?? "")}
-        class:list={["ms-4 select-none", { "opacity-50": !page.url.next }]}
-        ariaLabel="Next"
+        href={
+          page.url.next
+            ? stripBaseAndLocale(currentLocale, page.url.next)
+            : ""
+        }
+        class:list={[
+          "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium select-none",
+          { "pointer-events-none opacity-45": !page.url.next },
+        ]}
+        ariaLabel={t("pagination.next")}
       >
-        {t("pagination.next")}{" "}
-        <IconArrowRight class="inline-block rtl:rotate-180" />
+        <span>{t("pagination.next")}</span>
+        <IconArrowRight aria-hidden="true" class="inline-block size-4 rtl:rotate-180" />
       </LinkButton>
     </nav>
   )

@@ -1,11 +1,18 @@
 ---
-import { stripBaseAndLocale, translateFor, getRelativeLocalePath, getLocaleInfo } from "@/i18n/utils";
-import { SUPPORTED_LOCALES } from "@/i18n/config";
+import { Globe } from "lucide-react";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
+import {
+  getLocaleInfo,
+  getRelativeLocalePath,
+  stripBaseAndLocale,
+  translateFor,
+} from "@/i18n/utils";
 
-const t = translateFor(Astro.currentLocale);
+const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const t = translateFor(currentLocale);
 
 const unLocalizedPathname = stripBaseAndLocale(
-  Astro.currentLocale,
+  currentLocale,
   Astro.url.pathname
 );
 ---
@@ -13,73 +20,71 @@ const unLocalizedPathname = stripBaseAndLocale(
 <div class="relative">
   <button
     id="language-picker-btn"
-    class="group w-auto items-center justify-center px-4 py-3 sm:my-0 sm:px-2 sm:py-1"
+    type="button"
+    class="focus-outline inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
     aria-label={t("a11y.languagePicker")}
+    aria-haspopup="menu"
+    aria-expanded="false"
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="text-base transition-colors group-hover:text-accent"
-    >
-      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-      <path d="M4 5h7"></path>
-      <path d="M9 3v2c0 4.418 -2.239 8 -5 8"></path>
-      <path d="M5 9c0 2.144 2.952 3.908 6.7 4"></path>
-      <path d="M12 20l4 -9l4 9"></path>
-      <path d="M19.1 18h-6.2"></path>
-    </svg>
+    <Globe aria-hidden="true" className="size-4" />
+    <span class="font-mono text-xs uppercase">{currentLocale}</span>
   </button>
   <div
     id="language-picker-items"
-    class="absolute top-full hidden w-auto rounded-md border border-border bg-background shadow-md"
+    class="absolute right-0 top-full z-50 mt-1.5 hidden min-w-36 rounded-lg border border-border bg-popover p-1 shadow-soft-lg"
     role="menu"
     aria-orientation="vertical"
   >
     {
-      SUPPORTED_LOCALES.map(locale => (
-        <a
-          href={getRelativeLocalePath(locale, unLocalizedPathname)}
-          class="block px-4 py-2 text-sm text-foreground transition-colors hover:bg-muted hover:text-accent"
-          role="menuitem"
-        >
-          {getLocaleInfo(locale).name}
-        </a>
-      ))
+      SUPPORTED_LOCALES.map((locale) => {
+        const active = locale === currentLocale;
+        return (
+          <a
+            href={getRelativeLocalePath(locale, unLocalizedPathname)}
+            class:list={[
+              "focus-outline flex min-h-10 items-center justify-between rounded-md px-3 py-1.5 text-sm transition-colors",
+              active
+                ? "bg-secondary font-semibold text-foreground"
+                : "text-popover-foreground hover:bg-secondary/70",
+            ]}
+            role="menuitem"
+          >
+            <span>{getLocaleInfo(locale).name}</span>
+            <span class="font-mono text-xs text-muted-foreground uppercase">
+              {locale}
+            </span>
+          </a>
+        );
+      })
     }
   </div>
 </div>
 
 <script>
   function setupLanguagePicker() {
-    const langBtn = document.querySelector("#language-picker-btn");
+    const langBtn = document.querySelector("#language-picker-btn") as HTMLButtonElement | null;
     const langItems = document.querySelector("#language-picker-items");
+    if (!langBtn || !langItems || langBtn.dataset.bound === "true") return;
+    langBtn.dataset.bound = "true";
 
-    // Remove existing event listeners
-    const newLangBtn = langBtn?.cloneNode(true);
-    if (langBtn && newLangBtn) {
-      langBtn.parentNode?.replaceChild(newLangBtn, langBtn);
-    }
+    const closeMenu = () => {
+      langItems.classList.add("hidden");
+      langBtn.setAttribute("aria-expanded", "false");
+    };
 
-    // Add new event listeners
-    newLangBtn?.addEventListener("click", e => {
+    langBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      langItems?.classList.toggle("hidden");
+      const willOpen = langItems.classList.contains("hidden");
+      langItems.classList.toggle("hidden");
+      langBtn.setAttribute("aria-expanded", String(willOpen));
     });
 
-    // Close dropdown when clicking outside
-    document.addEventListener("click", () => {
-      langItems?.classList.add("hidden");
+    document.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
     });
   }
 
   setupLanguagePicker();
-
   document.addEventListener("astro:after-swap", setupLanguagePicker);
 </script>

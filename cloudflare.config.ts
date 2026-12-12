@@ -1,7 +1,10 @@
 import { bindings, defineConfig } from "cf/config";
 
 /**
- * Secret-like files were detected but not read or migrated: .env.example. Only `secrets.required` entries are migrated.
+ * Cloudflare Workers configuration using the `cf` CLI.
+ * Create the EmDash D1 database and R2 media bucket once before deploying:
+ *   npx cf d1 create astro-boilerplate-blog-db
+ *   npx cf r2 bucket create astro-boilerplate-blog-media
  * @see https://developers.cloudflare.com/workers/configuration/secrets/
  */
 
@@ -19,6 +22,8 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      DB: bindings.d1({ name: "astro-boilerplate-blog-db" }),
+      MEDIA: bindings.r2({ name: "astro-boilerplate-blog-media" }),
     },
   },
 });

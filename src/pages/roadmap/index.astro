@@ -1,0 +1,219 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE } from "@/config";
+import Layout from "@/layouts/Layout.astro";
+import { applyBlogCacheHeaders, setAstroRouteCache } from "@/lib/blog";
+import { getPublishedRoadmap } from "@/lib/roadmap";
+
+export const prerender = false;
+
+const {
+  stages: allStages,
+  shippedCount,
+  updatedAt,
+  cacheHint,
+  isUnavailable,
+} = await getPublishedRoadmap();
+const stages = allStages.filter((stage) => stage.items.length > 0);
+
+applyBlogCacheHeaders(Astro.response.headers, { isError: isUnavailable });
+if (!isUnavailable) {
+  setAstroRouteCache(Astro, cacheHint);
+}
+
+const pageUrl = new URL("/roadmap/", SITE.website).href;
+const updatedIso = updatedAt.toISOString().slice(0, 10);
+const updatedLabel = updatedAt.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+const dotTone: Record<string, string> = {
+  active: "bg-accent",
+  next: "bg-warning",
+  later: "bg-muted-foreground/60",
+  shipped: "bg-success",
+  declined: "bg-border",
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${SITE.siteName} Product Roadmap`,
+    url: pageUrl,
+    dateModified: updatedIso,
+    description:
+      "What we are building right now, what comes next, and what we intentionally leave out.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE.website,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Roadmap",
+        item: pageUrl,
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`Product Roadmap | ${SITE.siteName}`}
+  description="See what is in progress, up next, exploring, and intentionally not planned."
+  canonicalURL={pageUrl}
+  modDatetime={updatedAt}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content" class="flex-1 border-b bg-background">
+    <section class="border-b bg-gradient-mesh py-16 md:py-20">
+      <div class="container">
+        <p class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+          ROADMAP
+        </p>
+        <h1 class="max-w-2xl text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          What we're building next
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          A live view of what is actively in engineering, queued up next, and
+          intentionally out of scope—managed directly in EmDash.
+        </p>
+      </div>
+    </section>
+
+    <section class="border-b bg-muted/30 py-5">
+      <div class="container flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <nav aria-label="Roadmap stages" class="flex flex-wrap gap-2">
+            {
+              stages.map((stage) => (
+                <a
+                  href={`#${stage.id}`}
+                  class="focus-outline inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground shadow-soft transition-colors hover:border-accent/50 hover:text-accent"
+                >
+                  <span
+                    aria-hidden="true"
+                    class={`size-2 rounded-full ${dotTone[stage.tone]}`}
+                  />
+                  <span>{stage.label}</span>
+                  <span class="font-mono text-xs text-muted-foreground">
+                    {stage.items.length}
+                  </span>
+                </a>
+              ))
+            }
+          </nav>
+
+          <a
+            href="/changelog/"
+            class="focus-outline inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium text-foreground shadow-soft transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <span aria-hidden="true" class="size-2 rounded-full bg-success" />
+            <span>Changelog</span>
+            {
+              shippedCount > 0 && (
+                <span class="font-mono text-xs text-muted-foreground">
+                  {shippedCount}
+                </span>
+              )
+            }
+            <span aria-hidden="true" class="text-xs text-muted-foreground">→</span>
+          </a>
+        </div>
+
+        <p class="text-sm text-muted-foreground">
+          {!isUnavailable && <>Updated {updatedLabel} ·{" "}</>}
+          <a
+            href="/contact/"
+            class="focus-outline font-medium text-foreground underline underline-offset-4 hover:text-accent"
+          >
+            Suggest a feature
+          </a>
+        </p>
+      </div>
+    </section>
+
+    {
+      isUnavailable && (
+        <section class="section-space" aria-live="polite">
+          <div class="container max-w-3xl">
+            <div class="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground shadow-soft">
+              The roadmap is temporarily unavailable. Seed EmDash locally with{" "}
+              <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
+                bun run blog:seed
+              </code>{" "}
+              or reload in a moment.
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      stages.map((stage) => (
+        <section
+          id={stage.id}
+          class="section-space border-b last:border-b-0"
+          aria-labelledby={`heading-${stage.id}`}
+        >
+          <div class="container directory-layout">
+            <div class="directory-heading">
+              <p class="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                <span
+                  aria-hidden="true"
+                  class={`size-2 rounded-full ${dotTone[stage.tone]}`}
+                />
+                <span>
+                  {stage.label} ({stage.items.length})
+                </span>
+              </p>
+              <h2 id={`heading-${stage.id}`}>{stage.label}</h2>
+              <p>{stage.summary}</p>
+            </div>
+
+            <ul class="border-t border-border">
+              {stage.items.map((item) => (
+                <li class="list-none border-b border-border py-6 first:pt-5">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="text-lg font-semibold tracking-tight text-foreground">
+                      {item.title}
+                    </h3>
+                    <span class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
+                      {item.area}
+                    </span>
+                  </div>
+                  <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                  {item.href && (
+                    <a
+                      href={item.href}
+                      class="focus-outline mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 hover:text-accent"
+                    >
+                      <span>{item.linkLabel ?? "Learn more"}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </main>
+  <Footer />
+</Layout>
