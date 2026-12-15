@@ -7,7 +7,7 @@
     "author": "Johan Guse"
   },
   "settings": {
-    "siteTitle": "CloudScale AI",
+    "siteTitle": "CF Full Stack",
     "siteDescription": "Modern SaaS marketing website powered by Astro 7, Cloudflare Workers, EmDash CMS, and Base UI.",
     "siteUrl": "https://cfstack.fans"
   },
@@ -60,7 +60,7 @@
           "label": "Author",
           "type": "string",
           "required": false,
-          "defaultValue": "CloudScale AI"
+          "defaultValue": "CF Full Stack"
         },
         {
           "slug": "pub_datetime",

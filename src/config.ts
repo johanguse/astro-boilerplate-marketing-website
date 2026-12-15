@@ -1,6 +1,6 @@
 export const SITE = {
   website: "https://cfstack.fans/", // Production marketing website domain
-  siteName: "CloudScale AI",
+  siteName: "CF Full Stack",
   author: "Johan Guse",
   profile: "https://github.com/johanguse",
   ogImage: "og-image.jpg",
