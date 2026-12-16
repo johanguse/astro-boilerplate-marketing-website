@@ -1,7 +1,7 @@
 import type { I18nStrings } from "@/i18n/types";
 
 const baseStrings = {
-  "site.title": "Plataforma SaaS com IA",
+  "site.title": "CF Full Stack",
   "site.desc":
     "Transforme o seu negócio com inteligência de documentos, geração de conteúdo e análise alimentadas por IA",
 };
@@ -171,7 +171,7 @@ const PTLocale: I18nStrings = {
   "home.finalCta.subtitle":
     "Junte-se a milhares de equipes já usando nossa plataforma de IA. Comece grátis, sem necessidade de cartão de crédito.",
   // Features page
-  "features.meta.title": "Recursos - Plataforma SaaS com IA",
+  "features.meta.title": "Recursos - CF Full Stack",
   "features.meta.description":
     "Descubra recursos poderosos de IA incluindo inteligência de documentos, geração de conteúdo, análises e mais.",
   "features.hero.badge": "Alimentado por GPT-4 e Claude",
@@ -227,7 +227,7 @@ const PTLocale: I18nStrings = {
   "features.cta.subtitle":
     "Comece com nosso plano gratuito e faça upgrade conforme você cresce",
   // Pricing page
-  "pricing.meta.title": "Preços - Plataforma SaaS com IA",
+  "pricing.meta.title": "Preços - CF Full Stack",
   "pricing.meta.description":
     "Preços simples e transparentes para nossa plataforma alimentada por IA. Escolha o plano que se adapta às suas necessidades.",
   "pricing.hero.title": "Preços que escalam com você",

@@ -3,7 +3,7 @@ export const SITE = {
   siteName: "CF Full Stack",
   author: "Johan Guse",
   profile: "https://github.com/johanguse",
-  ogImage: "og-image.jpg",
+  ogImage: "",
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 6,

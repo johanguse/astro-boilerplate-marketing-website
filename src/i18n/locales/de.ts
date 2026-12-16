@@ -1,7 +1,7 @@
 import type { I18nStrings } from "@/i18n/types";
 
 const baseStrings = {
-  "site.title": "KI-gestützte SaaS-Plattform",
+  "site.title": "CF Full Stack",
   "site.desc":
     "Transformieren Sie Ihr Unternehmen mit KI-gestützter Dokumentenintelligenz, Content-Generierung und Analytik",
 };
@@ -172,7 +172,7 @@ const DELocale: I18nStrings = {
   "home.finalCta.subtitle":
     "Schließen Sie sich Tausenden von Teams an, die bereits unsere KI-Plattform nutzen. Starten Sie kostenlos, keine Kreditkarte erforderlich.",
   // Features page
-  "features.meta.title": "Funktionen - KI-gestützte SaaS-Plattform",
+  "features.meta.title": "Funktionen - CF Full Stack",
   "features.meta.description":
     "Entdecken Sie leistungsstarke KI-Funktionen wie Dokumentenintelligenz, Content-Generierung, Analytik und mehr.",
   "features.hero.badge": "Angetrieben von GPT-4 & Claude",
@@ -227,7 +227,7 @@ const DELocale: I18nStrings = {
   "features.cta.subtitle":
     "Starten Sie mit unserem kostenlosen Plan und upgraden Sie mit Ihrem Wachstum",
   // Pricing page
-  "pricing.meta.title": "Preise - KI-gestützte SaaS-Plattform",
+  "pricing.meta.title": "Preise - CF Full Stack",
   "pricing.meta.description":
     "Einfache, transparente Preise für unsere KI-gestützte Plattform. Wählen Sie den Plan, der zu Ihren Bedürfnissen passt.",
   "pricing.hero.title": "Preise, die mit Ihnen wachsen",

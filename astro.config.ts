@@ -100,7 +100,7 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss() as any],
+    plugins: [tailwindcss() as never],
     resolve: {
       dedupe: ["react", "react-dom"],
     },

@@ -1,7 +1,7 @@
 import type { I18nStrings } from "@/i18n/types";
 
 const baseStrings = {
-  "site.title": "AI-Powered SaaS Platform",
+  "site.title": "CF Full Stack",
   "site.desc":
     "Transform your business with AI-powered document intelligence, content generation, and analytics",
 };
@@ -171,7 +171,7 @@ const ENLocale: I18nStrings = {
   "home.finalCta.subtitle":
     "Join thousands of teams already using our AI platform. Start free, no credit card required.",
   // Features page
-  "features.meta.title": "Features - AI-Powered SaaS Platform",
+  "features.meta.title": "Features - CF Full Stack",
   "features.meta.description":
     "Discover powerful AI features including document intelligence, content generation, analytics, and more.",
   "features.hero.badge": "Powered by GPT-4 & Claude",
@@ -224,7 +224,7 @@ const ENLocale: I18nStrings = {
   "features.cta.title": "Ready to experience AI-powered productivity?",
   "features.cta.subtitle": "Start with our free plan and upgrade as you grow",
   // Pricing page
-  "pricing.meta.title": "Pricing - AI-Powered SaaS Platform",
+  "pricing.meta.title": "Pricing - CF Full Stack",
   "pricing.meta.description":
     "Simple, transparent pricing for our AI-powered platform. Choose the plan that fits your needs.",
   "pricing.hero.title": "Pricing that scales with you",

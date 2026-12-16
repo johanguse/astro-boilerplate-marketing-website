@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ request }) => {
     };
 
     const validationResult = validateContactForm(data);
-    if (!validationResult.success) {
+    if (!validationResult.success || !validationResult.data) {
       return new Response(
         JSON.stringify({
           success: false,
@@ -28,7 +28,7 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
-    const validatedData = validationResult.data!;
+    const validatedData = validationResult.data;
 
     const turnstileResult = await verifyTurnstileToken(
       validatedData["cf-turnstile-response"],

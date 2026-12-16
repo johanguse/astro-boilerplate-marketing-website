@@ -8,7 +8,11 @@ import { ClientRouter } from "astro:transitions";
 import CookieConsent from "@/components/CookieConsent.astro";
 import { SITE } from "@/config";
 import { DEFAULT_LOCALE } from "@/i18n/config";
-import { getLocaleInfo, translateFor } from "@/i18n/utils";
+import {
+  getLocaleInfo,
+  getRelativeLocalePath,
+  translateFor,
+} from "@/i18n/utils";
 import "@/styles/global.css";
 import "@/styles/internal.css";
 
@@ -36,7 +40,9 @@ const {
   title = t("site.title"),
   author = SITE.author,
   description = t("site.desc"),
-  ogImage = SITE.ogImage ? `/${SITE.ogImage}` : "/og.png",
+  ogImage = SITE.ogImage
+    ? `/${SITE.ogImage}`
+    : getRelativeLocalePath(Astro.currentLocale ?? DEFAULT_LOCALE, "/og.png"),
   ogImageAlt,
   ogType = "website",
   canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href,

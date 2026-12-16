@@ -1,6 +1,6 @@
 import type { ContactFormData } from "@/types/contact";
 
-export function validateContactForm(data: any): {
+export function validateContactForm(data: Record<string, unknown>): {
   success: boolean;
   data?: ContactFormData;
   error?: string;
