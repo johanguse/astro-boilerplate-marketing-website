@@ -1,0 +1,77 @@
+---
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Pagination from "@/components/Pagination.astro";
+import { SITE } from "@/config";
+import { getRelativeLocalePath, translateFor } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+import {
+  applyBlogCacheHeaders,
+  CATEGORY_TAXONOMY,
+  getPostsByTaxonomyTerm,
+  paginateItems,
+  parseLocaleParam,
+  parsePageParam,
+} from "@/lib/blog";
+
+export const prerender = false;
+
+const locale = parseLocaleParam(Astro.params.locale);
+const categorySlug = Astro.params.category?.trim() ?? "";
+const pageNum = parsePageParam(Astro.params.page);
+
+if (!locale || !categorySlug || !pageNum) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+const { term, posts, error } = await getPostsByTaxonomyTerm(
+  CATEGORY_TAXONOMY,
+  categorySlug,
+  locale
+);
+
+if (error) {
+  return new Response("Category archive temporarily unavailable.", {
+    status: 503,
+    headers: { "Cache-Control": "no-store", "Content-Type": "text/plain" },
+  });
+}
+
+if (!term || posts.length === 0) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+const basePath = getRelativeLocalePath(locale, `/categories/${term.slug}`);
+const page = paginateItems(posts, pageNum, SITE.postPerPage, basePath);
+if (!page) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+applyBlogCacheHeaders(Astro.response.headers);
+
+const t = translateFor(locale);
+---
+
+<Layout
+  title={`${t("category")}: ${term.label} | ${t("site.title")}`}
+  description={term.description || t("category.desc", { name: term.label })}
+>
+  <Header />
+  <Main
+    pageTitle={[`${t("category")}:`, term.label]}
+    titleTransition={term.slug}
+    pageDesc={term.description || t("category.desc", { name: term.label })}
+  >
+    <ul>
+      {page.data.map((post) => <Card {post} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+  <Footer />
+</Layout>

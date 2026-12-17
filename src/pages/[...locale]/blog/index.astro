@@ -1,0 +1,41 @@
+---
+import BlogListPage from "@/components/BlogListPage.astro";
+import { SITE } from "@/config";
+import { getRelativeLocalePath } from "@/i18n/utils";
+import {
+  applyBlogCacheHeaders,
+  getPublishedPosts,
+  paginateItems,
+  parseLocaleParam,
+  setAstroRouteCache,
+} from "@/lib/blog";
+
+export const prerender = false;
+
+const locale = parseLocaleParam(Astro.params.locale);
+if (!locale) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+const { posts, cacheHint, error } = await getPublishedPosts(locale);
+if (error) {
+  applyBlogCacheHeaders(Astro.response.headers, { isError: true });
+  return new Response("Blog temporarily unavailable.", {
+    status: 503,
+    headers: { "Cache-Control": "no-store", "Content-Type": "text/plain" },
+  });
+}
+
+const basePath = getRelativeLocalePath(locale, "/blog");
+const page = paginateItems(posts, 1, SITE.postPerPage, basePath);
+if (!page) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+applyBlogCacheHeaders(Astro.response.headers);
+setAstroRouteCache(Astro, cacheHint);
+---
+
+<BlogListPage {locale} {page} />

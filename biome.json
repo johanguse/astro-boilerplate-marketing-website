@@ -1,20 +1,31 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
   "files": {
-    "ignoreUnknown": false,
+    "ignoreUnknown": true,
     "includes": [
       "**",
       "!!dist",
       "!!node_modules",
       "!!.astro",
       "!!.cloudflare",
+      "!!.emdash",
+      "!!.agent",
       "!!.agents",
-      "!scripts"
+      "!!.claude",
+      "!!.codex",
+      "!!.cursor",
+      "!!.gemini",
+      "!!.opencode",
+      "!!public",
+      "!!src/assets/icons",
+      "!!emdash-env.d.ts",
+      "!seed",
+      "!**/*.md"
     ]
   },
   "formatter": {
@@ -32,18 +43,47 @@
     "rules": {
       "preset": "recommended",
       "style": {
-        "useImportType": "off"
+        "useImportType": "off",
+        "noParameterAssign": "error",
+        "useAsConstAssertion": "error",
+        "useDefaultParameterLast": "error",
+        "useSelfClosingElements": "error",
+        "useSingleVarDeclarator": "error",
+        "noUnusedTemplateLiteral": "error",
+        "useNumberNamespace": "error",
+        "noUselessElse": "error"
       },
       "suspicious": {
+        "noExplicitAny": "warn",
+        "noArrayIndexKey": "off",
         "noConsole": {
           "level": "warn",
           "options": {
             "allow": ["assert", "error", "info", "warn"]
           }
         }
+      },
+      "nursery": {
+        "useTailwindSortedClasses": {
+          "level": "warn",
+          "fix": "safe"
+        }
       }
     }
   },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    }
+  ],
   "javascript": {
     "formatter": {
       "quoteStyle": "double",
@@ -56,9 +96,20 @@
       "attributePosition": "auto"
     }
   },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
   "json": {
     "formatter": {
       "enabled": true
     }
+  },
+  "tailwind": {
+    "stylesheet": "./src/styles/global.css",
+    "attributes": ["class", "className", "classList"],
+    "mergeFunctions": ["clsx", "tw", "cn"],
+    "variantFunctions": ["cva"]
   }
 }

@@ -1,0 +1,85 @@
+---
+export interface UpdateItem {
+  /** Machine-readable ISO date, e.g. "2026-04-12". */
+  isoDate: string;
+  /** Human-readable date label. */
+  date: string;
+  title: string;
+  desc: string;
+  area?: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  items: UpdateItem[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const {
+  eyebrow = "RELEASES",
+  title,
+  subtitle,
+  items,
+  ctaLabel,
+  ctaHref,
+} = Astro.props;
+---
+
+<section class="section-space border-b border-border bg-background">
+  <div class="container">
+    <div
+      class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <div class="max-w-2xl">
+        <p class="hero-eyebrow">{eyebrow}</p>
+        <h2 class="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          {title}
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {subtitle}
+        </p>
+      </div>
+
+      <a
+        href={ctaHref}
+        class="focus-outline inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-sm font-semibold text-accent underline-offset-4 hover:underline sm:self-auto"
+      >
+        {ctaLabel}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <ol class="mt-10 border-t border-border">
+      {
+        items.map((item) => (
+          <li class="grid gap-2 border-b border-border py-6 md:grid-cols-[180px_1fr] md:gap-8">
+            <div class="flex flex-wrap items-center gap-2 md:flex-col md:items-start md:pt-1">
+              <time
+                datetime={item.isoDate}
+                class="font-mono text-xs tracking-[0.06em] text-muted-foreground uppercase"
+              >
+                {item.date}
+              </time>
+              {item.area && (
+                <span class="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
+                  {item.area}
+                </span>
+              )}
+            </div>
+            <div class="max-w-2xl">
+              <h3 class="text-lg font-semibold tracking-tight text-foreground">
+                {item.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {item.desc}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -21,7 +21,7 @@ interface Social {
 export const SOCIALS: Social[] = [
   {
     name: "Github",
-    href: "https://github.com/your-username/your-repo",
+    href: "https://github.com/johanguse/astro-boilerplate-marketing-website",
     linkTitle: (t: Translator) => t("socials.github"),
     icon: IconGitHub,
   },

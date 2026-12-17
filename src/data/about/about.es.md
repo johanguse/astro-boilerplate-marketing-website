@@ -21,4 +21,4 @@ Construido con tecnologías web modernas incluyendo Astro, React, Tailwind CSS, 
 
 ## Comienza Ahora
 
-¿Listo para transformar tu flujo de trabajo? [¡Inicia tu prueba gratuita](/signup) hoy!
+¿Listo para transformar tu flujo de trabajo? [Ver precios](/es/pricing) hoy!

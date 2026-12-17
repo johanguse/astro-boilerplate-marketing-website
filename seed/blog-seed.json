@@ -1,0 +1,801 @@
+{
+  "version": "1",
+  "defaultLocale": "en",
+  "meta": {
+    "name": "Astro Marketing Boilerplate EmDash Seed",
+    "description": "EmDash posts and roadmap schemas, localized category/tag taxonomies, starter blog posts, and public roadmap/changelog items.",
+    "author": "Johan Guse"
+  },
+  "settings": {
+    "siteTitle": "CF Full Stack",
+    "siteDescription": "Modern SaaS marketing website powered by Astro 7, Cloudflare Workers, EmDash CMS, and Base UI.",
+    "siteUrl": "https://cfstack.fans"
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "Blog Posts",
+      "labelSingular": "Blog Post",
+      "description": "Localized blog articles managed in EmDash.",
+      "urlPattern": "/blog/{slug}/",
+      "titleField": "title",
+      "dateField": "pub_datetime",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured Image",
+          "type": "image",
+          "required": false
+        },
+        {
+          "slug": "author",
+          "label": "Author",
+          "type": "string",
+          "required": false,
+          "defaultValue": "CF Full Stack"
+        },
+        {
+          "slug": "pub_datetime",
+          "label": "Published Date",
+          "type": "datetime",
+          "required": true,
+          "indexed": true
+        },
+        {
+          "slug": "mod_datetime",
+          "label": "Updated Date",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "slug": "timezone",
+          "label": "Timezone",
+          "type": "string",
+          "required": false,
+          "defaultValue": "UTC"
+        },
+        {
+          "slug": "featured",
+          "label": "Featured",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": false
+        },
+        {
+          "slug": "canonical_url",
+          "label": "Canonical URL",
+          "type": "url",
+          "required": false
+        }
+      ]
+    },
+    {
+      "slug": "roadmap",
+      "label": "Roadmap",
+      "labelSingular": "Roadmap Item",
+      "description": "Public product roadmap (/roadmap/) and changelog (/changelog/ for shipped items).",
+      "routable": false,
+      "titleField": "title",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "stage",
+          "label": "Stage",
+          "type": "select",
+          "required": true,
+          "indexed": true,
+          "defaultValue": "exploring",
+          "validation": {
+            "options": [
+              "in-progress",
+              "up-next",
+              "exploring",
+              "shipped",
+              "not-planned"
+            ]
+          }
+        },
+        {
+          "slug": "area",
+          "label": "Product Area",
+          "type": "select",
+          "required": true,
+          "defaultValue": "Platform",
+          "validation": {
+            "options": [
+              "Platform",
+              "AI & Workflows",
+              "CMS & Content",
+              "Billing & Auth",
+              "Performance",
+              "Integrations",
+              "Security",
+              "Scope"
+            ]
+          }
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "sort_order",
+          "label": "Sort Order",
+          "type": "integer",
+          "required": false,
+          "indexed": true,
+          "defaultValue": 100
+        },
+        {
+          "slug": "link_url",
+          "label": "Link URL",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "link_label",
+          "label": "Link Label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "issue_key",
+          "label": "Issue Key",
+          "type": "string",
+          "required": false
+        },
+        {
+          "slug": "shipped_at",
+          "label": "Shipped Date",
+          "type": "datetime",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "id": "tax:category:en",
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "locale": "en",
+      "terms": [
+        {
+          "id": "term:category:engineering:en",
+          "slug": "engineering",
+          "label": "Engineering",
+          "description": "Architecture deep-dives, Cloudflare Workers patterns, and performance notes.",
+          "locale": "en"
+        },
+        {
+          "id": "term:category:product:en",
+          "slug": "product",
+          "label": "Product",
+          "description": "Release announcements, AI workflows, and product design guides.",
+          "locale": "en"
+        },
+        {
+          "id": "term:category:guides:en",
+          "slug": "guides",
+          "label": "Guides",
+          "description": "Hands-on tutorials for launching and scaling modern SaaS websites.",
+          "locale": "en"
+        }
+      ]
+    },
+    {
+      "id": "tax:category:es",
+      "name": "category",
+      "label": "Categorías",
+      "labelSingular": "Categoría",
+      "locale": "es",
+      "translationOf": "tax:category:en",
+      "terms": [
+        {
+          "id": "term:category:engineering:es",
+          "slug": "ingenieria",
+          "label": "Ingeniería",
+          "locale": "es",
+          "translationOf": "term:category:engineering:en"
+        },
+        {
+          "id": "term:category:product:es",
+          "slug": "producto",
+          "label": "Producto",
+          "locale": "es",
+          "translationOf": "term:category:product:en"
+        },
+        {
+          "id": "term:category:guides:es",
+          "slug": "guias",
+          "label": "Guías",
+          "locale": "es",
+          "translationOf": "term:category:guides:en"
+        }
+      ]
+    },
+    {
+      "id": "tax:category:fr",
+      "name": "category",
+      "label": "Catégories",
+      "labelSingular": "Catégorie",
+      "locale": "fr",
+      "translationOf": "tax:category:en",
+      "terms": [
+        {
+          "id": "term:category:engineering:fr",
+          "slug": "ingenierie",
+          "label": "Ingénierie",
+          "locale": "fr",
+          "translationOf": "term:category:engineering:en"
+        },
+        {
+          "id": "term:category:product:fr",
+          "slug": "produit",
+          "label": "Produit",
+          "locale": "fr",
+          "translationOf": "term:category:product:en"
+        },
+        {
+          "id": "term:category:guides:fr",
+          "slug": "guides",
+          "label": "Guides",
+          "locale": "fr",
+          "translationOf": "term:category:guides:en"
+        }
+      ]
+    },
+    {
+      "id": "tax:category:de",
+      "name": "category",
+      "label": "Kategorien",
+      "labelSingular": "Kategorie",
+      "locale": "de",
+      "translationOf": "tax:category:en",
+      "terms": [
+        {
+          "id": "term:category:engineering:de",
+          "slug": "engineering",
+          "label": "Engineering",
+          "locale": "de",
+          "translationOf": "term:category:engineering:en"
+        },
+        {
+          "id": "term:category:product:de",
+          "slug": "produkt",
+          "label": "Produkt",
+          "locale": "de",
+          "translationOf": "term:category:product:en"
+        },
+        {
+          "id": "term:category:guides:de",
+          "slug": "leitfaeden",
+          "label": "Leitfäden",
+          "locale": "de",
+          "translationOf": "term:category:guides:en"
+        }
+      ]
+    },
+    {
+      "id": "tax:category:pt",
+      "name": "category",
+      "label": "Categorias",
+      "labelSingular": "Categoria",
+      "locale": "pt",
+      "translationOf": "tax:category:en",
+      "terms": [
+        {
+          "id": "term:category:engineering:pt",
+          "slug": "engenharia",
+          "label": "Engenharia",
+          "locale": "pt",
+          "translationOf": "term:category:engineering:en"
+        },
+        {
+          "id": "term:category:product:pt",
+          "slug": "produto",
+          "label": "Produto",
+          "locale": "pt",
+          "translationOf": "term:category:product:en"
+        },
+        {
+          "id": "term:category:guides:pt",
+          "slug": "guias",
+          "label": "Guias",
+          "locale": "pt",
+          "translationOf": "term:category:guides:en"
+        }
+      ]
+    },
+    {
+      "id": "tax:tag:en",
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": [
+        "posts"
+      ],
+      "locale": "en",
+      "terms": [
+        {
+          "id": "term:tag:astro:en",
+          "slug": "astro",
+          "label": "Astro",
+          "locale": "en"
+        },
+        {
+          "id": "term:tag:cloudflare:en",
+          "slug": "cloudflare",
+          "label": "Cloudflare",
+          "locale": "en"
+        },
+        {
+          "id": "term:tag:emdash:en",
+          "slug": "emdash",
+          "label": "EmDash",
+          "locale": "en"
+        },
+        {
+          "id": "term:tag:design-system:en",
+          "slug": "design-system",
+          "label": "Design System",
+          "locale": "en"
+        },
+        {
+          "id": "term:tag:ai:en",
+          "slug": "ai",
+          "label": "AI",
+          "locale": "en"
+        }
+      ]
+    },
+    {
+      "id": "tax:tag:es",
+      "name": "tag",
+      "label": "Etiquetas",
+      "labelSingular": "Etiqueta",
+      "locale": "es",
+      "translationOf": "tax:tag:en"
+    },
+    {
+      "id": "tax:tag:fr",
+      "name": "tag",
+      "label": "Étiquettes",
+      "labelSingular": "Étiquette",
+      "locale": "fr",
+      "translationOf": "tax:tag:en"
+    },
+    {
+      "id": "tax:tag:de",
+      "name": "tag",
+      "label": "Schlagwörter",
+      "labelSingular": "Schlagwort",
+      "locale": "de",
+      "translationOf": "tax:tag:en"
+    },
+    {
+      "id": "tax:tag:pt",
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "locale": "pt",
+      "translationOf": "tax:tag:en"
+    }
+  ],
+  "content": {
+    "posts": [
+      {
+        "id": "post:edge-cms-with-astro-and-emdash:en",
+        "slug": "edge-cms-with-astro-and-emdash",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Shipping a Live Edge CMS Inside Astro with EmDash, D1, and R2",
+          "description": "How we replaced build-time markdown files and static search indices with an embedded EmDash CMS running directly on Cloudflare Workers.",
+          "author": "Johan Guse",
+          "pub_datetime": "2026-12-08T12:00:00Z",
+          "timezone": "UTC",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s1",
+                  "text": "Static markdown blogs are fast, until non-engineers need to fix a typo, publish a localized launch post, or update a product roadmap without waiting on CI. Embedding EmDash directly inside our Astro 7 Cloudflare Worker removes the rebuild loop while preserving edge caching and sub-50ms TTFB.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "h1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s2",
+                  "text": "Zero-Rebuild Publishing at the Edge",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s3",
+                  "text": "Posts, taxonomies, and roadmap items live in Cloudflare D1 in production and a local SQLite database during development. Uploaded images stream straight to an isolated R2 bucket, and public routes cache cleanly at the edge with stale-while-revalidate headers.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "h2",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s4",
+                  "text": "Built-In Localization, Search, and Dynamic Sitemaps",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "s5",
+                  "text": "Every localized article automatically generates hreflang alternates, localized category and tag archives, per-locale RSS feeds, FTS5 full-text search, and a live /sitemap-blog.xml feed.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "engineering"
+          ],
+          "tag": [
+            "astro",
+            "cloudflare",
+            "emdash"
+          ]
+        }
+      },
+      {
+        "id": "post:unified-design-system-base-ui:en",
+        "slug": "unified-design-system-base-ui",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Unifying Marketing and SaaS App Design Systems with OKLCH and Base UI",
+          "description": "Why sharing an OKLCH Navy + Sky Blue token architecture, Plus Jakarta Sans typography, and Base UI primitives makes marketing-to-app transitions seamless.",
+          "author": "Johan Guse",
+          "pub_datetime": "2026-11-28T12:00:00Z",
+          "timezone": "UTC",
+          "featured": true,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "u1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "us1",
+                  "text": "Visitors notice immediately when a marketing website feels bolted on to a completely different SaaS application. Aligning color tokens, typography, spacing, and interactive primitives between your Astro marketing site and your Cloudflare fullstack app removes visual friction at signup.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "uh1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "us2",
+                  "text": "Perceptually Uniform OKLCH Tokens",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "u2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "us3",
+                  "text": "Defining surfaces, ink tones, borders, and semantic status colors in OKLCH guarantees predictable WCAG AA contrast ratios in both light and dark modes while staying compatible with Tailwind CSS v4 @theme inline utilities.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "uh2",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "us4",
+                  "text": "Zero-JS Astro Sections + Base UI Islands",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "u3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "us5",
+                  "text": "Static marketing sections render pure HTML and CSS with zero client JavaScript. Only genuinely interactive surfaces—like tabs, mobile navigation sheets, and Turnstile-protected forms—hydrate on demand with Base UI.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "product"
+          ],
+          "tag": [
+            "design-system",
+            "astro"
+          ]
+        }
+      },
+      {
+        "id": "post:ai-workflows-cloudflare-workers:en",
+        "slug": "ai-workflows-cloudflare-workers",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Building Production AI Workflows on Cloudflare Workers",
+          "description": "Practical patterns for document intelligence, consent-aware analytics, and structured metadata for AI search discovery.",
+          "author": "Johan Guse",
+          "pub_datetime": "2026-11-15T12:00:00Z",
+          "timezone": "UTC",
+          "featured": false,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "a1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "as1",
+                  "text": "Modern SaaS products serve both human buyers and AI agents. Pairing structured JSON-LD schemas and a concise /llms.txt index with fast edge-rendered pages ensures your product positioning is legible everywhere.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ah1",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "as2",
+                  "text": "Privacy-First Telemetry by Default",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "a2",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "as3",
+                  "text": "Both Google Tag Manager Consent Mode v2 and PostHog start opted out until a visitor accepts analytics cookies—keeping compliance clean without sacrificing funnel visibility when consent is granted.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "guides"
+          ],
+          "tag": [
+            "ai",
+            "cloudflare"
+          ]
+        }
+      }
+    ],
+    "roadmap": [
+      {
+        "id": "roadmap:base-ui-migration:en",
+        "slug": "base-ui-migration",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Base UI component library & Navy/Sky OKLCH design system",
+          "stage": "shipped",
+          "area": "Platform",
+          "description": "Migrated interactive UI primitives from Radix UI to @base-ui/react (base-nova) and aligned OKLCH color tokens and Plus Jakarta Sans typography with cloudflare-fullstack-boilerplate.",
+          "sort_order": 10,
+          "link_url": "/design-system/",
+          "link_label": "Explore design system",
+          "shipped_at": "2026-12-11T00:00:00Z"
+        }
+      },
+      {
+        "id": "roadmap:emdash-cms-integration:en",
+        "slug": "emdash-cms-integration",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Embedded EmDash CMS for Blog, Roadmap & Changelog",
+          "stage": "shipped",
+          "area": "CMS & Content",
+          "description": "Publish localized blog posts, manage categories and tags, and update the public roadmap and changelog directly from /_emdash/admin/ on Cloudflare D1 and R2 without redeploying.",
+          "sort_order": 20,
+          "link_url": "/blog/",
+          "link_label": "Read the blog",
+          "shipped_at": "2026-12-11T00:00:00Z"
+        }
+      },
+      {
+        "id": "roadmap:cloudflare-workers-cf-cli:en",
+        "slug": "cloudflare-workers-cf-cli",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Cloudflare Workers v15 runtime & cf CLI configuration",
+          "stage": "shipped",
+          "area": "Performance",
+          "description": "Upgraded to @astrojs/cloudflare v15 with typed cloudflare.config.ts bindings for Assets, D1, and R2 plus edge route caching.",
+          "sort_order": 30,
+          "link_url": "/features/",
+          "link_label": "View features",
+          "shipped_at": "2026-12-11T00:00:00Z"
+        }
+      },
+      {
+        "id": "roadmap:auth-rate-limiting-companion:en",
+        "slug": "auth-rate-limiting-companion",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Shared Turnstile & Better Auth session handoff",
+          "stage": "in-progress",
+          "area": "Security",
+          "description": "Shared Turnstile & Better Auth session handoff patterns between the marketing website and the cloudflare-fullstack-boilerplate dashboard.",
+          "sort_order": 10,
+          "link_url": "/legal/security/",
+          "link_label": "Security overview"
+        }
+      },
+      {
+        "id": "roadmap:interactive-pricing-calculator:en",
+        "slug": "interactive-pricing-calculator",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Interactive pricing & credit usage calculator",
+          "stage": "up-next",
+          "area": "Billing & Auth",
+          "description": "Annual/monthly billing toggle and credit usage estimator synced with Stripe pricing tiers from the companion SaaS boilerplate.",
+          "sort_order": 10,
+          "link_url": "/pricing/",
+          "link_label": "View pricing"
+        }
+      },
+      {
+        "id": "roadmap:mcp-content-publishing:en",
+        "slug": "mcp-content-publishing",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Automated changelog drafting via EmDash MCP",
+          "stage": "exploring",
+          "area": "Integrations",
+          "description": "Automated changelog drafting from pull requests directly into EmDash via its built-in MCP endpoint.",
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "roadmap:heavy-client-spa-bundle:en",
+        "slug": "heavy-client-spa-bundle",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Full client-side SPA bundle for marketing pages",
+          "stage": "not-planned",
+          "area": "Scope",
+          "description": "Keeping marketing pages server-rendered and zero-JS by default rather than turning the marketing site into a heavy client-side SPA.",
+          "sort_order": 10
+        }
+      }
+    ]
+  }
+}

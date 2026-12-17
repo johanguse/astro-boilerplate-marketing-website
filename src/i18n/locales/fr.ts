@@ -1,7 +1,7 @@
 import type { I18nStrings } from "@/i18n/types";
 
 const baseStrings = {
-  "site.title": "Plateforme SaaS alimentée par l'IA",
+  "site.title": "CF Full Stack",
   "site.desc":
     "Transformez votre entreprise avec l'intelligence documentaire, la génération de contenu et l'analytique alimentées par l'IA",
 };
@@ -114,7 +114,7 @@ const FRLocale: I18nStrings = {
   "home.hero.title": "Des superpouvoirs IA pour votre entreprise",
   "home.hero.subtitle":
     "Transformez votre flux de travail avec l'intelligence documentaire, la génération de contenu et l'analyse alimentées par l'IA. Commencez gratuitement, évoluez au fur et à mesure.",
-  "home.hero.badge": "🚀 Alimenté par GPT-4 et Claude",
+  "home.hero.badge": "Alimenté par GPT-4 et Claude",
   "home.features.title": "Tout ce dont vous avez besoin pour réussir",
   "home.features.subtitle":
     "Fonctionnalités IA prêtes pour la production qui génèrent une réelle valeur commerciale",
@@ -171,10 +171,10 @@ const FRLocale: I18nStrings = {
   "home.finalCta.subtitle":
     "Rejoignez des milliers d'équipes utilisant déjà notre plateforme IA. Commencez gratuitement, aucune carte de crédit requise.",
   // Features page
-  "features.meta.title": "Fonctionnalités - Plateforme SaaS alimentée par l'IA",
+  "features.meta.title": "Fonctionnalités - CF Full Stack",
   "features.meta.description":
     "Découvrez des fonctionnalités IA puissantes incluant l'intelligence documentaire, la génération de contenu, l'analytique et plus encore.",
-  "features.hero.badge": "🚀 Alimenté par GPT-4 et Claude",
+  "features.hero.badge": "Alimenté par GPT-4 et Claude",
   "features.hero.title": "Des superpouvoirs IA pour votre entreprise",
   "features.hero.subtitle":
     "Tout ce dont vous avez besoin pour construire, faire évoluer et gérer une application SaaS alimentée par l'IA. Du traitement de documents à la génération de contenu et l'analytique.",
@@ -226,7 +226,7 @@ const FRLocale: I18nStrings = {
   "features.cta.subtitle":
     "Commencez avec notre plan gratuit et évoluez au fur et à mesure",
   // Pricing page
-  "pricing.meta.title": "Tarifs - Plateforme SaaS alimentée par l'IA",
+  "pricing.meta.title": "Tarifs - CF Full Stack",
   "pricing.meta.description":
     "Tarification simple et transparente pour notre plateforme alimentée par l'IA. Choisissez le plan qui correspond à vos besoins.",
   "pricing.hero.title": "Des tarifs qui évoluent avec vous",
@@ -249,8 +249,7 @@ const FRLocale: I18nStrings = {
   "pricing.plan.pro.badge": "Le Plus Populaire",
   "pricing.plan.pro.cta": "Commencer Pro",
   "pricing.plan.business.name": "Entreprise",
-  "pricing.plan.business.description":
-    "Capacités IA de niveau entreprise",
+  "pricing.plan.business.description": "Capacités IA de niveau entreprise",
   "pricing.plan.business.cta": "Contacter les Ventes",
   "pricing.period.month": "mois",
   "pricing.feature.aiCredits": "{count} Crédits IA/mois",
@@ -283,6 +282,37 @@ const FRLocale: I18nStrings = {
     "Rejoignez des milliers d'équipes utilisant déjà notre plateforme IA",
   "pricing.cta.primary": "Commencer l'Essai Gratuit",
   "pricing.cta.secondary": "Contacter les Ventes",
+  categories: "Catégories",
+  "categories.desc": "Parcourir les articles par sujet.",
+  category: "Catégorie",
+  "category.desc": 'Tous les articles dans la catégorie "{name}".',
+  "blog.summary": "Affichage de {start}–{end} sur {total} articles",
+  "blog.empty": "Aucun article publié pour le moment.",
+  "blog.read": "Lire l'article",
+  "preview.banner": "Mode aperçu — ce brouillon n'est pas encore publié.",
+  "search.resultsCount": '{count} résultat(s) pour "{query}"',
+  "search.noResults": 'Aucun article trouvé pour "{query}".',
+  roadmap: "Feuille de route",
+  changelog: "Journal des modifications",
+  contact: "Contact",
+  "footer.product": "Produit",
+  "footer.company": "Entreprise",
+  "footer.legal": "Légal",
+  "footer.privacy": "Confidentialité",
+  "footer.terms": "Conditions d'utilisation",
+  "footer.security": "Sécurité",
+  "footer.gdpr": "RGPD",
+  "footer.manageCookies": "Préférences cookies",
+  "footer.stayUpdated": "Restez informé",
+  "footer.newsletterDesc":
+    "Actualités produit et notes techniques issues de notre changelog.",
+  "hero.trustedBy": "Conçu pour les principaux écosystèmes IA et edge",
+  "pricing.guarantee":
+    "Tous les plans incluent un support 24/7 et une garantie satisfait ou remboursé de 14 jours.",
+  "themeSwitcher.label": "Thème",
+  "themeSwitcher.light": "Thème clair",
+  "themeSwitcher.system": "Thème système",
+  "themeSwitcher.dark": "Thème sombre",
 };
 
 export default FRLocale;

@@ -1,134 +1,61 @@
-# Google Tag Manager Setup Guide
+# Cookie Consent, GTM & PostHog Setup Guide
 
-This project uses Google Tag Manager (GTM) with cookie consent integration.
+This project integrates GDPR cookie consent (`vanilla-cookieconsent`) with **Google Tag Manager (Consent Mode v2)** and **PostHog** (`posthog-js`), both starting denied/opted out until the visitor grants analytics consent.
 
-## Setup Instructions
+## Environment Variables
 
-### 1. Get Your GTM Container ID
+Configure these in `.env` locally and as GitHub Actions repository variables/secrets for Cloudflare Workers builds (see `.env.example` and `.github/workflows/deploy.yml`):
 
-1. Go to [Google Tag Manager](https://tagmanager.google.com/)
-2. Create a new container or use an existing one
-3. Copy your Container ID (format: `GTM-XXXXXXX`)
-
-### 2. Add GTM ID to Your Site
-
-Open `src/layouts/Layout.astro` and replace `GTM-XXXXXXX` with your actual GTM Container ID:
-
-```astro
-<meta name="gtm-id" content="GTM-XXXXXXX" />
+```bash
+PUBLIC_GTM_ID=GTM-XXXXXXX
+PUBLIC_POSTHOG_KEY=phc_xxxxxxxxxxxxxxxxxxxxx
+PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 ```
 
-### 3. Configure Google Analytics in GTM
+> `PUBLIC_*` variables are validated via Astro's `env.schema` in `astro.config.ts` (`access: "public", context: "client"`) and inlined at build time. Leave any variable unset to disable that provider completely.
 
-1. In GTM, go to **Tags** → **New**
-2. Choose **Google Analytics: GA4 Configuration**
-3. Enter your GA4 Measurement ID
-4. Set the trigger to **Consent Initialization - All Pages**
-5. Under **Advanced Settings** → **Consent Settings**, configure:
-   - **Analytics Storage**: Required
-   - **Wait for consent before firing**: Yes
-6. Save and publish
+## How Consent Works
 
-### 4. Cookie Consent Integration
+1. **Google Tag Manager Consent Mode v2 (`src/layouts/Layout.astro`)**:
+   - When `PUBLIC_GTM_ID` is set, `Layout.astro` initializes `gtag("consent", "default", ...)` with `analytics_storage`, `ad_storage`, `ad_user_data`, and `ad_personalization` set to `"denied"` before loading GTM.
+2. **PostHog Privacy Defaults (`src/lib/posthog.ts`)**:
+   - When `PUBLIC_POSTHOG_KEY` is set, `initPostHog()` initializes PostHog with `opt_out_capturing_by_default: true`, `opt_out_persistence_by_default: true`, and `capture_pageview: "history_change"` (compatible with Astro's `<ClientRouter />`).
+   - No `ph_*` cookies or `localStorage` entries are written until the visitor accepts the **Analytics** category.
+3. **Consent Synchronization (`src/components/CookieConsent.astro`)**:
+   - On first consent, subsequent page loads, and preference changes, `syncAnalyticsConsent()` updates both `gtag("consent", "update", ...)` and `setPostHogConsent(analyticsAccepted)`.
+   - Revoking analytics or marketing consent automatically clears `_ga`, `_gid`, `ph_`, `_fbp`, and `_gcl` cookies.
+   - Visitors can reopen the preferences modal at any time via the **Cookie Preferences** button (`#manage-cookies-btn`) in the site footer.
 
-The cookie consent is already integrated with GTM:
+## Configuring Google Analytics (GA4) in GTM
 
-- **Essential cookies**: Always enabled
-- **Analytics cookies**: Controls Google Analytics and GTM
-- **Marketing cookies**: Controls advertising/marketing tags
+1. In [Google Tag Manager](https://tagmanager.google.com/), go to **Tags** → **New** → **Google Tag** (GA4).
+2. Enter your GA4 Measurement ID.
+3. Set the trigger to **Initialization - All Pages**.
+4. Confirm GTM **Consent Overview** is enabled so the tag respects `analytics_storage` updates emitted by `CookieConsent.astro`.
+5. Verify with [Google Tag Assistant](https://tagassistant.google.com/) that `analytics_storage` starts `denied` and switches to `granted` after clicking **Accept all**.
 
-When users accept analytics cookies, GTM is automatically loaded.
+## Customizing Categories & Styling
 
-### 5. Testing
+- **Categories & Copy**: Edit `src/components/CookieConsent.astro` (`categories` and `language.translations`).
+- **Styling**: Modal colors inherit the OKLCH design system tokens (`--card`, `--foreground`, `--muted-foreground`, `--primary`, `--accent`, `--border`, `--radius`) from `src/styles/global.css` for automatic light/dark mode parity.
 
-1. Open your site with browser dev tools
-2. Check the **Console** for GTM initialization messages
-3. Check the **Network** tab for GTM requests
-4. Use [Google Tag Assistant](https://tagassistant.google.com/) to verify setup
+## Sending Custom Events
 
-### 6. Advanced Configuration
-
-#### Custom Events
-
-Send custom events to GTM:
-
-```javascript
+```ts
+// GTM dataLayer
 window.dataLayer = window.dataLayer || [];
 window.dataLayer.push({
-  event: "custom_event",
-  eventCategory: "category",
-  eventAction: "action",
-  eventLabel: "label",
+  event: "pricing_cta_click",
+  plan: "professional",
 });
-```
 
-#### User Consent Updates
-
-The cookie consent automatically updates GTM consent mode:
-
-```javascript
-// Automatically handled by CookieConsent.astro
-gtag('consent', 'update', {
-  'analytics_storage': 'granted', // or 'denied'
-  'ad_storage': 'granted', // or 'denied'
-});
-```
-
-## Customization
-
-### Change Cookie Categories
-
-Edit `src/components/CookieConsent.astro` to modify cookie categories:
-
-```javascript
-categories: {
-  necessary: {
-    enabled: true,
-    readOnly: true,
-  },
-  analytics: {
-    enabled: false,
-    readOnly: false,
-  },
-  marketing: {
-    enabled: false,
-    readOnly: false,
-  },
-}
-```
-
-### Style Customization
-
-Cookie consent styles are defined in `CookieConsent.astro` using CSS variables that match your design system:
-
-```css
-:root {
-  --cc-bg: hsl(var(--background));
-  --cc-text: hsl(var(--foreground));
-  --cc-btn-primary-bg: hsl(var(--primary));
-  /* ... */
-}
+// PostHog (only captures when visitor has opted in to analytics)
+import { posthog } from "@/lib/posthog";
+posthog.capture("pricing_cta_click", { plan: "professional" });
 ```
 
 ## Resources
 
-- [Google Tag Manager Documentation](https://developers.google.com/tag-manager)
-- [GA4 Setup Guide](https://support.google.com/analytics/answer/9304153)
-- [Cookie Consent Library](https://github.com/orestbida/cookieconsent)
-- [GTM Consent Mode](https://developers.google.com/tag-platform/security/guides/consent)
-
-## Compliance
-
-This implementation follows GDPR requirements:
-
-- ✅ No cookies loaded before consent
-- ✅ Granular consent options
-- ✅ Easy consent withdrawal
-- ✅ Clear cookie information
-- ✅ Privacy policy links
-
-Make sure to:
-1. Update your privacy policy with cookie information
-2. Document all cookies in the consent modal
-3. Test consent flow thoroughly
-4. Keep cookie consent library updated
+- [Google Tag Manager Consent Mode v2](https://developers.google.com/tag-platform/security/guides/consent)
+- [PostHog JavaScript SDK](https://posthog.com/docs/libraries/js)
+- [vanilla-cookieconsent Documentation](https://cookieconsent.orestbida.com/)

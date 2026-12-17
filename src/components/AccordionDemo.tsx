@@ -7,7 +7,7 @@ import {
 
 export function AccordionDemo() {
   return (
-    <Accordion type="single" collapsible className="max-w-2xl">
+    <Accordion defaultValue={["item-1"]} className="max-w-2xl">
       <AccordionItem value="item-1">
         <AccordionTrigger>What are AI Credits?</AccordionTrigger>
         <AccordionContent>

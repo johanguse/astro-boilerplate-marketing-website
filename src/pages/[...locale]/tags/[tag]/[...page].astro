@@ -1,67 +1,75 @@
 ---
-import type { GetStaticPathsOptions } from "astro";
-import { SITE } from "@/config";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
-import { translateFor } from "@/i18n/utils";
-import getPostsByTag from "@/utils/getPostsByTag";
-import getUniqueTags from "@/utils/getUniqueTags";
-import { getPostsGroupedByLocale } from "@/utils/posts";
-
-export const prerender = true;
-
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Main from "@/layouts/Main.astro";
 import Card from "@/components/Card.astro";
-import Pagination from "@/components/Pagination.astro";
 import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Pagination from "@/components/Pagination.astro";
+import { SITE } from "@/config";
+import { getRelativeLocalePath, translateFor } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+import {
+  applyBlogCacheHeaders,
+  getPostsByTaxonomyTerm,
+  paginateItems,
+  parseLocaleParam,
+  parsePageParam,
+  TAG_TAXONOMY,
+} from "@/lib/blog";
 
-export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  const postsByLocale = await getPostsGroupedByLocale({
-    allowedLocales: SUPPORTED_LOCALES,
-  });
+export const prerender = false;
 
-  return SUPPORTED_LOCALES.flatMap((localeKey) => {
-    const posts = postsByLocale[localeKey] || [];
+const locale = parseLocaleParam(Astro.params.locale);
+const tagSlug = Astro.params.tag?.trim() ?? "";
+const pageNum = parsePageParam(Astro.params.page);
 
-    const tags = getUniqueTags(posts);
+if (!locale || !tagSlug || !pageNum) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
 
-    return tags.flatMap(({ tag, tagName }) => {
-      const tagPosts = getPostsByTag(posts, tag);
+const { term, posts, error } = await getPostsByTaxonomyTerm(
+  TAG_TAXONOMY,
+  tagSlug,
+  locale
+);
 
-      return paginate(tagPosts, {
-        params: {
-          tag,
-          locale: localeKey === DEFAULT_LOCALE ? undefined : localeKey,
-        },
-        props: { tagName },
-        pageSize: SITE.postPerPage,
-      });
-    });
+if (error) {
+  return new Response("Tag archive temporarily unavailable.", {
+    status: 503,
+    headers: { "Cache-Control": "no-store", "Content-Type": "text/plain" },
   });
 }
 
-const params = Astro.params;
-const { tag } = params;
-const { page, tagName } = Astro.props;
+if (!term || posts.length === 0) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
 
-const t = translateFor(Astro.currentLocale);
+const basePath = getRelativeLocalePath(locale, `/tags/${term.slug}`);
+const page = paginateItems(posts, pageNum, SITE.postPerPage, basePath);
+if (!page) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+applyBlogCacheHeaders(Astro.response.headers);
+
+const t = translateFor(locale);
 ---
 
-<Layout title={`${t("tag")}: ${tagName} | ${t("site.title")}`}>
+<Layout title={`${t("tag")}: ${term.label} | ${t("site.title")}`}>
   <Header />
   <Main
-    pageTitle={[`${t("tag")}:`, `${tagName}`]}
-    titleTransition={tag}
-    pageDesc={t("tag.desc", { name: tagName })}
+    pageTitle={[`${t("tag")}:`, `${term.label}`]}
+    titleTransition={term.slug}
+    pageDesc={t("tag.desc", { name: term.label })}
   >
-    <h1 slot="title" transition:name={tag}>{`${t("tag")}:${tag}`}</h1>
     <ul>
-      {page.data.map(data => <Card {...data} />)}
+      {page.data.map((post) => <Card {post} />)}
     </ul>
   </Main>
 
   <Pagination {page} />
 
-  <Footer noMarginTop={page.lastPage > 1} />
+  <Footer />
 </Layout>

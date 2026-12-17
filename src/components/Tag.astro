@@ -1,6 +1,6 @@
 ---
-import { getRelativeLocalePath } from "@/i18n/utils";
 import IconHash from "@/assets/icons/IconHash.svg";
+import { getRelativeLocalePath } from "@/i18n/utils";
 
 export interface Props {
   tag: string;
@@ -13,25 +13,25 @@ const { tag, tagName, size = "sm" } = Astro.props;
 
 <li
   class:list={[
-    "group inline-block group-hover:cursor-pointer",
-    size === "sm" ? "my-1 underline-offset-4" : "mx-1 my-3 underline-offset-8",
+    "inline-block list-none",
+    size === "sm" ? "my-1" : "my-1.5",
   ]}
 >
   <a
     href={getRelativeLocalePath(Astro.currentLocale, `/tags/${tag}/`)}
     transition:name={tag}
     class:list={[
-      "relative pe-2 text-lg underline decoration-dashed group-hover:-top-0.5 group-hover:text-accent focus-visible:p-1",
-      { "text-sm": size === "sm" },
+      "focus-outline inline-flex min-h-9 items-center gap-1 rounded-md border border-border bg-secondary/60 px-2.5 py-1 font-medium text-foreground transition-colors duration-150 hover:border-accent/60 hover:text-accent",
+      size === "sm" ? "text-xs" : "min-h-10 px-3 text-sm",
     ]}
   >
     <IconHash
+      aria-hidden="true"
       class:list={[
-        "inline-block opacity-80",
-        { "-me-3.5 size-4": size === "sm" },
-        { "-me-5 size-6": size === "lg" },
+        "inline-block shrink-0 text-muted-foreground",
+        size === "sm" ? "size-3.5" : "size-4",
       ]}
     />
-    &nbsp;<span>{tagName}</span>
+    <span>{tagName}</span>
   </a>
 </li>

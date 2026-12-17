@@ -1,148 +1,365 @@
 ---
-import { translateFor } from "@/i18n/utils";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import LanguagePicker from "./LanguagePicker.astro";
-import { Button } from "@/components/ui/button";
-import { MobileMenu } from "./MobileMenu";
-import { Sun as IconSunHigh, Moon as IconMoon } from "lucide-react";
+import { ChevronDown, Layers } from "lucide-react";
+import { SITE } from "@/config";
+import { DEFAULT_LOCALE } from "@/i18n/config";
+import { stripBaseAndLocale, translateFor } from "@/i18n/utils";
+import { appLoginUrl, appSignupUrl } from "@/utils/appUrl";
+import { MobileMenu, type NavItem } from "./MobileMenu";
 
 const { pathname } = Astro.url;
-const currentLocale = Astro.currentLocale;
+const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const t = translateFor(currentLocale);
 
-const currentPath =
-  pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
+const toLocaleUrl = (href: string) => getRelativeLocaleUrl(currentLocale, href);
 
-const isActive = (path: string) => {
-  const currentPathArray = currentPath.split("/").filter((p) => p.trim());
-  const pathArray = path.split("/").filter((p) => p.trim());
-  return currentPath === path || currentPathArray[0] === pathArray[0];
+const stripPath = (p: string) => {
+  const cleanPath = p.split("#")[0] || "/";
+  const unlocalized = stripBaseAndLocale(currentLocale, cleanPath);
+  const normalized =
+    unlocalized.endsWith("/") && unlocalized !== "/"
+      ? unlocalized.slice(0, -1)
+      : unlocalized;
+  return normalized.split("/").filter(Boolean);
 };
 
-const navLinks = [
-  { href: "/", label: t("home") },
-  { href: "/features", label: t("features") },
-  { href: "/pricing", label: t("pricing") },
-  { href: "/blog", label: t("blog") },
-  { href: "/about", label: t("about") },
+const currentSegments = stripPath(pathname);
+
+const isActive = (rawPath: string) => {
+  const targetSegments = rawPath.split("/").filter(Boolean);
+  if (targetSegments.length === 0) return currentSegments.length === 0;
+  return currentSegments[0] === targetSegments[0];
+};
+
+const navLinks: NavItem[] = [
+  {
+    href: "/features",
+    url: toLocaleUrl("/features"),
+    label: t("footer.product"),
+    overviewLabel: `${t("features")} overview`,
+    groups: [
+      {
+        title: "Core Platform",
+        items: [
+          {
+            label: t("features.ai.docIntel.title"),
+            description: t("features.ai.docIntel.desc"),
+            href: `${toLocaleUrl("/features")}#ai-platform`,
+          },
+          {
+            label: t("features.ai.contentGen.title"),
+            description: t("features.ai.contentGen.desc"),
+            href: `${toLocaleUrl("/features")}#ai-platform`,
+          },
+          {
+            label: t("features.ai.analytics.title"),
+            description: t("features.ai.analytics.desc"),
+            href: `${toLocaleUrl("/features")}#deep-dive`,
+          },
+        ],
+      },
+      {
+        title: "Architecture & Trust",
+        items: [
+          {
+            label: t("features.tech.realtime.title"),
+            description: t("features.tech.realtime.desc"),
+            href: `${toLocaleUrl("/features")}#architecture`,
+          },
+          {
+            label: "Design System",
+            description:
+              "OKLCH tokens, Plus Jakarta Sans type ramp, and Base UI primitives.",
+            href: "/design-system/",
+          },
+          {
+            label: t("footer.security"),
+            description:
+              "TLS 1.3, Turnstile bot protection, RBAC, and GDPR compliance.",
+            href: toLocaleUrl("/legal/security"),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    href: "/pricing",
+    url: toLocaleUrl("/pricing"),
+    label: t("pricing"),
+  },
+  {
+    href: "/blog",
+    url: toLocaleUrl("/blog"),
+    label: "Resources",
+    groups: [
+      {
+        title: "Resources",
+        items: [
+          {
+            label: t("blog"),
+            description:
+              "Engineering notes, edge CMS architecture, and product guides.",
+            href: toLocaleUrl("/blog"),
+          },
+          {
+            label: t("roadmap"),
+            description:
+              "See what is in progress, queued up next, and intentionally out of scope.",
+            href: "/roadmap/",
+          },
+          {
+            label: t("changelog"),
+            description:
+              "Recent releases and platform upgrades shipped in production.",
+            href: "/changelog/",
+          },
+          {
+            label: "Compare",
+            description:
+              "Side-by-side architecture, performance, and pricing comparisons.",
+            href: "/compare/",
+          },
+          {
+            label: t("search"),
+            description:
+              "Full-text search across every published article and guide.",
+            href: toLocaleUrl("/search"),
+          },
+          {
+            label: t("about"),
+            description:
+              "Our engineering philosophy, architecture principles, and story.",
+            href: toLocaleUrl("/about"),
+          },
+        ],
+      },
+    ],
+  },
 ];
+
+const loginHref = appLoginUrl();
+const signupHref = appSignupUrl();
 ---
 
-<header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-  <div class="container flex h-16 items-center justify-between">
-    <!-- Logo -->
-    <div class="flex items-center gap-6">
+<header class="site-header border-b border-border">
+  <div class="header-row container">
+    <!-- Brand & Desktop Navigation -->
+    <div class="flex items-center gap-7">
       <a
-        href={getRelativeLocaleUrl(currentLocale ?? "en", "/")}
-        class="flex items-center space-x-2 font-bold text-xl"
+        href={toLocaleUrl("/")}
+        class="focus-outline flex shrink-0 items-center gap-2.5 rounded-lg text-lg font-bold tracking-tight text-foreground"
       >
-        <span class="text-primary">⚡</span>
-        <span>{t("site.title")}</span>
+        <span
+          aria-hidden="true"
+          class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-soft"
+        >
+          <Layers className="size-4" />
+        </span>
+        <span>{SITE.siteName}</span>
       </a>
-      
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-6">
-        {navLinks.map(link => (
-          <a
-            href={getRelativeLocaleUrl(currentLocale ?? "en", link.href)}
-            class:list={[
-              "text-sm font-medium transition-colors hover:text-primary",
-              isActive(link.href) ? "text-foreground" : "text-muted-foreground"
-            ]}
-          >
-            {link.label}
-          </a>
-        ))}
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {
+          navLinks.map((link, index) =>
+            link.groups ? (
+              <details class="nav-disclosure">
+                <summary
+                  style={`anchor-name: --nav-trigger-${index}`}
+                  class:list={[
+                    "nav-link focus-outline",
+                    {
+                      "active-nav":
+                        isActive(link.href) ||
+                        link.groups.some((group) =>
+                          group.items.some(
+                            (item) =>
+                              stripPath(item.href)[0] !== undefined &&
+                              stripPath(item.href)[0] === currentSegments[0]
+                          )
+                        ),
+                    },
+                  ]}
+                >
+                  <span>{link.label}</span>
+                  <span aria-hidden="true" class="disclosure-mark">
+                    <ChevronDown className="size-3.5" strokeWidth={2.25} />
+                  </span>
+                </summary>
+                <div
+                  style={`position-anchor: --nav-trigger-${index}`}
+                  class:list={[
+                    "nav-panel",
+                    {
+                      "nav-panel-two": link.groups.length === 2,
+                      "nav-panel-wide": link.groups.length >= 3,
+                    },
+                  ]}
+                >
+                  {link.overviewLabel && (
+                    <a class="nav-overview focus-outline" href={link.url}>
+                      <span>{link.overviewLabel}</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  )}
+                  <div
+                    class:list={[
+                      "nav-groups",
+                      {
+                        "nav-groups-two": link.groups.length === 2,
+                        "nav-groups-three": link.groups.length >= 3,
+                      },
+                    ]}
+                  >
+                    {link.groups.map((group) => (
+                      <div>
+                        <p class="nav-group-title">{group.title}</p>
+                        {group.items.map((item) => (
+                          <a class="nav-item focus-outline" href={item.href}>
+                            <span class="font-semibold text-foreground">
+                              {item.label}
+                            </span>
+                            <span class="text-xs leading-relaxed text-muted-foreground">
+                              {item.description}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </details>
+            ) : (
+              <a
+                class="nav-link focus-outline"
+                href={link.url}
+                aria-current={isActive(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            )
+          )
+        }
       </nav>
     </div>
 
     <!-- Right side actions -->
-    <div class="flex items-center gap-4">
-      <!-- Language Picker -->
-      <div class="hidden sm:block">
-        <LanguagePicker />
-      </div>
-      
-      <!-- Theme Toggle -->
-      <button
-        id="theme-btn"
-        class="focus-outline p-2 hover:text-accent transition-colors"
-        title={t("toggleLightAndDark")}
-        aria-label={t("toggleLightAndDark")}
-        aria-live="polite"
-      >
-        <IconSunHigh id="sun-svg" className="scale-125 hover:rotate-12 transition-transform" />
-        <IconMoon id="moon-svg" className="hidden scale-125 hover:-rotate-12 transition-transform" />
-      </button>
-
-      <!-- CTA Buttons (Desktop) -->
-      <div class="hidden lg:flex items-center gap-2">
-        <Button variant="ghost" size="sm" client:load>
-          <a href="/login" class="no-underline">{t("signIn")}</a>
-        </Button>
-        <Button size="sm" className="rounded-xl" client:load>
-          <a href="/signup" class="no-underline">{t("startFree")}</a>
-        </Button>
+    <div class="flex items-center gap-2">
+      <div class="hidden items-center gap-2 lg:flex">
+        <a
+          href={loginHref}
+          class="focus-outline inline-flex min-h-10 items-center justify-center rounded-lg px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          {t("signIn")}
+        </a>
+        <a href={signupHref} class="btn-primary min-h-10 px-4 py-2">
+          {t("startFree")}
+        </a>
       </div>
 
-      <!-- Mobile Menu -->
-      <MobileMenu navLinks={navLinks} client:load />
+      <MobileMenu
+        navLinks={navLinks}
+        contactHref={loginHref}
+        contactLabel={t("signIn")}
+        ctaHref={signupHref}
+        ctaLabel={t("startFree")}
+        menuLabel={t("a11y.openMenu")}
+        client:idle
+      />
     </div>
   </div>
 </header>
 
 <script>
-  function setupTheme() {
-    const theme = (() => {
-      if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-        return localStorage.getItem("theme");
-      }
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        return "dark";
-      }
-      return "light";
-    })();
+  // Mouse users open a menu by hovering it; click, touch, and keyboard still
+  // toggle it as a native <details>. Delays forgive a pointer brushing past a
+  // trigger or crossing the gap between the trigger and its panel.
+  const HOVER_OPEN_MS = 80;
+  const HOVER_CLOSE_MS = 200;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-    if (theme === "light") {
-      document.documentElement.setAttribute("data-theme", "light");
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-    }
+  function initNavigation() {
+    const menus = Array.from(
+      document.querySelectorAll<HTMLDetailsElement>(".nav-disclosure")
+    );
 
-    window.localStorage.setItem("theme", theme || "light");
-  }
+    menus.forEach((menu) => {
+      if (menu.dataset.navReady === "true") return;
+      menu.dataset.navReady = "true";
 
-  setupTheme();
-  document.addEventListener("astro:after-swap", setupTheme);
+      let openTimer = 0;
+      let closeTimer = 0;
+      let openedByHover = false;
 
-  function attachThemeToggle() {
-    const themeBtn = document.querySelector("#theme-btn");
-    const sunSvg = document.querySelector("#sun-svg");
-    const moonSvg = document.querySelector("#moon-svg");
+      const isMouse = (event: PointerEvent) =>
+        event.pointerType === "mouse" && canHover.matches;
 
-    const theme = localStorage.getItem("theme");
-    if (theme === "dark") {
-      sunSvg?.classList.add("hidden");
-      moonSvg?.classList.remove("hidden");
-    }
+      const clearTimers = () => {
+        window.clearTimeout(openTimer);
+        window.clearTimeout(closeTimer);
+      };
 
-    themeBtn?.addEventListener("click", () => {
-      const currentTheme = document.documentElement.getAttribute("data-theme");
-      const newTheme = currentTheme === "light" ? "dark" : "light";
-      
-      document.documentElement.setAttribute("data-theme", newTheme);
-      localStorage.setItem("theme", newTheme);
-      
-      if (newTheme === "dark") {
-        sunSvg?.classList.add("hidden");
-        moonSvg?.classList.remove("hidden");
-      } else {
-        sunSvg?.classList.remove("hidden");
-        moonSvg?.classList.add("hidden");
-      }
+      menu.addEventListener("toggle", () => {
+        if (menu.open) {
+          menus.forEach((other) => {
+            if (other !== menu) other.open = false;
+          });
+        } else {
+          openedByHover = false;
+        }
+      });
+
+      menu.addEventListener("pointerenter", (event) => {
+        if (!isMouse(event)) return;
+        clearTimers();
+        if (menu.open) return;
+        openTimer = window.setTimeout(() => {
+          openedByHover = true;
+          menu.open = true;
+        }, HOVER_OPEN_MS);
+      });
+
+      menu.addEventListener("pointerleave", (event) => {
+        if (!isMouse(event)) return;
+        clearTimers();
+        // A keyboard user working inside the panel keeps it open.
+        if (!menu.open || menu.querySelector(":focus-visible")) return;
+        closeTimer = window.setTimeout(() => {
+          menu.open = false;
+        }, HOVER_CLOSE_MS);
+      });
+
+      menu.querySelector("summary")?.addEventListener("click", (event) => {
+        // Hover already opened it: a mouse click (detail > 0) on the trigger
+        // should not immediately close the menu under the pointer. A second click does.
+        if (event.detail > 0 && openedByHover && menu.open) {
+          event.preventDefault();
+          openedByHover = false;
+        }
+      });
     });
   }
 
-  attachThemeToggle();
-  document.addEventListener("astro:after-swap", attachThemeToggle);
+  initNavigation();
+  document.addEventListener("astro:page-load", initNavigation);
+
+  document.addEventListener("click", (event) => {
+    document
+      .querySelectorAll<HTMLDetailsElement>(".nav-disclosure[open]")
+      .forEach((menu) => {
+        if (event.target instanceof Node && !menu.contains(event.target)) {
+          menu.open = false;
+        }
+      });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    document
+      .querySelectorAll<HTMLDetailsElement>(".nav-disclosure[open]")
+      .forEach((menu) => {
+        const containsFocus = menu.contains(document.activeElement);
+        menu.open = false;
+        if (containsFocus) menu.querySelector("summary")?.focus();
+      });
+  });
 </script>

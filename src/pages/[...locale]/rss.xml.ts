@@ -1,42 +1,53 @@
 import rss from "@astrojs/rss";
-import type { APIContext, InferGetStaticParamsType } from "astro";
+import type { APIRoute } from "astro";
 import { SITE } from "@/config";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
 import { getRelativeLocalePath, translateFor } from "@/i18n/utils";
-import { getPath } from "@/utils/getPath";
-import getSortedPosts from "@/utils/getSortedPosts";
-import { getPostsGroupedByLocale } from "@/utils/posts";
+import {
+  applyBlogCacheHeaders,
+  blogPostPath,
+  getPublishedPosts,
+  parseLocaleParam,
+} from "@/lib/blog";
 
-export const prerender = true;
+export const prerender = false;
 
-export async function getStaticPaths() {
-  return SUPPORTED_LOCALES.map((locale) => ({
-    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
-  }));
-}
+export const GET: APIRoute = async ({ params, site }) => {
+  const locale = parseLocaleParam(params.locale);
+  if (!locale) {
+    return new Response("Not found", { status: 404 });
+  }
 
-type Params = InferGetStaticParamsType<typeof getStaticPaths>;
-
-export async function GET(context: APIContext) {
-  const { locale = DEFAULT_LOCALE } = context.params as Params;
+  const { posts, error } = await getPublishedPosts(locale);
+  if (error) {
+    return new Response("RSS feed temporarily unavailable.", {
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
 
   const t = translateFor(locale);
+  const siteOrigin = site?.href ?? SITE.website;
 
-  const postsByLocale = await getPostsGroupedByLocale({
-    allowedLocales: SUPPORTED_LOCALES,
-  });
-  const posts = postsByLocale[locale];
-  const sortedPosts = getSortedPosts(posts);
-
-  return rss({
+  const response = await rss({
     title: t("site.title"),
     description: t("site.desc"),
-    site: new URL(getRelativeLocalePath(locale), SITE.website).href,
-    items: sortedPosts.map(({ data, id, filePath }) => ({
-      link: getRelativeLocalePath(locale, getPath(id, filePath)),
-      title: data.title,
-      description: data.description,
-      pubDate: new Date(data.modDatetime ?? data.pubDatetime),
+    site: new URL(getRelativeLocalePath(locale), siteOrigin).href,
+    items: posts.map((post) => ({
+      link: blogPostPath(locale, post.slug),
+      title: post.title,
+      description: post.description,
+      pubDate: post.pubDatetime,
+      categories: [
+        ...post.categories.map((c) => c.label),
+        ...post.tags.map((tag) => tag.label),
+      ],
     })),
   });
-}
+
+  const headers = new Headers(response.headers);
+  applyBlogCacheHeaders(headers);
+  return new Response(response.body, {
+    status: response.status,
+    headers,
+  });
+};

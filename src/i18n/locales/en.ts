@@ -1,7 +1,7 @@
 import type { I18nStrings } from "@/i18n/types";
 
 const baseStrings = {
-  "site.title": "AI-Powered SaaS Platform",
+  "site.title": "CF Full Stack",
   "site.desc":
     "Transform your business with AI-powered document intelligence, content generation, and analytics",
 };
@@ -115,7 +115,7 @@ const ENLocale: I18nStrings = {
   "home.hero.title": "AI superpowers for your business",
   "home.hero.subtitle":
     "Transform your workflow with AI-powered document intelligence, content generation, and analytics. Start free, scale as you grow.",
-  "home.hero.badge": "🚀 Powered by GPT-4 & Claude",
+  "home.hero.badge": "Powered by GPT-4 & Claude",
   "home.features.title": "Everything you need to succeed",
   "home.features.subtitle":
     "Production-ready AI features that drive real business value",
@@ -171,10 +171,10 @@ const ENLocale: I18nStrings = {
   "home.finalCta.subtitle":
     "Join thousands of teams already using our AI platform. Start free, no credit card required.",
   // Features page
-  "features.meta.title": "Features - AI-Powered SaaS Platform",
+  "features.meta.title": "Features - CF Full Stack",
   "features.meta.description":
     "Discover powerful AI features including document intelligence, content generation, analytics, and more.",
-  "features.hero.badge": "🚀 Powered by GPT-4 & Claude",
+  "features.hero.badge": "Powered by GPT-4 & Claude",
   "features.hero.title": "AI superpowers for your business",
   "features.hero.subtitle":
     "Everything you need to build, scale, and manage an AI-powered SaaS application. From document processing to content generation and analytics.",
@@ -224,7 +224,7 @@ const ENLocale: I18nStrings = {
   "features.cta.title": "Ready to experience AI-powered productivity?",
   "features.cta.subtitle": "Start with our free plan and upgrade as you grow",
   // Pricing page
-  "pricing.meta.title": "Pricing - AI-Powered SaaS Platform",
+  "pricing.meta.title": "Pricing - CF Full Stack",
   "pricing.meta.description":
     "Simple, transparent pricing for our AI-powered platform. Choose the plan that fits your needs.",
   "pricing.hero.title": "Pricing that scales with you",
@@ -276,6 +276,38 @@ const ENLocale: I18nStrings = {
     "Join thousands of teams already using our AI platform",
   "pricing.cta.primary": "Start Free Trial",
   "pricing.cta.secondary": "Contact Sales",
+  categories: "Categories",
+  "categories.desc": "Browse articles by topic.",
+  category: "Category",
+  "category.desc": 'All articles in the "{name}" category.',
+  "blog.summary": "Showing {start}–{end} of {total} articles",
+  "blog.empty": "No published articles yet.",
+  "blog.read": "Read article",
+  "preview.banner":
+    "Preview mode — this draft revision is not publicly listed.",
+  "search.resultsCount": '{count} result(s) for "{query}"',
+  "search.noResults": 'No articles matched "{query}". Try another term.',
+  roadmap: "Roadmap",
+  changelog: "Changelog",
+  contact: "Contact",
+  "footer.product": "Product",
+  "footer.company": "Company",
+  "footer.legal": "Legal",
+  "footer.privacy": "Privacy Policy",
+  "footer.terms": "Terms of Service",
+  "footer.security": "Security",
+  "footer.gdpr": "GDPR",
+  "footer.manageCookies": "Cookie Preferences",
+  "footer.stayUpdated": "Stay updated",
+  "footer.newsletterDesc":
+    "Product updates and engineering notes straight from our changelog.",
+  "hero.trustedBy": "Built to work with leading AI & edge ecosystems",
+  "pricing.guarantee":
+    "All plans include 24/7 support and a 14-day money-back guarantee.",
+  "themeSwitcher.label": "Theme",
+  "themeSwitcher.light": "Light theme",
+  "themeSwitcher.system": "System theme",
+  "themeSwitcher.dark": "Dark theme",
 };
 
 export default ENLocale;

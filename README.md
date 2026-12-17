@@ -1,409 +1,199 @@
-# Professional SaaS Marketing Website
+# Astro SaaS Marketing Website Boilerplate
 
-A modern, multilingual marketing website built with Astro, featuring a professional design system powered by shadcn/ui and Tailwind CSS v4. Perfect for SaaS products, AI platforms, or any modern web application requiring a polished marketing presence.
+A production-ready, multilingual SaaS marketing website built with **Astro 7**, **Cloudflare Workers** (`@astrojs/cloudflare` v15 + `cf` CLI), **EmDash CMS** (D1 + R2), **Tailwind CSS v4** (OKLCH tokens), and **Base UI** (`@base-ui/react`, `base-nova`). Designed as the companion marketing site to `cloudflare-fullstack-boilerplate`.
 
-<div align='center'>
+## Features
 
-![Built with Astro](https://img.shields.io/badge/Built%20with-Astro-FF5D01?style=for-the-badge&logo=astro&logoColor=white)
-![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+### Visual Design System (Aligned with `cloudflare-fullstack-boilerplate`)
 
-</div>
+- **Navy + Sky Blue OKLCH Palette**: Perceptually uniform semantic tokens with WCAG AA 4.5:1+ contrast in light and dark modes.
+- **Typography**: **Plus Jakarta Sans** for display and body text paired with **IBM Plex Mono** for code and metadata.
+- **Base UI Primitives (`base-nova`)**: 14 accessible UI components powered by `@base-ui/react` (`Button`, `Badge`, `Card`, `Accordion`, `Dialog`, `Sheet`, `Tabs`, `Select`, `DropdownMenu`, `Avatar`, `Input`, `Label`, `Textarea`, `Separator`).
+- **Zero-JS Marketing Sections**: Static sections (`Header`, `Footer`, `HeroSection`, `FeatureGrid`, `StatsSection`, `PricingSection`, `CTASection`) ship zero client React JavaScript; interactive islands hydrate on demand via `client:idle` / `client:visible`.
+- **Accessibility First**: Skip-to-content link, 44px touch targets, visible keyboard focus rings, `prefers-reduced-motion` support, and Lucide SVG icons everywhere (no emojis).
 
-## ✨ Features
+### Embedded EmDash CMS (Zero-Rebuild Publishing)
 
-### 🎨 Modern Design System
+- **Localized Blog**: Full blog at `/blog/` with PortableText rendering, featured images, categories (`/categories/`), tags (`/tags/`), archives (`/archives/`), per-locale RSS (`/rss.xml`), draft preview banners, and automatic `hreflang` translation alternates.
+- **Live Product Roadmap & Changelog**: Managed in EmDash's `roadmap` collection and rendered live at `/roadmap/` and `/changelog/`.
+- **Edge FTS5 Search**: Server-rendered `/search/` backed by EmDash full-text search with substring fallback — no static search index required.
+- **Dynamic Blog Sitemap & OG Cards**: Live `/sitemap-blog.xml` and dynamic Satori/Resvg OG PNG cards at `/blog/<slug>/index.png`.
+- **Unified Cloudflare Runtime**: Runs inside `workerd` in `astro dev`, `astro preview`, and `astro build` using Cloudflare D1 (`DB`) and R2 (`MEDIA`) bindings declared in `cloudflare.config.ts`.
 
-- **shadcn/ui Components**: 14+ production-ready components (Button, Card, Badge, Separator, Sheet, Tabs, Accordion, etc.)
-- **Tailwind CSS v4**: Latest version with CSS variables for theming
-- **Design Tokens**: Comprehensive color palette with Stripe-inspired aesthetic
-- **Responsive Design**: Mobile-first approach with elegant layouts
-- **Dark/Light Mode**: Seamless theme switching with persistent preferences
-- **Smooth Animations**: Slide-up, fade-in, and scale animations for polished UX
+### Internationalization, Analytics & SEO
 
-### 🌍 Internationalization (i18n)
+- **5 Languages**: English (default, unprefixed), Spanish (`/es/`), French (`/fr/`), German (`/de/`), and Portuguese (`/pt/`), with strictly typed translation dictionaries (`src/i18n/`).
+- **Privacy-First Analytics**: GDPR cookie consent (`vanilla-cookieconsent`) driving both **Google Tag Manager Consent Mode v2** and **PostHog** (opted out with zero persistence until analytics consent is granted).
+- **Spam-Protected Contact Form**: Cloudflare Turnstile + Astro server endpoint (`/api/contact`).
+- **AI & Search Discovery**: Per-page JSON-LD (`WebSite`, `Organization`, `BlogPosting`, `WebPage`, `BreadcrumbList`), `/robots.txt`, static + live XML sitemaps, and `/llms.txt`.
 
-- **7 Languages Supported**: English (default), Spanish, French, German, Portuguese, Arabic, Chinese
-- **Astro i18n Routing**: Built-in routing with locale prefixes (`/es/`, `/fr/`, etc.)
-- **Type-Safe Translations**: Full TypeScript support for all translations
-- **RTL Support**: Ready for right-to-left languages (Arabic, Hebrew, etc.)
-- **Localized Content**: Blog posts, about pages, and UI elements
-- **SEO Optimized**: Sitemaps and RSS feeds with i18n support
-- **Default Locale**: English served at root `/` (no `/en/` prefix)
+## Tech Stack
 
-### 📄 Content Management
-
-- **Blog System**: Markdown-based blog with syntax highlighting (Shiki)
-- **Content Collections**: Type-safe content with Astro's content layer
-- **Tag System**: Organize posts by tags with dedicated tag pages
-- **Search**: Full-text search powered by Pagefind
-- **Archives**: Time-based post organization
-- **OG Images**: Auto-generated Open Graph images for social sharing
-- **Featured Posts**: Highlight important posts on the homepage
-- **Related Posts**: AI-powered semantic similarity using pre-computed embeddings (transformers.js)
-
-### 🚀 SaaS-Ready Pages
-
-- **Homepage**: Hero section with gradient backgrounds, feature grids, stats, testimonials, and CTAs
-- **Features Page**: Detailed AI capabilities showcase with interactive tabs
-- **Pricing Page**: Multi-tier pricing cards with feature comparison
-- **About Page**: Localized about content with markdown support
-- **Blog**: Full-featured blog with pagination and post details at `/blog`
-- **Design System**: Component showcase page at `/design-system`
-
-### ⚡ Performance & SEO
-
-- **Lighthouse Score**: 100/100 for Performance, Accessibility, Best Practices, SEO
-- **View Transitions**: Smooth page transitions with Astro's View Transitions API
-- **Optimized Images**: Automatic image optimization with responsive layouts
-- **Sitemap Generation**: Automatic sitemap with i18n support
-- **RSS Feeds**: Per-locale RSS feeds for blog content
-- **Fast Build Times**: Static site generation with Astro's island architecture
-
-## 📦 Tech Stack
-
-- **Framework**: [Astro 6](https://astro.build)
-- **UI Components**: [shadcn/ui](https://ui.shadcn.com) (New York style)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com)
-- **Icons**: [Lucide Icons](https://lucide.dev)
-- **Interactivity**: [React 18](https://react.dev)
-- **Content**: Markdown with [remark](https://github.com/remarkjs/remark) plugins
-- **Syntax Highlighting**: [Shiki](https://shiki.style)
-- **Search**: [Pagefind](https://pagefind.app)
-- **Type Safety**: [TypeScript 5](https://www.typescriptlang.org)
+- **Framework**: [Astro 7.5](https://astro.build)
+- **Edge Runtime**: [Cloudflare Workers](https://workers.cloudflare.com) (`@astrojs/cloudflare` v15 + `cf` CLI)
+- **CMS**: [EmDash](https://emdash.dev) (`emdash` + `@emdash-cms/cloudflare`)
+- **UI Primitives**: [Base UI](https://base-ui.com) (`@base-ui/react`) + [shadcn/ui](https://ui.shadcn.com) (`base-nova`)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com) (OKLCH CSS variables)
+- **Icons**: [Lucide](https://lucide.dev)
+- **Interactivity**: [React 19](https://react.dev)
+- **Lint & Format**: [Biome 2.6](https://biomejs.dev) (including Tailwind class sorting)
+- **Testing**: [Vitest 5](https://vitest.dev)
 - **Package Manager**: [Bun](https://bun.sh)
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) v1.3.8 or higher (recommended)
-- OR [Node.js](https://nodejs.org) v24.22.0+ with [pnpm](https://pnpm.io) v10.6.5 (via Volta)
-- The [`cf` CLI](https://developers.cloudflare.com/cf/) for Cloudflare deployment (installed as a dev dependency; runs on Node, not Bun)
+- [Bun](https://bun.sh) v1.3+ (package manager and script runner)
+- [Node.js](https://nodejs.org) v24.22+ (required by the `cf` CLI, which does not run on Bun)
 
-### Installation
+### Local Setup
 
-1. Clone the repository:
-```bash
-git clone <your-repo-url>
-cd astro-marketing-website
+1. Install dependencies:
+
+   ```bash
+   bun install
+   ```
+
+2. Copy the environment template (every variable is optional for local development):
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Start the dev server:
+
+   ```bash
+   bun run dev
+   ```
+
+   The dev server runs in `workerd` with local D1 and R2 emulation. On the first request against an empty database, EmDash initializes its schema and settings (and creates `.cloudflare/state/v3/d1/`).
+
+4. Seed starter blog posts, roadmap items, and taxonomies into local D1:
+
+   ```bash
+   bun run blog:seed
+   ```
+
+   This runs `scripts/seed-emdash.ts` to apply [`seed/blog-seed.json`](./seed/blog-seed.json) (3 English posts, 7 roadmap/changelog items, and category/tag taxonomies) directly to Miniflare's local D1 SQLite database. Restart `bun run dev` (or refresh) to view the seeded entries.
+
+5. Open the site and the CMS:
+   - `http://localhost:4321/`: marketing site
+   - `http://localhost:4321/blog/`, `/roadmap/`, `/changelog/`: EmDash-backed pages
+   - `http://localhost:4321/_emdash/admin/`: CMS admin. On first visit, create the admin account with a passkey.
+
+Local D1 and R2 data lives in `.cloudflare/state/` (git-ignored). Delete that folder to reset the CMS to the seed. See [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md#reset-local-data).
+
+## Managing Content
+
+All blog, roadmap, and changelog content is edited in EmDash at `/_emdash/admin/`, both locally and in production. Published changes appear within about 60 seconds with no rebuild or redeploy.
+
+- **Blog posts** are localized. Each translation is its own entry, linked through EmDash's translation groups, and the site emits `hreflang` alternates automatically. A post with no translation for a locale returns 404 on that locale's URL; there is no fallback to English.
+- **Roadmap items** move between `/roadmap/` and `/changelog/` by changing their `stage`. Set `stage` to `shipped` and fill `shipped_at` to publish an item to the changelog.
+- **Agents and scripts** can edit content through EmDash's MCP endpoint at `/_emdash/api/mcp`.
+
+The content model, translation workflow, and caching are documented in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md).
+
+## Environment Variables
+
+| Variable                                                | When it's read             | Purpose                                                                            |
+| :------------------------------------------------------ | :------------------------- | :--------------------------------------------------------------------------------- |
+| `PUBLIC_GTM_ID`                                         | Build                      | Google Tag Manager container (Consent Mode v2)                                     |
+| `PUBLIC_GOOGLE_SITE_VERIFICATION`                       | Build                      | Google Search Console verification meta tag                                        |
+| `PUBLIC_POSTHOG_KEY` / `PUBLIC_POSTHOG_HOST`            | Build                      | PostHog analytics (consent-gated)                                                  |
+| `TURNSTILE_SITE_KEY`                                    | Build                      | Turnstile widget on the contact form                                               |
+| `TURNSTILE_SECRET_KEY`                                  | Runtime (Worker secret)    | Server-side Turnstile verification in `/api/contact`                               |
+| `EMDASH_MEDIA_PUBLIC_URL`                               | Build                      | Public custom domain of the R2 media bucket (for example `https://images.example.com`) |
+| `CF_ACCESS_TEAM_DOMAIN`                                 | Build                      | Enables Cloudflare Access SSO for the EmDash admin                                 |
+| `CF_ACCESS_AUDIENCE`                                    | Runtime (Worker secret)    | Access application audience tag, required when `CF_ACCESS_TEAM_DOMAIN` is set      |
+
+Build-time variables come from `.env` locally and from GitHub Actions repository variables in CI (see [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)). Runtime secrets are stored on the Worker; see [Deployment](#deployment).
+
+## Deployment
+
+The site deploys to Cloudflare Workers as a single Worker that serves both the marketing pages and EmDash.
+
+1. **Create the D1 database and R2 bucket once:**
+
+   ```bash
+   npx cf d1 create astro-boilerplate-blog-db
+   npx cf r2 bucket create astro-boilerplate-blog-media
+   ```
+
+   If you choose different names, update the bindings in [`cloudflare.config.ts`](./cloudflare.config.ts). To rename the Worker, change `worker.name` in the same file.
+
+2. **Set your domain** in `SITE.website` in [`src/config.ts`](./src/config.ts).
+
+3. **Add GitHub repository settings** (`Settings > Secrets and variables > Actions`):
+   - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optionally `PUBLIC_POSTHOG_KEY`.
+   - Variables: any build-time variables from the table above that you use.
+
+4. **Store runtime secrets on the Worker.** The `cf` CLI cannot set a single secret yet, so use Wrangler through `npx` (it doesn't need to be a project dependency):
+
+   ```bash
+   npx wrangler secret put TURNSTILE_SECRET_KEY --name astro-boilerplate-marketing-website
+   npx wrangler secret put CF_ACCESS_AUDIENCE --name astro-boilerplate-marketing-website
+   ```
+
+5. **Push to `main`.** [`deploy.yml`](./.github/workflows/deploy.yml) builds the site and runs `cf deploy --prebuilt`. To deploy from your machine instead, run `bun run cf:deploy`.
+
+6. **Finish the CMS setup:** open `https://your-domain.com/_emdash/admin/` right after the first deploy to create the admin account, protect `/_emdash/*` with Cloudflare Access, and turn off EmDash's **Staging** mode when you're ready to be indexed.
+
+Steps 1 and 6 are covered in detail in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md#6-cloudflare-production-provisioning-one-time). Pull requests run lint, type-check, tests, and a build through [`ci.yml`](./.github/workflows/ci.yml).
+
+## Commands
+
+| Command               | Action                                                                                          |
+| :-------------------- | :---------------------------------------------------------------------------------------------- |
+| `bun install`         | Install dependencies                                                                            |
+| `bun run dev`         | Start the dev server in `workerd` (`http://localhost:4321`)                                     |
+| `bun run build`       | Production build targeting Cloudflare Workers (D1 + R2)                                         |
+| `bun run preview`     | Preview the production build locally in `workerd`                                               |
+| `bun run cf:deploy`   | Build and deploy with `cf deploy --prebuilt`                                                    |
+| `bun run cf:typegen`  | Regenerate Cloudflare binding types (`.cloudflare/types/`)                                      |
+| `bun run blog:seed`   | Seed local Miniflare D1 (`.cloudflare/state/v3/d1/`) with collections, taxonomies, and starter content from `seed/blog-seed.json` |
+| `bun run check`       | Biome lint, format, and Tailwind class sorting check                                            |
+| `bun run check:write` | Auto-fix Biome lint and formatting issues                                                       |
+| `bun run type-check`  | `astro sync && tsc --noEmit` (TypeScript 7; `.astro` files are not type-checked)                |
+| `bun run test`        | Run Vitest unit tests                                                                           |
+| `bun run coverage`    | Run tests with a coverage report                                                                |
+
+## Project Structure
+
+```text
+├── cloudflare.config.ts      # Worker name and bindings (ASSETS, DB, MEDIA) for the cf CLI
+├── astro.config.ts           # Astro, Cloudflare adapter, EmDash integration, env schema
+├── emdash-env.d.ts           # Generated EmDash collection types (Post, Roadmap)
+├── seed/blog-seed.json       # EmDash schema and starter content
+├── docs/                     # Setup and design guides
+└── src/
+    ├── live.config.ts        # Live content collection backed by emdashLoader()
+    ├── config.ts             # Site settings (domain, posts per page, OG images)
+    ├── components/
+    │   ├── sections/         # Static marketing sections (zero client JS)
+    │   └── ui/               # Base UI primitives (base-nova)
+    ├── i18n/                 # Locale config and typed translation dictionaries
+    ├── layouts/
+    ├── lib/
+    │   ├── blog.ts           # EmDash queries for posts, taxonomies, search, sitemap
+    │   ├── roadmap.ts        # EmDash queries for roadmap and changelog
+    │   └── posthog.ts        # Consent-gated PostHog client
+    ├── pages/                # Routes (marketing, blog, roadmap, changelog, API)
+    └── styles/               # Tailwind v4 theme and OKLCH tokens
 ```
 
-2. Install dependencies:
-```bash
-bun install
-```
+## Upgrading from v3
 
-3. Start the development server:
-```bash
-bun run dev
-```
+Version 4 replaces the Markdown blog in `src/data/blog/` with EmDash, removes Pagefind in favor of EmDash full-text search, and swaps Radix UI for Base UI. Existing Markdown posts need to be re-created in EmDash, or converted to PortableText and added to `seed/blog-seed.json` before the first run. The full list of changes is in [CHANGELOG.md](./CHANGELOG.md).
 
-4. Open your browser at `http://localhost:4321`
+## Documentation
 
-### Project Structure
+- [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md): EmDash content model, translations, caching, D1/R2 provisioning, Cloudflare Access, MCP, and troubleshooting
+- [docs/DESIGN_SYSTEM.md](./docs/DESIGN_SYSTEM.md): design tokens, typography, and component conventions
+- [docs/GTM_COOKIE_CONSENT.md](./docs/GTM_COOKIE_CONSENT.md): cookie consent, GTM Consent Mode v2, and PostHog
+- [CLAUDE.md](./CLAUDE.md): architecture overview and conventions for coding agents
+- [CHANGELOG.md](./CHANGELOG.md): release history
 
-```
-/
-├── public/              # Static assets (images, fonts, etc.)
-├── src/
-│   ├── assets/         # Optimized assets
-│   ├── components/     # Astro & React components
-│   │   ├── sections/  # Reusable section components
-│   │   └── ui/        # shadcn/ui components
-│   ├── data/           # Content collections
-│   │   ├── about/     # Localized about pages
-│   │   └── blog/      # Blog posts by locale
-│   │       ├── en/    # English posts
-│   │       ├── es/    # Spanish posts
-│   │       └── ...
-│   ├── i18n/           # Internationalization
-│   │   ├── config.ts  # Locale configuration
-│   │   ├── locales/   # Translation files
-│   │   └── utils.ts   # i18n utilities
-│   ├── layouts/        # Page layouts
-│   ├── pages/          # File-based routing
-│   │   ├── [...locale]/ # Localized pages
-│   │   │   ├── index.astro      # Homepage
-│   │   │   ├── blog/            # Blog pages
-│   │   │   ├── about.astro      # About page
-│   │   │   ├── search.astro     # Search page
-│   │   │   ├── features.astro   # Features page
-│   │   │   ├── pricing.astro    # Pricing page
-│   │   │   └── tags/            # Tag pages
-│   │   ├── design-system.astro  # Component showcase
-│   │   └── robots.txt.ts        # Robots.txt generation
-│   ├── styles/         # Global styles
-│   └── utils/          # Utility functions
-├── astro.config.ts     # Astro configuration
-├── tailwind.config.ts  # Tailwind configuration
-└── tsconfig.json       # TypeScript configuration
-```
+## License
 
-## 🛠️ Configuration
-
-### Site Configuration
-
-Edit `src/config.ts` to configure your site:
-
-```typescript
-export const SITE = {
-  website: "https://your-domain.com",
-  author: "Your Name",
-  desc: "Your site description",
-  postPerIndex: 4,  // Posts per page on homepage
-  postPerPage: 10,  // Posts per page on blog
-  scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
-  showArchives: true,
-};
-```
-
-### Locale Configuration
-
-Add or modify locales in `src/i18n/config.ts`:
-
-```typescript
-export const localeToProfile = {
-  en: {
-    name: "English",
-    messages: ENLocale,
-    langTag: "en-US",
-    direction: "ltr",
-    googleFontName: "Inter",
-    default: true,  // Served at root path
-  },
-  es: {
-    name: "Español",
-    messages: ESLocale,
-    langTag: "es-ES",
-    direction: "ltr",
-    googleFontName: "Inter",
-  },
-  // Add more locales...
-};
-```
-
-### Theme Colors
-
-Customize your color palette in `src/styles/global.css`:
-
-```css
-:root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
-  --primary: 240 5.9% 10%;
-  --accent: 240 4.8% 95.9%;
-  /* ... more colors */
-}
-```
-
-## 📝 Content Management
-
-### Adding Blog Posts
-
-1. Create a markdown file in `src/data/blog/<locale>/your-post.md`:
-
-```markdown
----
-title: "Your Post Title"
-description: "Post description for SEO"
-pubDatetime: 2024-01-01T00:00:00Z
-modDatetime: 2024-01-02T00:00:00Z
-author: "Your Name"
-featured: true
-draft: false
-tags:
-  - technology
-  - tutorial
----
-
-Your content here...
-```
-
-2. Supported frontmatter fields:
-   - `title`: Post title (required)
-   - `description`: SEO description
-   - `pubDatetime`: Publication date (required)
-   - `modDatetime`: Last modified date
-   - `author`: Author name
-   - `featured`: Show on homepage
-   - `draft`: Hide from production
-   - `tags`: Array of tags
-   - `ogImage`: Custom OG image path
-   - `canonicalURL`: Canonical URL for SEO
-
-### Adding Translations
-
-1. Create/edit translation file in `src/i18n/locales/<locale>.ts`:
-
-```typescript
-import type { I18nStrings } from "../types";
-
-const locale: I18nStrings = {
-  "site.title": "Your Site Title",
-  "site.desc": "Your site description",
-  "home": "Home",
-  "posts": "Blog",
-  // ... more translations
-};
-
-export default locale;
-```
-
-### Adding About Page
-
-Create `src/data/about/about.<locale>.md`:
-
-```markdown
----
-title: "About Us"
-description: "Learn more about us"
----
-
-Your about content here...
-```
-
-## 🧞 Commands
-
-| Command | Action |
-|:--------|:-------|
-| `bun install` | Install dependencies |
-| `bun run dev` | Start dev server at `localhost:4321` |
-| `bun run build` | Build production site to `./dist/` (includes Pagefind search index) |
-| `bun run build:full` | Generate similarities + build (for related posts feature) |
-| `bun run preview` | Preview build locally before deployment |
-| `bun run astro ...` | Run Astro CLI commands |
-| `bun run format` | Format code with Biome |
-| `bun run lint` | Lint code with Biome |
-| `bun run test` | Run tests with Vitest |
-
-## 🚢 Deployment
-
-This site is configured for **Cloudflare Workers** deployment with the `@astrojs/cloudflare` adapter.
-
-### Cloudflare Workers (Recommended)
-
-Deploy automatically via GitHub Actions (see `.github/workflows/deploy.yml`):
-
-1. **Optionally:** Configure `worker.name` inside `cloudflare.config.ts`.
-2. In your **Cloudflare Dashboard (Workers & Pages > your-worker > Settings > Variables and Secrets)**, add:
-   - `TURNSTILE_SITE_KEY`: Your Cloudflare Turnstile Site Key
-   - `TURNSTILE_SECRET_KEY`: Your Cloudflare Turnstile Secret Key
-3. Add the following to your **GitHub repository** (`Settings > Secrets and variables > Actions`):
-   - **Secrets:**
-     - `CLOUDFLARE_API_TOKEN`: Your Cloudflare API token with Workers permissions
-     - `CLOUDFLARE_ACCOUNT_ID`: Your Cloudflare account ID
-   - **Variables:**
-     - `TURNSTILE_SITE_KEY`: Your Cloudflare Turnstile Site Key (if needed during build)
-     - `TURNSTILE_SECRET_KEY`: Your Cloudflare Turnstile Secret Key (if needed during build)
-4. Push to `main` branch to trigger deployment
-
-Or deploy manually:
-
-```bash
-bun run build
-bun run deploy:cf
-```
-
-### Netlify
-
-```bash
-npm run build
-# Deploy ./dist folder
-```
-
-### Vercel
-
-```bash
-npm run build
-# Deploy ./dist folder
-```
-
-### GitHub Pages
-
-Update `astro.config.ts`:
-
-```typescript
-export default defineConfig({
-  site: 'https://username.github.io',
-  base: '/repo-name',
-});
-```
-
-## 🎨 Design System
-
-Visit `/design-system` to see all available components with live examples:
-
-- Buttons (variants: default, outline, ghost, destructive)
-- Cards with headers, content, and footers
-- Badges (variants: default, secondary, outline, destructive)
-- Separators (horizontal and vertical)
-- Tabs with controlled states
-- Accordions for collapsible content
-- And more...
-
-## 📱 Responsive Design
-
-All components are fully responsive with breakpoints:
-
-- `sm`: 640px
-- `md`: 768px
-- `lg`: 1024px
-- `xl`: 1280px
-- `2xl`: 1536px
-
-## 🌙 Dark Mode
-
-Dark mode is implemented using CSS variables and Tailwind's `dark:` variant. The theme preference is stored in localStorage and respects system preferences.
-
-## 🍪 Cookie Consent & Analytics
-
-GDPR-compliant cookie consent is implemented using [vanilla-cookieconsent](https://github.com/orestbida/cookieconsent) with Google Tag Manager integration:
-
-- **Granular Consent**: Users can accept/reject analytics and marketing cookies separately
-- **GTM Integration**: Google Tag Manager loads only after analytics consent
-- **Consent Persistence**: User preferences stored and respected across sessions
-- **Customizable**: Full control over cookie categories and styling
-- **Legal Pages**: Privacy Policy, Terms of Service, Security Policy, and GDPR pages included
-
-For detailed setup instructions, see [docs/GTM_COOKIE_CONSENT.md](docs/GTM_COOKIE_CONSENT.md).
-
-
-## 🔍 SEO Features
-
-- Semantic HTML structure
-- Open Graph meta tags
-- Twitter Card support
-- Canonical URLs
-- XML Sitemap with i18n
-- RSS Feeds per locale
-- Structured data (JSON-LD)
-- Optimized meta descriptions
-
-## 🧪 Browser Support
-
-- Chrome (last 2 versions)
-- Firefox (last 2 versions)
-- Safari (last 2 versions)
-- Edge (last 2 versions)
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🙏 Credits
-
-- Built with [Astro](https://astro.build)
-- UI components from [shadcn/ui](https://ui.shadcn.com)
-- Inspired by [AstroPaper](https://github.com/satnaing/astro-paper)
-- i18n architecture inspired by [astro-paper-i18n](https://github.com/yousef8/astro-paper-i18n)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-
----
-
-Made with ❤️ using Astro, shadcn/ui, and Tailwind CSS v4
+MIT — see [LICENSE](./LICENSE).

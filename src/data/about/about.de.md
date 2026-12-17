@@ -21,4 +21,4 @@ Gebaut mit modernen Webtechnologien einschließlich Astro, React, Tailwind CSS u
 
 ## Jetzt Starten
 
-Bereit, Ihren Workflow zu transformieren? [Starten Sie Ihre kostenlose Testversion](/signup) heute!
+Bereit, Ihren Workflow zu transformieren? [Preise ansehen](/de/pricing) heute!

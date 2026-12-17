@@ -1,60 +1,50 @@
-import { type CollectionEntry } from "astro:content";
-import type { APIRoute, InferGetStaticParamsType } from "astro";
+import type { APIRoute } from "astro";
+import { decodeSlug } from "emdash";
 import { SITE } from "@/config";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
 import { getLocaleInfo } from "@/i18n/utils";
+import { getPostBySlug, parseLocaleParam } from "@/lib/blog";
 import { generateOgImageForPost } from "@/utils/generateOgImages";
-import { getPath } from "@/utils/getPath";
-import { getPostsGroupedByLocale } from "@/utils/posts";
 
-export const prerender = true;
+export const prerender = false;
 
-export async function getStaticPaths() {
+export const GET: APIRoute = async ({ params, site }) => {
   if (!SITE.dynamicOgImage) {
-    return [];
+    return new Response(null, { status: 404, statusText: "Not found" });
   }
-  const postsByLocale = await getPostsGroupedByLocale({
-    draft: false,
-    allowedLocales: SUPPORTED_LOCALES,
-  });
 
-  const paths = SUPPORTED_LOCALES.flatMap((locale) => {
-    const posts = postsByLocale[locale] || [];
+  const locale = parseLocaleParam(params.locale);
+  const rawSlug = params.slug;
+  const slug = rawSlug ? decodeSlug(rawSlug.replace(/\/+$/, "")) : "";
 
-    const postsWithoutOgImage = posts.filter(({ data }) => !data.ogImage);
+  if (!locale || !slug) {
+    return new Response(null, { status: 404, statusText: "Not found" });
+  }
 
-    return postsWithoutOgImage.map((post) => ({
-      params: {
-        locale: locale === DEFAULT_LOCALE ? undefined : locale,
-        slug: getPath(post.id, post.filePath, false),
-      },
-      props: post,
-    }));
-  });
+  const { post, isPreview, error } = await getPostBySlug(
+    locale,
+    slug,
+    site?.href ?? SITE.website
+  );
 
-  return paths;
-}
-
-type Params = InferGetStaticParamsType<typeof getStaticPaths>;
-
-export const GET: APIRoute = async ({ params, props }) => {
-  if (!SITE.dynamicOgImage) {
+  if (error) {
     return new Response(null, {
-      status: 404,
-      statusText: "Not found",
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
     });
   }
 
-  const { locale = DEFAULT_LOCALE } = params as Params;
+  if (!post) {
+    return new Response(null, { status: 404, statusText: "Not found" });
+  }
 
-  return new Response(
-    await generateOgImageForPost(
-      props as CollectionEntry<"blog">,
-      locale,
-      getLocaleInfo(locale)
-    ),
-    {
-      headers: { "Content-Type": "image/png" },
-    }
-  );
+  const png = await generateOgImageForPost(post, locale, getLocaleInfo(locale));
+
+  return new Response(png, {
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": isPreview
+        ? "no-store"
+        : "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+    },
+  });
 };

@@ -1,35 +1,45 @@
 ---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { GetStaticPaths } from "astro";
+import ContactForm from "@/components/ContactForm";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE } from "@/config";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
+import { translateFor } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
 
 export const prerender = true;
 
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import ContactForm from "@/components/ContactForm";
-
-export async function getStaticPaths() {
-  return SUPPORTED_LOCALES.map((locale) => ({
+export const getStaticPaths = (async () =>
+  SUPPORTED_LOCALES.map((locale) => ({
     params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
-  }));
-}
+  }))) satisfies GetStaticPaths;
 
+const currentLocale = Astro.currentLocale ?? DEFAULT_LOCALE;
+const t = translateFor(currentLocale);
+const privacyHref = getRelativeLocaleUrl(currentLocale, "/legal/privacy");
 ---
 
-<Layout title="Contact Us" description="Get in touch with us.">
+<Layout
+  title={`${t("contact")} | ${SITE.siteName}`}
+  description="Get in touch with our team for sales, support, or custom enterprise workflows."
+>
   <Header />
-  <main class="flex-1 bg-muted/10 py-20">
-    <div class="container max-w-2xl">
-      <div class="mb-10 text-center">
+  <main id="main-content" class="section-space flex-1 border-b bg-background">
+    <div class="container contact-layout">
+      <div class="contact-intro">
+        <p class="hero-eyebrow">{t("contact")}</p>
         <h1 class="mb-4 text-4xl font-bold tracking-tight text-foreground">
-          Contact Us
+          {t("contact")}
         </h1>
         <p class="text-xl text-muted-foreground">
-          Have any questions? We'd love to hear from you.
+          Have a question about plans, integrations, or enterprise deployments?
+          Send us a note and we'll respond promptly.
         </p>
       </div>
-      <div class="rounded-xl border bg-card p-8 text-card-foreground shadow-sm">
-        <ContactForm client:visible />
+      <div class="contact-form">
+        <ContactForm privacyHref={privacyHref} client:load />
       </div>
     </div>
   </main>

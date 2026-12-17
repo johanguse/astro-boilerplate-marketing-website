@@ -1,37 +1,48 @@
 ---
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
-import { translateFor } from "@/i18n/utils";
-import getUniqueTags from "@/utils/getUniqueTags";
-import { getPostsByLocale } from "@/utils/posts";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Main from "@/layouts/Main.astro";
-import Tag from "@/components/Tag.astro";
 import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Tag from "@/components/Tag.astro";
+import { translateFor } from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import Main from "@/layouts/Main.astro";
+import {
+  applyBlogCacheHeaders,
+  getLocaleTerms,
+  parseLocaleParam,
+  setAstroRouteCache,
+  TAG_TAXONOMY,
+} from "@/lib/blog";
 
-export const prerender = true;
+export const prerender = false;
 
-export const getStaticPaths = async () => {
-  return SUPPORTED_LOCALES.map((locale) => ({
-    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
-  }));
-};
+const locale = parseLocaleParam(Astro.params.locale);
+if (!locale) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
 
-const { locale = DEFAULT_LOCALE } = Astro.params;
+const { terms: tags, cacheHint } = await getLocaleTerms(TAG_TAXONOMY, locale);
 
-const posts = await getPostsByLocale(locale);
+applyBlogCacheHeaders(Astro.response.headers);
+setAstroRouteCache(Astro, cacheHint);
 
-const t = translateFor(Astro.currentLocale);
-
-let tags = getUniqueTags(posts);
+const t = translateFor(locale);
 ---
 
-<Layout title={`${t("tags")} | ${t("site.title")}`}>
+<Layout title={`${t("tags")} | ${t("site.title")}`} description={t("tags.desc")}>
   <Header />
   <Main pageTitle={t("tags")} pageDesc={t("tags.desc")}>
-    <ul>
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} size="lg" />)}
-    </ul>
+    {
+      tags.length === 0 ? (
+        <p class="text-muted-foreground">{t("blog.empty")}</p>
+      ) : (
+        <ul class="flex flex-wrap gap-3">
+          {tags.map((tag) => (
+            <Tag tag={tag.slug} tagName={tag.label} size="lg" />
+          ))}
+        </ul>
+      )
+    }
   </Main>
   <Footer />
 </Layout>

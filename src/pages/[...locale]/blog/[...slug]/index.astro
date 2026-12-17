@@ -1,45 +1,109 @@
 ---
-import { type CollectionEntry } from "astro:content";
-import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
-import { getPath } from "@/utils/getPath";
-import getSortedPosts from "@/utils/getSortedPosts";
-import { getPostsByLocale, getPostsGroupedByLocale } from "@/utils/posts";
+import { decodeSlug } from "emdash";
+import BlogListPage from "@/components/BlogListPage.astro";
+import { SITE } from "@/config";
+import { getRelativeLocalePath } from "@/i18n/utils";
 import PostDetails from "@/layouts/PostDetails.astro";
+import {
+  applyBlogCacheHeaders,
+  getPostBySlug,
+  getPublishedPosts,
+  paginateItems,
+  parseLocaleParam,
+  parsePageParam,
+  setAstroRouteCache,
+} from "@/lib/blog";
 
-export interface Props {
-  post: CollectionEntry<"blog">;
+export const prerender = false;
+
+const locale = parseLocaleParam(Astro.params.locale);
+const rawSlug = Astro.params.slug;
+const slug = rawSlug ? decodeSlug(rawSlug.replace(/\/+$/, "")) : "";
+
+if (!locale || !slug) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
 }
 
-export const prerender = true;
-
-export async function getStaticPaths() {
-  const postsByLocale = await getPostsGroupedByLocale({
-    draft: false,
-    allowedLocales: SUPPORTED_LOCALES,
-  });
-
-  const paths = SUPPORTED_LOCALES.flatMap((locale) => {
-    const posts = postsByLocale[locale] || [];
-
-    const postResult = posts.map((post) => ({
-      params: {
-        locale: locale === DEFAULT_LOCALE ? undefined : locale,
-        slug: getPath(post.id, post.filePath, false),
-      },
-      props: { post },
-    }));
-
-    return postResult;
-  });
-
-  return paths;
+const numericPage = /^[1-9]\d*$/.test(slug) ? parsePageParam(slug) : undefined;
+if (numericPage === null) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
 }
 
-const { post } = Astro.props;
-const { locale = DEFAULT_LOCALE } = Astro.params;
+const {
+  posts,
+  cacheHint: listCacheHint,
+  error: listError,
+} = await getPublishedPosts(locale);
 
-const posts = await getPostsByLocale(locale);
-const sortedPosts = getSortedPosts(posts);
+if (numericPage !== undefined) {
+  if (listError) {
+    return new Response("Blog temporarily unavailable.", {
+      status: 503,
+      headers: { "Cache-Control": "no-store", "Content-Type": "text/plain" },
+    });
+  }
+
+  const basePath = getRelativeLocalePath(locale, "/blog");
+  const page = paginateItems(posts, numericPage, SITE.postPerPage, basePath);
+  if (!page) {
+    Astro.response.status = 404;
+    return Astro.rewrite("/404");
+  }
+
+  applyBlogCacheHeaders(Astro.response.headers);
+  setAstroRouteCache(Astro, listCacheHint);
+}
+
+const siteOrigin = Astro.site?.href ?? SITE.website;
+const entryResult =
+  numericPage === undefined
+    ? await getPostBySlug(locale, slug, siteOrigin)
+    : undefined;
+
+if (entryResult?.error) {
+  return new Response("Blog post temporarily unavailable.", {
+    status: 503,
+    headers: { "Cache-Control": "no-store", "Content-Type": "text/plain" },
+  });
+}
+
+if (numericPage === undefined && !entryResult?.post) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
+}
+
+if (entryResult?.post) {
+  applyBlogCacheHeaders(Astro.response.headers, {
+    isPreview: entryResult.isPreview,
+  });
+  setAstroRouteCache(Astro, entryResult.cacheHint, entryResult.isPreview);
+}
+
+const paginatedPage =
+  numericPage !== undefined
+    ? paginateItems(
+        posts,
+        numericPage,
+        SITE.postPerPage,
+        getRelativeLocalePath(locale, "/blog")
+      )
+    : null;
 ---
 
-<PostDetails post={post} posts={sortedPosts} />
+{
+  paginatedPage ? (
+    <BlogListPage {locale} page={paginatedPage} />
+  ) : (
+    entryResult?.post && (
+      <PostDetails
+        post={entryResult.post}
+        {posts}
+        translations={entryResult.translations}
+        hreflangAlternates={entryResult.hreflangAlternates}
+        isPreview={entryResult.isPreview}
+      />
+    )
+  )
+}

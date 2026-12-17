@@ -1,30 +1,31 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import { slugifyStr } from "@/utils/slugify";
 import { getRelativeLocalePath } from "@/i18n/utils";
-import { getPath } from "@/utils/getPath";
+import type { BlogPost } from "@/lib/blogTypes";
+import { slugifyStr } from "@/utils/slugify";
 import Datetime from "./Datetime.astro";
 
-export interface Props extends CollectionEntry<"blog"> {
+export interface Props {
+  post: BlogPost;
   variant?: "h2" | "h3";
 }
 
-const { variant = "h2", data, id, filePath } = Astro.props;
-
-const { title, description, pubDatetime, modDatetime, timezone } = data;
+const { variant = "h2", post } = Astro.props;
+const { title, description, pubDatetime, modDatetime, timezone, slug } = post;
 
 const headerProps = {
   style: { viewTransitionName: slugifyStr(title) },
-  class: "text-lg font-medium decoration-dashed hover:underline",
+  class:
+    "text-lg font-semibold tracking-tight group-hover:text-accent group-hover:underline decoration-dashed underline-offset-4",
 };
 
 const currentLocale = Astro.currentLocale;
+const href = getRelativeLocalePath(currentLocale, `/blog/${slug}/`);
 ---
 
-<li class="my-6">
+<li class="my-6 list-none border-b border-border pb-6 last:border-b-0">
   <a
-    href={getRelativeLocalePath(currentLocale, getPath(id, filePath))}
-    class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
+    href={href}
+    class="focus-outline group inline-block text-foreground"
   >
     {
       variant === "h2" ? (
@@ -34,6 +35,6 @@ const currentLocale = Astro.currentLocale;
       )
     }
   </a>
-  <Datetime {pubDatetime} {modDatetime} {timezone} />
-  <p>{description}</p>
+  <Datetime {pubDatetime} {modDatetime} {timezone} class="mt-1.5" />
+  <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
 </li>

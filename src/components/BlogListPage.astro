@@ -1,0 +1,181 @@
+---
+import BlogEntry from "@/components/BlogEntry.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Pagination from "@/components/Pagination.astro";
+import type { LocaleKey } from "@/i18n/config";
+import {
+  getLocaleInfo,
+  getRelativeLocalePath,
+  translateFor,
+} from "@/i18n/utils";
+import Layout from "@/layouts/Layout.astro";
+import type { BlogPagination, BlogPost } from "@/lib/blogTypes";
+
+interface Props {
+  locale: LocaleKey;
+  page: BlogPagination<BlogPost>;
+}
+
+const { locale, page } = Astro.props;
+const t = translateFor(locale);
+const { langTag } = getLocaleInfo(locale);
+const number = (value: number) => value.toLocaleString(langTag);
+const leadPost = page.currentPage === 1 ? page.data[0] : undefined;
+const remainingPosts = leadPost ? page.data.slice(1) : page.data;
+const pageTitle =
+  page.currentPage === 1
+    ? t("blog")
+    : `${t("blog")} | ${t("pageWithNo", { no: number(page.currentPage) })}`;
+---
+
+<Layout
+  title={`${pageTitle} | ${t("site.title")}`}
+  description={t("posts.desc")}
+>
+  <Header />
+  <main id="main-content" class="flex-1 border-b bg-background">
+    <section class="blog-intro border-b bg-gradient-mesh">
+      <div class="blog-shell container">
+        <p class="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+          {t("blog")}
+        </p>
+        <h1 class="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          {t("blog")}
+        </h1>
+        <p class="blog-description">{t("posts.desc")}</p>
+        <div class="blog-toolbar">
+          <p>
+            {
+              page.total > 0
+                ? t("blog.summary", {
+                    start: number(page.start + 1),
+                    end: number(page.end + 1),
+                    total: number(page.total),
+                  })
+                : t("blog.empty")
+            }
+          </p>
+          <nav aria-label={t("blog")}>
+            <a
+              class="focus-outline"
+              href={getRelativeLocalePath(locale, "/categories/")}
+            >
+              {t("categories")}
+            </a>
+            <a
+              class="focus-outline"
+              href={getRelativeLocalePath(locale, "/tags/")}
+            >
+              {t("tags")}
+            </a>
+            <a
+              class="focus-outline"
+              href={getRelativeLocalePath(locale, "/archives/")}
+            >
+              {t("archives")}
+            </a>
+            <a
+              class="focus-outline"
+              href={getRelativeLocalePath(locale, "/search/")}
+            >
+              {t("search")}
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog-posts" class="blog-results" aria-label={t("posts")}>
+      <div class="blog-shell container">
+        {
+          page.total === 0 ? (
+            <div class="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground shadow-soft">
+              {t("blog.empty")}
+            </div>
+          ) : (
+            <ul class="blog-grid">
+              {leadPost && <BlogEntry post={leadPost} lead />}
+              {remainingPosts.map((post) => (
+                <BlogEntry {post} />
+              ))}
+            </ul>
+          )
+        }
+        {
+          page.lastPage > 1 && (
+            <div class="mt-12">
+              <Pagination {page} />
+            </div>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .blog-shell {
+    max-width: 72rem;
+  }
+  .blog-intro {
+    padding-block: 4rem 1.75rem;
+  }
+  .blog-description {
+    max-width: 60ch;
+    margin-top: 1rem;
+    color: var(--muted-foreground);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .blog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.875rem;
+  }
+  .blog-toolbar p {
+    color: var(--muted-foreground);
+  }
+  .blog-toolbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  .blog-toolbar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    transition: color 150ms ease;
+  }
+  .blog-toolbar a:hover {
+    color: var(--accent);
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 3rem;
+    margin: 0;
+    padding: 0;
+  }
+  .blog-results {
+    padding-block: 2.5rem 4rem;
+  }
+  @media (max-width: 767px) {
+    .blog-intro {
+      padding-block: 2.5rem 1.25rem;
+    }
+    .blog-grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+    }
+  }
+</style>

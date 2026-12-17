@@ -1,7 +1,7 @@
 import type { I18nStrings } from "@/i18n/types";
 
 const baseStrings = {
-  "site.title": "Plataforma SaaS con IA",
+  "site.title": "CF Full Stack",
   "site.desc":
     "Transforme su negocio con inteligencia de documentos, generación de contenido y análisis impulsados por IA",
 };
@@ -114,7 +114,7 @@ const ESLocale: I18nStrings = {
   "home.hero.title": "Superpoderes de IA para tu negocio",
   "home.hero.subtitle":
     "Transforma tu flujo de trabajo con inteligencia documental, generación de contenido y análisis impulsados por IA. Comienza gratis, escala mientras creces.",
-  "home.hero.badge": "🚀 Impulsado por GPT-4 y Claude",
+  "home.hero.badge": "Impulsado por GPT-4 y Claude",
   "home.features.title": "Todo lo que necesitas para tener éxito",
   "home.features.subtitle":
     "Funciones de IA listas para producción que generan valor empresarial real",
@@ -171,10 +171,10 @@ const ESLocale: I18nStrings = {
   "home.finalCta.subtitle":
     "Únete a miles de equipos que ya usan nuestra plataforma de IA. Comienza gratis, no se requiere tarjeta de crédito.",
   // Features page
-  "features.meta.title": "Características - Plataforma SaaS con IA",
+  "features.meta.title": "Características - CF Full Stack",
   "features.meta.description":
     "Descubre potentes funciones de IA incluyendo inteligencia de documentos, generación de contenido, análisis y más.",
-  "features.hero.badge": "🚀 Impulsado por GPT-4 y Claude",
+  "features.hero.badge": "Impulsado por GPT-4 y Claude",
   "features.hero.title": "Superpoderes de IA para tu negocio",
   "features.hero.subtitle":
     "Todo lo que necesitas para construir, escalar y gestionar una aplicación SaaS impulsada por IA. Desde procesamiento de documentos hasta generación de contenido y análisis.",
@@ -222,11 +222,12 @@ const ESLocale: I18nStrings = {
   "features.tech.async.title": "Procesamiento Asíncrono",
   "features.tech.async.desc":
     "Procesamiento de trabajos en segundo plano con Celery para operaciones de IA pesadas que no bloquean tu app.",
-  "features.cta.title": "¿Listo para experimentar la productividad impulsada por IA?",
+  "features.cta.title":
+    "¿Listo para experimentar la productividad impulsada por IA?",
   "features.cta.subtitle":
     "Comienza con nuestro plan gratuito y actualiza mientras creces",
   // Pricing page
-  "pricing.meta.title": "Precios - Plataforma SaaS con IA",
+  "pricing.meta.title": "Precios - CF Full Stack",
   "pricing.meta.description":
     "Precios simples y transparentes para nuestra plataforma impulsada por IA. Elige el plan que se adapte a tus necesidades.",
   "pricing.hero.title": "Precios que escalan contigo",
@@ -281,6 +282,38 @@ const ESLocale: I18nStrings = {
     "Únete a miles de equipos que ya usan nuestra plataforma de IA",
   "pricing.cta.primary": "Iniciar Prueba Gratuita",
   "pricing.cta.secondary": "Contactar Ventas",
+  categories: "Categorías",
+  "categories.desc": "Explora artículos por tema.",
+  category: "Categoría",
+  "category.desc": 'Todos los artículos en la categoría "{name}".',
+  "blog.summary": "Mostrando {start}–{end} de {total} artículos",
+  "blog.empty": "Aún no hay artículos publicados.",
+  "blog.read": "Leer artículo",
+  "preview.banner": "Modo vista previa — este borrador no es público.",
+  "search.resultsCount": '{count} resultado(s) para "{query}"',
+  "search.noResults": 'No se encontraron artículos para "{query}".',
+  roadmap: "Hoja de ruta",
+  changelog: "Registro de cambios",
+  contact: "Contacto",
+  "footer.product": "Producto",
+  "footer.company": "Empresa",
+  "footer.legal": "Legal",
+  "footer.privacy": "Política de privacidad",
+  "footer.terms": "Términos de servicio",
+  "footer.security": "Seguridad",
+  "footer.gdpr": "RGPD",
+  "footer.manageCookies": "Preferencias de cookies",
+  "footer.stayUpdated": "Mantente al día",
+  "footer.newsletterDesc":
+    "Novedades del producto y notas de ingeniería desde nuestro changelog.",
+  "hero.trustedBy":
+    "Diseñado para integrarse con los ecosistemas líderes de IA y edge",
+  "pricing.guarantee":
+    "Todos los planes incluyen soporte 24/7 y garantía de devolución de 14 días.",
+  "themeSwitcher.label": "Tema",
+  "themeSwitcher.light": "Tema claro",
+  "themeSwitcher.system": "Tema del sistema",
+  "themeSwitcher.dark": "Tema oscuro",
 };
 
 export default ESLocale;

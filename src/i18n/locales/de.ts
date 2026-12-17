@@ -1,7 +1,7 @@
 import type { I18nStrings } from "@/i18n/types";
 
 const baseStrings = {
-  "site.title": "KI-gestützte SaaS-Plattform",
+  "site.title": "CF Full Stack",
   "site.desc":
     "Transformieren Sie Ihr Unternehmen mit KI-gestützter Dokumentenintelligenz, Content-Generierung und Analytik",
 };
@@ -114,7 +114,7 @@ const DELocale: I18nStrings = {
   "home.hero.title": "KI-Superkräfte für Ihr Unternehmen",
   "home.hero.subtitle":
     "Transformieren Sie Ihren Workflow mit KI-gestützter Dokumentenintelligenz, Content-Erstellung und Analytik. Starten Sie kostenlos, skalieren Sie mit Ihrem Wachstum.",
-  "home.hero.badge": "🚀 Angetrieben von GPT-4 & Claude",
+  "home.hero.badge": "Angetrieben von GPT-4 & Claude",
   "home.features.title": "Alles, was Sie zum Erfolg brauchen",
   "home.features.subtitle":
     "Produktionsreife KI-Funktionen, die echten Geschäftswert liefern",
@@ -172,10 +172,10 @@ const DELocale: I18nStrings = {
   "home.finalCta.subtitle":
     "Schließen Sie sich Tausenden von Teams an, die bereits unsere KI-Plattform nutzen. Starten Sie kostenlos, keine Kreditkarte erforderlich.",
   // Features page
-  "features.meta.title": "Funktionen - KI-gestützte SaaS-Plattform",
+  "features.meta.title": "Funktionen - CF Full Stack",
   "features.meta.description":
     "Entdecken Sie leistungsstarke KI-Funktionen wie Dokumentenintelligenz, Content-Generierung, Analytik und mehr.",
-  "features.hero.badge": "🚀 Angetrieben von GPT-4 & Claude",
+  "features.hero.badge": "Angetrieben von GPT-4 & Claude",
   "features.hero.title": "KI-Superkräfte für Ihr Unternehmen",
   "features.hero.subtitle":
     "Alles, was Sie brauchen, um eine KI-gestützte SaaS-Anwendung zu erstellen, zu skalieren und zu verwalten. Von der Dokumentenverarbeitung bis zur Content-Erstellung und Analytik.",
@@ -201,10 +201,10 @@ const DELocale: I18nStrings = {
   "features.ai.providers.desc":
     "Wählen Sie zwischen OpenAI, Anthropic oder OpenRouter. Wechseln Sie Anbieter je nach Bedarf und Budget.",
   "features.tabs.title": "Erkunden Sie unsere Funktionen im Detail",
-  "features.tabs.subtitle": "Entdecken Sie, was unsere Plattform einzigartig macht",
+  "features.tabs.subtitle":
+    "Entdecken Sie, was unsere Plattform einzigartig macht",
   "features.tech.title": "Technische Exzellenz",
-  "features.tech.subtitle":
-    "Entwickelt mit modernen Tools und Best Practices",
+  "features.tech.subtitle": "Entwickelt mit modernen Tools und Best Practices",
   "features.tech.security.title": "Unternehmenssicherheit",
   "features.tech.security.desc":
     "Integrierte RBAC, Audit-Protokollierung, Rate-Limiting und DSGVO-konforme Datenverarbeitung.",
@@ -227,7 +227,7 @@ const DELocale: I18nStrings = {
   "features.cta.subtitle":
     "Starten Sie mit unserem kostenlosen Plan und upgraden Sie mit Ihrem Wachstum",
   // Pricing page
-  "pricing.meta.title": "Preise - KI-gestützte SaaS-Plattform",
+  "pricing.meta.title": "Preise - CF Full Stack",
   "pricing.meta.description":
     "Einfache, transparente Preise für unsere KI-gestützte Plattform. Wählen Sie den Plan, der zu Ihren Bedürfnissen passt.",
   "pricing.hero.title": "Preise, die mit Ihnen wachsen",
@@ -245,13 +245,11 @@ const DELocale: I18nStrings = {
     "Ideal für Einzelpersonen und kleine Teams",
   "pricing.plan.starter.cta": "Loslegen",
   "pricing.plan.pro.name": "Professionell",
-  "pricing.plan.pro.description":
-    "Für wachsende Unternehmen und Teams",
+  "pricing.plan.pro.description": "Für wachsende Unternehmen und Teams",
   "pricing.plan.pro.badge": "Am Beliebtesten",
   "pricing.plan.pro.cta": "Pro Starten",
   "pricing.plan.business.name": "Unternehmen",
-  "pricing.plan.business.description":
-    "KI-Fähigkeiten auf Unternehmensebene",
+  "pricing.plan.business.description": "KI-Fähigkeiten auf Unternehmensebene",
   "pricing.plan.business.cta": "Vertrieb Kontaktieren",
   "pricing.period.month": "Monat",
   "pricing.feature.aiCredits": "{count} KI-Credits/Monat",
@@ -276,7 +274,8 @@ const DELocale: I18nStrings = {
   "pricing.faq.refund.q": "Bieten Sie Rückerstattungen an?",
   "pricing.faq.refund.a":
     "Ja! Wir bieten eine 14-tägige Geld-zurück-Garantie für alle bezahlten Pläne. Wenn Sie nicht zufrieden sind, erstatten wir Ihre Zahlung vollständig.",
-  "pricing.faq.apiKey.q": "Kann ich meinen eigenen OpenAI API-Schlüssel verwenden?",
+  "pricing.faq.apiKey.q":
+    "Kann ich meinen eigenen OpenAI API-Schlüssel verwenden?",
   "pricing.faq.apiKey.a":
     "Benutzer des Unternehmensplans können ihre eigenen API-Schlüssel für OpenAI, Anthropic oder OpenRouter verbinden, um Kosten zu reduzieren und volle Kontrolle über ihre KI-Nutzung zu haben.",
   "pricing.cta.title": "Bereit loszulegen?",
@@ -284,6 +283,38 @@ const DELocale: I18nStrings = {
     "Schließen Sie sich Tausenden von Teams an, die bereits unsere KI-Plattform nutzen",
   "pricing.cta.primary": "Kostenlose Testversion Starten",
   "pricing.cta.secondary": "Vertrieb Kontaktieren",
+  categories: "Kategorien",
+  "categories.desc": "Artikel nach Thema durchsuchen.",
+  category: "Kategorie",
+  "category.desc": 'Alle Artikel in der Kategorie "{name}".',
+  "blog.summary": "Zeige {start}–{end} von {total} Artikeln",
+  "blog.empty": "Noch keine veröffentlichten Artikel.",
+  "blog.read": "Artikel lesen",
+  "preview.banner":
+    "Vorschaumodus — dieser Entwurf ist nicht öffentlich gelistet.",
+  "search.resultsCount": '{count} Ergebnis(se) für "{query}"',
+  "search.noResults": 'Keine Artikel gefunden für "{query}".',
+  roadmap: "Roadmap",
+  changelog: "Changelog",
+  contact: "Kontakt",
+  "footer.product": "Produkt",
+  "footer.company": "Unternehmen",
+  "footer.legal": "Rechtliches",
+  "footer.privacy": "Datenschutz",
+  "footer.terms": "Nutzungsbedingungen",
+  "footer.security": "Sicherheit",
+  "footer.gdpr": "DSGVO",
+  "footer.manageCookies": "Cookie-Einstellungen",
+  "footer.stayUpdated": "Auf dem Laufenden bleiben",
+  "footer.newsletterDesc":
+    "Produktupdates und Engineering-Notizen direkt aus unserem Changelog.",
+  "hero.trustedBy": "Entwickelt für führende KI- und Edge-Ökosysteme",
+  "pricing.guarantee":
+    "Alle Pläne beinhalten 24/7-Support und eine 14-tägige Geld-zurück-Garantie.",
+  "themeSwitcher.label": "Design",
+  "themeSwitcher.light": "Helles Design",
+  "themeSwitcher.system": "Systemdesign",
+  "themeSwitcher.dark": "Dunkles Design",
 };
 
 export default DELocale;

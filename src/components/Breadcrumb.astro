@@ -1,6 +1,11 @@
 ---
 import type { I18nStrings } from "@/i18n/types";
-import { getLocaleInfo, isLocaleKey, translateFor, getRelativeLocalePath } from "@/i18n/utils";
+import {
+  getLocaleInfo,
+  getRelativeLocalePath,
+  isLocaleKey,
+  translateFor,
+} from "@/i18n/utils";
 
 const t = translateFor(Astro.currentLocale);
 const LOCALE = getLocaleInfo(Astro.currentLocale);
@@ -36,7 +41,7 @@ if (breadcrumbList[0] === "blog") {
   breadcrumbList.splice(
     0,
     2,
-    `${t("posts")} (${t("pageWithNo", { no: parseInt(breadcrumbList[1] || "1", 10).toLocaleString(LOCALE.langTag) })})`
+    `${t("posts")} (${t("pageWithNo", { no: Number.parseInt(breadcrumbList[1] || "1", 10).toLocaleString(LOCALE.langTag) })})`
   );
 }
 

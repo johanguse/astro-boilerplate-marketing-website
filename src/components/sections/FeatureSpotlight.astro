@@ -1,0 +1,116 @@
+---
+import { Check } from "lucide-react";
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  body: string;
+  bullets: string[];
+  side?: "left" | "right";
+  href?: string;
+  linkLabel?: string;
+  secondaryHref?: string;
+  secondaryLinkLabel?: string;
+  surface?: "light" | "ink";
+}
+
+const {
+  eyebrow,
+  title,
+  body,
+  bullets,
+  side = "right",
+  href,
+  linkLabel,
+  secondaryHref,
+  secondaryLinkLabel,
+  surface = "light",
+} = Astro.props;
+
+const visualFirst = side === "left";
+const isInk = surface === "ink";
+---
+
+<section
+  class:list={[
+    "py-16 md:py-24",
+    isInk ? "ink-band" : "border-b border-border bg-background",
+  ]}
+>
+  <div class="container">
+    <div class="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+      <div class:list={[visualFirst ? "lg:order-2" : "lg:order-1"]}>
+        <p class="hero-eyebrow">{eyebrow}</p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          {title}
+        </h2>
+        <p
+          class:list={[
+            "mt-4 text-base leading-relaxed sm:text-lg",
+            isInk ? "ink-band-muted" : "text-muted-foreground",
+          ]}
+        >
+          {body}
+        </p>
+
+        <ul class="mt-7 space-y-3">
+          {
+            bullets.map((bullet) => (
+              <li
+                class:list={[
+                  "flex items-start gap-3 rounded-lg border px-4 py-3 text-sm leading-relaxed",
+                  isInk
+                    ? "border-[var(--surface-ink-border)] bg-[var(--surface-ink-elevated)] text-[var(--surface-ink-foreground)]"
+                    : "border-border bg-card text-foreground",
+                ]}
+              >
+                <Check
+                  className="mt-0.5 size-4 shrink-0 text-accent"
+                  strokeWidth={2.5}
+                  aria-hidden="true"
+                />
+                <span>{bullet}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-7 flex flex-wrap items-center gap-5">
+          {
+            href && linkLabel && (
+              <a
+                href={href}
+                class="focus-outline inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+              >
+                {linkLabel}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            )
+          }
+          {
+            secondaryHref && secondaryLinkLabel && (
+              <a
+                href={secondaryHref}
+                class:list={[
+                  "focus-outline inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline",
+                  isInk
+                    ? "ink-band-muted hover:text-[var(--surface-ink-foreground)]"
+                    : "text-muted-foreground hover:text-foreground",
+                ]}
+              >
+                {secondaryLinkLabel}
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <div class:list={["min-w-0", visualFirst ? "lg:order-1" : "lg:order-2"]}>
+        <slot name="visual" />
+      </div>
+    </div>
+
+    <slot />
+  </div>
+</section>

@@ -226,6 +226,36 @@ export interface I18nStrings {
   "pricing.cta.subtitle": string;
   "pricing.cta.primary": string;
   "pricing.cta.secondary": string;
+  // EmDash Blog, Categories, Search, Roadmap & Changelog
+  categories: string;
+  "categories.desc": string;
+  category: string;
+  "category.desc": string;
+  "blog.summary": string;
+  "blog.empty": string;
+  "blog.read": string;
+  "preview.banner": string;
+  "search.resultsCount": string;
+  "search.noResults": string;
+  roadmap: string;
+  changelog: string;
+  contact: string;
+  "footer.product": string;
+  "footer.company": string;
+  "footer.legal": string;
+  "footer.privacy": string;
+  "footer.terms": string;
+  "footer.security": string;
+  "footer.gdpr": string;
+  "footer.manageCookies": string;
+  "footer.stayUpdated": string;
+  "footer.newsletterDesc": string;
+  "hero.trustedBy": string;
+  "pricing.guarantee": string;
+  "themeSwitcher.label": string;
+  "themeSwitcher.light": string;
+  "themeSwitcher.system": string;
+  "themeSwitcher.dark": string;
 }
 
 export type I18nKeys = keyof I18nStrings;

@@ -21,4 +21,4 @@ Construit avec des technologies web modernes incluant Astro, React, Tailwind CSS
 
 ## Commencer
 
-Prêt à transformer votre flux de travail ? [Commencez votre essai gratuit](/signup) aujourd'hui !
+Prêt à transformer votre flux de travail ? [Voir les tarifs](/fr/pricing) aujourd'hui !
