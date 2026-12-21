@@ -75,7 +75,7 @@ A production-ready, multilingual SaaS marketing website built with **Astro 7**, 
    bun run blog:seed
    ```
 
-   This runs `scripts/seed-emdash.ts` to apply [`seed/blog-seed.json`](./seed/blog-seed.json) (3 English posts, 7 roadmap/changelog items, and category/tag taxonomies) directly to Miniflare's local D1 SQLite database. Restart `bun run dev` (or refresh) to view the seeded entries.
+   This runs `scripts/seed-emdash.ts` to apply [`seed/blog-seed.json`](./seed/blog-seed.json) (3 English posts, 9 roadmap/changelog items, and category/tag taxonomies) directly to Miniflare's local D1 SQLite database. Restart `bun run dev` (or refresh) to view the seeded entries.
 
 5. Open the site and the CMS:
    - `http://localhost:4321/`: marketing site

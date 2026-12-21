@@ -2,6 +2,23 @@
 
 All notable changes to this boilerplate are documented in this file.
 
+## [4.1.0] - 2026-12-21
+
+### Added
+
+- **Cloudflare Email Service Integration for EmDash**:
+  - Declared `EMAIL: bindings.sendEmail()` in `cloudflare.config.ts` and regenerated Cloudflare Workers binding types via `bun run cf:typegen`.
+  - Added native EmDash email transport plugin (`src/lib/cloudflareEmailPlugin.ts`) registering the exclusive `email:deliver` hook over `env.EMAIL.send(...)` for magic-link authentication and transactional emails (defaulting to `welcome@notification.cfstack.fans`, configurable via `EMDASH_EMAIL_FROM` or EmDash plugin settings).
+  - Added 7 unit tests in `src/lib/cloudflareEmailPlugin.test.ts`.
+- **Feature Request Page & Form**: added `/roadmap/request/` so visitors can submit feature ideas directly from the roadmap and changelog.
+
+### Changed
+
+- **Deterministic CI Deploys**: added explicit D1 database `id` to `DB` in `cloudflare.config.ts` and switched `.github/workflows/deploy.yml` to `npx cf deploy --prebuilt --no-provision` to skip remote resource auto-provisioning checks in CI.
+- **EmDash v1.8.0 & Documentation**: upgraded `emdash` and `@emdash-cms/cloudflare` to `1.8.0`, updated `README.md`, `docs/EMDASH_SETUP.md`, and `.env.example` with Cloudflare Email Service setup and the first-run Setup Wizard (`/_emdash/admin/setup`) sample-content flow.
+
+---
+
 ## [4.0.0] - 2026-12-11
 
 ### Added — EmDash CMS Integration (from `speedints-website`)

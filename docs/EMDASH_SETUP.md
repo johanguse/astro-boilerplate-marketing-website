@@ -66,7 +66,7 @@ EmDash is skipped when running Vitest, so unit tests don't need D1 or R2.
 
 EmDash bundles that file into the Worker as `virtual:emdash/seed`. On the **first request against an empty database**, EmDash's runtime auto-seed initializes settings and schema metadata without inserting sample content rows. To load the starter blog posts, roadmap/changelog items, and taxonomies locally, run `bun run blog:seed` (which runs `scripts/seed-emdash.ts` against Miniflare's local D1 `.sqlite` database under `.cloudflare/state/v3/d1/miniflare-D1DatabaseObject/`).
 
-The seed contains 3 English blog posts, 7 roadmap/changelog items, and `category` and `tag` taxonomies with labels in all 5 locales.
+The seed contains 3 English blog posts, 9 roadmap/changelog items, and `category` and `tag` taxonomies with labels in all 5 locales.
 
 ### Reset local data
 

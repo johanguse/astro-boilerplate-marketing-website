@@ -693,6 +693,38 @@
     ],
     "roadmap": [
       {
+        "id": "roadmap:cloudflare-email-service:en",
+        "slug": "cloudflare-email-service",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Cloudflare Email Service transport for EmDash magic links",
+          "stage": "shipped",
+          "area": "Integrations",
+          "description": "Added a native EmDash email transport plugin backed by Cloudflare Workers send_email bindings for passwordless magic links and transactional email without external SMTP credentials.",
+          "sort_order": 5,
+          "link_url": "/blog/",
+          "link_label": "Visit the blog",
+          "shipped_at": "2026-12-21T00:00:00Z"
+        }
+      },
+      {
+        "id": "roadmap:feature-request-form:en",
+        "slug": "feature-request-form",
+        "status": "published",
+        "locale": "en",
+        "data": {
+          "title": "Public feature request page and submission form",
+          "stage": "shipped",
+          "area": "Platform",
+          "description": "Launched a dedicated /roadmap/request/ workflow protected by Cloudflare Turnstile so customers can submit and prioritize feature ideas.",
+          "sort_order": 8,
+          "link_url": "/roadmap/request/",
+          "link_label": "Suggest a feature",
+          "shipped_at": "2026-12-16T00:00:00Z"
+        }
+      },
+      {
         "id": "roadmap:base-ui-migration:en",
         "slug": "base-ui-migration",
         "status": "published",
