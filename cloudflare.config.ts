@@ -23,7 +23,10 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
-      DB: bindings.d1({ name: "astro-boilerplate-blog-db" }),
+      DB: bindings.d1({
+        id: "261b495c-5b13-430c-aa39-5d55f9ac52e6",
+        name: "astro-boilerplate-blog-db",
+      }),
       MEDIA: bindings.r2({ name: "astro-boilerplate-blog-media" }),
     },
   },
