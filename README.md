@@ -18,7 +18,7 @@ A production-ready, multilingual SaaS marketing website built with **Astro 7**, 
 - **Live Product Roadmap & Changelog**: Managed in EmDash's `roadmap` collection and rendered live at `/roadmap/` and `/changelog/`.
 - **Edge FTS5 Search**: Server-rendered `/search/` backed by EmDash full-text search with substring fallback — no static search index required.
 - **Dynamic Blog Sitemap & OG Cards**: Live `/sitemap-blog.xml` and dynamic Satori/Resvg OG PNG cards at `/blog/<slug>/index.png`.
-- **Unified Cloudflare Runtime**: Runs inside `workerd` in `astro dev`, `astro preview`, and `astro build` using Cloudflare D1 (`DB`) and R2 (`MEDIA`) bindings declared in `cloudflare.config.ts`.
+- **Unified Cloudflare Runtime**: Runs inside `workerd` in `astro dev`, `astro preview`, and `astro build` using Cloudflare D1 (`DB`), R2 (`MEDIA`), and Email Service (`EMAIL`) bindings declared in `cloudflare.config.ts`.
 
 ### Internationalization, Analytics & SEO
 
@@ -104,6 +104,7 @@ The content model, translation workflow, and caching are documented in [docs/EMD
 | `TURNSTILE_SITE_KEY`                                    | Build                      | Turnstile widget on the contact form                                               |
 | `TURNSTILE_SECRET_KEY`                                  | Runtime (Worker secret)    | Server-side Turnstile verification in `/api/contact`                               |
 | `EMDASH_MEDIA_PUBLIC_URL`                               | Build                      | Public custom domain of the R2 media bucket (for example `https://images.example.com`) |
+| `EMDASH_EMAIL_FROM`                                     | Build                      | Verified sender email address on a Cloudflare Email Service domain for EmDash magic links and transactional email (defaults to `welcome@notification.cfstack.fans`) |
 | `CF_ACCESS_TEAM_DOMAIN`                                 | Build                      | Enables Cloudflare Access SSO for the EmDash admin                                 |
 | `CF_ACCESS_AUDIENCE`                                    | Runtime (Worker secret)    | Access application audience tag, required when `CF_ACCESS_TEAM_DOMAIN` is set      |
 
@@ -120,26 +121,30 @@ The site deploys to Cloudflare Workers as a single Worker that serves both the m
    npx cf r2 bucket create astro-boilerplate-blog-media
    ```
 
-   If you choose different names, update the bindings in [`cloudflare.config.ts`](./cloudflare.config.ts). To rename the Worker, change `worker.name` in the same file.
+   If you choose different names or create a new database, update the bindings (including the D1 `id`) in [`cloudflare.config.ts`](./cloudflare.config.ts). To rename the Worker, change `worker.name` in the same file.
 
-2. **Set your domain** in `SITE.website` in [`src/config.ts`](./src/config.ts).
+2. **Onboard your sending domain to Cloudflare Email Service** (required for EmDash magic-link authentication and transactional emails):
+   - Enable Email Sending for your domain (for example `notification.cfstack.fans`) in the Cloudflare Dashboard so SPF/DKIM/DMARC records are active.
+   - Optionally set `EMDASH_EMAIL_FROM` as a GitHub Actions repository variable (or customize the sender in **EmDash Admin → Plugins → Cloudflare Email Service**).
 
-3. **Add GitHub repository settings** (`Settings > Secrets and variables > Actions`):
+3. **Set your domain** in `SITE.website` in [`src/config.ts`](./src/config.ts).
+
+4. **Add GitHub repository settings** (`Settings > Secrets and variables > Actions`):
    - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and optionally `PUBLIC_POSTHOG_KEY`.
    - Variables: any build-time variables from the table above that you use.
 
-4. **Store runtime secrets on the Worker.** The `cf` CLI cannot set a single secret yet, so use Wrangler through `npx` (it doesn't need to be a project dependency):
+5. **Store runtime secrets on the Worker.** The `cf` CLI cannot set a single secret yet, so use Wrangler through `npx` (it doesn't need to be a project dependency):
 
    ```bash
    npx wrangler secret put TURNSTILE_SECRET_KEY --name astro-boilerplate-marketing-website
    npx wrangler secret put CF_ACCESS_AUDIENCE --name astro-boilerplate-marketing-website
    ```
 
-5. **Push to `main`.** [`deploy.yml`](./.github/workflows/deploy.yml) builds the site and runs `cf deploy --prebuilt`. To deploy from your machine instead, run `bun run cf:deploy`.
+6. **Push to `main`.** [`deploy.yml`](./.github/workflows/deploy.yml) builds the site and runs `cf deploy --prebuilt --no-provision`. To deploy from your machine instead, run `bun run cf:deploy`.
 
-6. **Finish the CMS setup:** open `https://your-domain.com/_emdash/admin/` right after the first deploy to create the admin account, protect `/_emdash/*` with Cloudflare Access, and turn off EmDash's **Staging** mode when you're ready to be indexed.
+7. **Finish the CMS setup:** open `https://your-domain.com/_emdash/admin/` right after the first deploy to run the EmDash setup wizard (choose **Sample content** on a fresh database to import the starter posts and roadmap from `seed/blog-seed.json`, or **Empty site** to start blank), create the admin account, protect `/_emdash/*` with Cloudflare Access, and turn off EmDash's **Staging** mode when you're ready to be indexed.
 
-Steps 1 and 6 are covered in detail in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md#6-cloudflare-production-provisioning-one-time). Pull requests run lint, type-check, tests, and a build through [`ci.yml`](./.github/workflows/ci.yml).
+Steps 1, 2, and 7 are covered in detail in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETUP.md#6-cloudflare-production-provisioning-one-time). Pull requests run lint, type-check, tests, and a build through [`ci.yml`](./.github/workflows/ci.yml).
 
 ## Commands
 
@@ -161,7 +166,7 @@ Steps 1 and 6 are covered in detail in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETU
 ## Project Structure
 
 ```text
-├── cloudflare.config.ts      # Worker name and bindings (ASSETS, DB, MEDIA) for the cf CLI
+├── cloudflare.config.ts      # Worker name and bindings (ASSETS, DB, MEDIA, EMAIL) for the cf CLI
 ├── astro.config.ts           # Astro, Cloudflare adapter, EmDash integration, env schema
 ├── emdash-env.d.ts           # Generated EmDash collection types (Post, Roadmap)
 ├── seed/blog-seed.json       # EmDash schema and starter content
@@ -176,6 +181,7 @@ Steps 1 and 6 are covered in detail in [docs/EMDASH_SETUP.md](./docs/EMDASH_SETU
     ├── layouts/
     ├── lib/
     │   ├── blog.ts           # EmDash queries for posts, taxonomies, search, sitemap
+    │   ├── cloudflareEmailPlugin.ts # Native EmDash email transport using Cloudflare Email Service
     │   ├── roadmap.ts        # EmDash queries for roadmap and changelog
     │   └── posthog.ts        # Consent-gated PostHog client
     ├── pages/                # Routes (marketing, blog, roadmap, changelog, API)

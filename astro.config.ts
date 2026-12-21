@@ -15,6 +15,7 @@ import {
   LOCALES_TO_LANG,
   SUPPORTED_LOCALES,
 } from "./src/i18n/config";
+import { cloudflareEmailPlugin } from "./src/lib/cloudflareEmailPlugin";
 
 const isTest = process.env.VITEST === "true";
 // With @astrojs/cloudflare v15, `astro dev`, `astro preview`, and `astro build`
@@ -77,6 +78,14 @@ export default defineConfig({
                   }),
                 }
               : {}),
+            plugins: [
+              cloudflareEmailPlugin({
+                fromAddress:
+                  process.env.EMDASH_EMAIL_FROM ||
+                  "welcome@notification.cfstack.fans",
+                fromName: SITE.siteName,
+              }),
+            ],
             siteUrl: SITE.website.replace(/\/$/, ""),
           }),
         ]),

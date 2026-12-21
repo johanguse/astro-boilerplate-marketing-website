@@ -57,6 +57,7 @@ jobs:
           PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
           TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
           EMDASH_MEDIA_PUBLIC_URL: ${{ vars.EMDASH_MEDIA_PUBLIC_URL }}
+          EMDASH_EMAIL_FROM: ${{ vars.EMDASH_EMAIL_FROM }}
           CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
 
       - name: Deploy to Cloudflare Workers

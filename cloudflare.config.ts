@@ -28,6 +28,7 @@ export default defineConfig({
         name: "astro-boilerplate-blog-db",
       }),
       MEDIA: bindings.r2({ name: "astro-boilerplate-blog-media" }),
+      EMAIL: bindings.sendEmail(),
     },
   },
 });

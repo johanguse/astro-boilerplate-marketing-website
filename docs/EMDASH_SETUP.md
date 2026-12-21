@@ -191,7 +191,14 @@ env: {
 }
 ```
 
-### Step B: Attach a public custom domain to R2 (recommended)
+### Step B: Enable Cloudflare Email Service (for magic links & transactional email)
+
+The Worker declares a Cloudflare Email Service `send_email` binding (`EMAIL: bindings.sendEmail()`) in `cloudflare.config.ts` and registers a native EmDash email transport plugin (`src/lib/cloudflareEmailPlugin.ts`) in `astro.config.ts`:
+
+1. Onboard your sending domain (for example `notification.cfstack.fans`) to **Cloudflare Email Service** in the Cloudflare Dashboard so SPF/DKIM/DMARC records are active.
+2. Optionally set `EMDASH_EMAIL_FROM` (defaults to `welcome@notification.cfstack.fans`) as a GitHub Actions repository variable, or customize the sender address and display name in **EmDash Admin → Plugins → Cloudflare Email Service**.
+
+### Step C: Attach a public custom domain to R2 (recommended)
 
 Serving images from a custom R2 domain (for example `https://images.your-domain.com`) avoids Worker invocations on image reads and lets Cloudflare's CDN cache media directly:
 
@@ -200,7 +207,7 @@ Serving images from a custom R2 domain (for example `https://images.your-domain.
 
 Without it, media is served through the Worker.
 
-### Step C: Protect `/_emdash/*` with Cloudflare Access
+### Step D: Protect `/_emdash/*` with Cloudflare Access
 
 1. In Cloudflare Zero Trust → **Access** → **Applications** → **Self-hosted**, create an application protecting `your-domain.com/_emdash`. Copy its **Application Audience (AUD) tag**.
 2. _(Optional)_ To sign editors into EmDash automatically with their Access identity:
@@ -216,15 +223,17 @@ Without it, media is served through the Worker.
    - `src/pages/robots.txt.ts` emits `Disallow: /_emdash/` and lists both `/sitemap-index.xml` and `/sitemap-blog.xml`.
    - `astro.config.ts` filters `/_emdash` out of the static sitemap.
 
-### Step D: Deploy and finish first-run setup
+### Step E: Deploy and finish first-run setup
 
-1. Push to `main` (or run `bun run cf:deploy`) to deploy the Worker with the `DB` and `MEDIA` bindings.
-2. The first request against the fresh D1 database applies the bundled seed (see [How the starter content gets in](#how-the-starter-content-gets-in)).
-3. Open `https://your-domain.com/_emdash/admin/` right away and create the admin passkey account. Until you do, anyone who reaches that URL can claim it, so set up Access (Step C) first if the site is already public.
-4. Replace or delete the starter posts and roadmap items.
+1. Push to `main` (or run `bun run cf:deploy`) to deploy the Worker with the `DB`, `MEDIA`, and `EMAIL` bindings.
+2. EmDash runs its D1 migrations automatically on the first request.
+3. Open `https://your-domain.com/_emdash/admin/` right away to complete the setup wizard (until you do, anyone who reaches `/_emdash/admin/setup` can claim it, so set up Access in Step D first if the site is already public):
+   - **Site:** choose **Sample content** on a brand-new database to import the starter posts, taxonomies, and roadmap items bundled from `seed/blog-seed.json`, or **Empty site** to start blank.
+   - **Account:** create the admin passkey account.
+4. Replace or delete the starter posts and roadmap items in the admin.
 5. In EmDash **Settings**, turn off **Staging** mode when you're ready to be indexed.
 
-> Never re-apply `seed/blog-seed.json` to a live production database. The seed is for bootstrapping only.
+> Never re-apply `seed/blog-seed.json` to a live production database or edit live content via direct SQL. Both bypass EmDash's write path (no revisions and stale caches). Use the admin UI or MCP endpoint for live content changes; `bun run blog:seed` is for local development only.
 
 ---
 
