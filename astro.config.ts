@@ -37,9 +37,6 @@ export default defineConfig({
   cache: {
     provider: cacheCloudflare(),
   },
-  session: {
-    driver: { entrypoint: "unstorage/drivers/null" },
-  },
   integrations: [
     sitemap({
       filter: (page) =>

@@ -23,6 +23,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      SESSION: bindings.kv({ id: "ad6a54c933a44c889470733e67888661" }),
       DB: bindings.d1({
         id: "261b495c-5b13-430c-aa39-5d55f9ac52e6",
         name: "astro-boilerplate-blog-db",
