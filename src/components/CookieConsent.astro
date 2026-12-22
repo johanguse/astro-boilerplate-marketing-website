@@ -1,10 +1,76 @@
 ---
-// Cookie Consent with GTM Consent Mode v2 + PostHog Analytics opt-in/opt-out.
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { translateFor } from "@/i18n/utils";
+
+const locale = Astro.currentLocale ?? "en";
+const t = translateFor(locale);
+const privacyUrl = getRelativeLocaleUrl(locale, "/legal/privacy");
+const termsUrl = getRelativeLocaleUrl(locale, "/legal/terms");
+const contactUrl = getRelativeLocaleUrl(locale, "/contact");
+
+const cookieTranslations = {
+  consentModal: {
+    title: t("cookie.title"),
+    description: `${t("cookie.description")} <a href="${privacyUrl}">${t("footer.privacy")}</a>`,
+    acceptAllBtn: t("cookie.acceptAll"),
+    acceptNecessaryBtn: t("cookie.rejectAll"),
+    showPreferencesBtn: t("cookie.managePreferences"),
+    footer: `<a href="${privacyUrl}">${t("footer.privacy")}</a><a href="${termsUrl}">${t("footer.terms")}</a>`,
+  },
+  preferencesModal: {
+    title: t("cookie.preferencesTitle"),
+    acceptAllBtn: t("cookie.acceptAll"),
+    acceptNecessaryBtn: t("cookie.rejectAll"),
+    savePreferencesBtn: t("cookie.savePreferences"),
+    closeIconLabel: t("cookie.close"),
+    serviceCounterLabel: t("cookie.serviceCounter"),
+    sections: [
+      {
+        title: t("cookie.usageTitle"),
+        description: t("cookie.usageDescription"),
+      },
+      {
+        title: `${t("cookie.necessaryTitle")} <span class="pm__badge">${t("cookie.alwaysEnabled")}</span>`,
+        description: t("cookie.necessaryDescription"),
+        linkedCategory: "necessary",
+      },
+      {
+        title: t("cookie.analyticsTitle"),
+        description: t("cookie.analyticsDescription"),
+        linkedCategory: "analytics",
+      },
+      {
+        title: t("cookie.marketingTitle"),
+        description: t("cookie.marketingDescription"),
+        linkedCategory: "marketing",
+      },
+      {
+        title: t("cookie.moreInfoTitle"),
+        description: t("cookie.moreInfoDescription", {
+          privacy: `<a href="${privacyUrl}">${t("footer.privacy")}</a>`,
+          contact: `<a href="${contactUrl}">${t("contact")}</a>`,
+        }),
+      },
+    ],
+  },
+};
 ---
+
+<script
+  id="cookie-consent-i18n"
+  type="application/json"
+  is:inline
+  set:html={JSON.stringify({ locale, cookieTranslations })}
+/>
 
 <script>
   import "vanilla-cookieconsent/dist/cookieconsent.css";
-  import { acceptedCategory, run, showPreferences } from "vanilla-cookieconsent";
+  import {
+    acceptedCategory,
+    run,
+    showPreferences,
+    type Translation,
+  } from "vanilla-cookieconsent";
   import { initPostHog, setPostHogConsent } from "@/lib/posthog";
 
   declare global {
@@ -13,6 +79,10 @@
       gtag: (...args: unknown[]) => void;
     }
   }
+
+  const { locale, cookieTranslations } = JSON.parse(
+    document.getElementById("cookie-consent-i18n")?.textContent ?? "{}"
+  ) as { locale: string; cookieTranslations: Translation };
 
   initPostHog();
 
@@ -89,59 +159,9 @@
     },
 
     language: {
-      default: "en",
+      default: locale,
       translations: {
-        en: {
-          consentModal: {
-            title: "We use cookies",
-            description:
-              'We use cookies to improve site performance and understand anonymous usage. By clicking "Accept all", you consent to analytics cookies. <a href="/legal/privacy">Privacy Policy</a>',
-            acceptAllBtn: "Accept all",
-            acceptNecessaryBtn: "Reject all",
-            showPreferencesBtn: "Manage preferences",
-            footer:
-              '<a href="/legal/privacy">Privacy Policy</a><a href="/legal/terms">Terms of Service</a>',
-          },
-          preferencesModal: {
-            title: "Cookie Preferences",
-            acceptAllBtn: "Accept all",
-            acceptNecessaryBtn: "Reject all",
-            savePreferencesBtn: "Save preferences",
-            closeIconLabel: "Close",
-            serviceCounterLabel: "Service|Services",
-            sections: [
-              {
-                title: "Cookie Usage",
-                description:
-                  "Choose which cookie categories you allow. Strictly necessary cookies remain active so core navigation and security work properly.",
-              },
-              {
-                title:
-                  'Strictly Necessary Cookies <span class="pm__badge">Always Enabled</span>',
-                description:
-                  "Essential for navigation, theme preference, and spam protection.",
-                linkedCategory: "necessary",
-              },
-              {
-                title: "Analytics Cookies",
-                description:
-                  "Help us understand how visitors interact with the website via Google Tag Manager and PostHog.",
-                linkedCategory: "analytics",
-              },
-              {
-                title: "Marketing Cookies",
-                description:
-                  "Used only if you opt in to campaign attribution and remarketing.",
-                linkedCategory: "marketing",
-              },
-              {
-                title: "More information",
-                description:
-                  'Review our <a href="/legal/privacy">Privacy Policy</a> or <a href="/contact">contact us</a> with any privacy question.',
-              },
-            ],
-          },
-        },
+        [locale]: cookieTranslations,
       },
     },
 

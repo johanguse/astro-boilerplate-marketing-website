@@ -306,6 +306,32 @@ const FRLocale: I18nStrings = {
   "footer.stayUpdated": "Restez informé",
   "footer.newsletterDesc":
     "Actualités produit et notes techniques issues de notre changelog.",
+  "cookie.title": "Nous utilisons des cookies",
+  "cookie.description":
+    "Nous utilisons des cookies pour améliorer les performances du site et comprendre l'utilisation anonyme. En cliquant sur Tout accepter, vous acceptez les cookies d'analyse.",
+  "cookie.acceptAll": "Tout accepter",
+  "cookie.rejectAll": "Tout refuser",
+  "cookie.managePreferences": "Gérer les préférences",
+  "cookie.preferencesTitle": "Préférences des cookies",
+  "cookie.savePreferences": "Enregistrer les préférences",
+  "cookie.close": "Fermer",
+  "cookie.serviceCounter": "Service|Services",
+  "cookie.usageTitle": "Utilisation des cookies",
+  "cookie.usageDescription":
+    "Choisissez les catégories de cookies que vous autorisez. Les cookies strictement nécessaires restent actifs pour assurer la navigation et la sécurité.",
+  "cookie.necessaryTitle": "Cookies strictement nécessaires",
+  "cookie.alwaysEnabled": "Toujours actifs",
+  "cookie.necessaryDescription":
+    "Indispensables à la navigation, à la préférence de thème et à la protection anti-spam.",
+  "cookie.analyticsTitle": "Cookies analytiques",
+  "cookie.analyticsDescription":
+    "Ils nous aident à comprendre comment les visiteurs utilisent le site via Google Tag Manager et PostHog.",
+  "cookie.marketingTitle": "Cookies marketing",
+  "cookie.marketingDescription":
+    "Utilisés uniquement si vous acceptez l'attribution des campagnes et le remarketing.",
+  "cookie.moreInfoTitle": "Plus d'informations",
+  "cookie.moreInfoDescription":
+    "Consultez notre {privacy} ou {contact} pour toute question relative à la confidentialité.",
   "hero.trustedBy": "Conçu pour les principaux écosystèmes IA et edge",
   "pricing.guarantee":
     "Tous les plans incluent un support 24/7 et une garantie satisfait ou remboursé de 14 jours.",

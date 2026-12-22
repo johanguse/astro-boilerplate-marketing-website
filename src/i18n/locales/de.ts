@@ -308,6 +308,32 @@ const DELocale: I18nStrings = {
   "footer.stayUpdated": "Auf dem Laufenden bleiben",
   "footer.newsletterDesc":
     "Produktupdates und Engineering-Notizen direkt aus unserem Changelog.",
+  "cookie.title": "Wir verwenden Cookies",
+  "cookie.description":
+    "Wir verwenden Cookies, um die Leistung der Website zu verbessern und anonyme Nutzungsdaten zu verstehen. Mit Klick auf Alle akzeptieren stimmen Sie Analyse-Cookies zu.",
+  "cookie.acceptAll": "Alle akzeptieren",
+  "cookie.rejectAll": "Alle ablehnen",
+  "cookie.managePreferences": "Einstellungen verwalten",
+  "cookie.preferencesTitle": "Cookie-Einstellungen",
+  "cookie.savePreferences": "Einstellungen speichern",
+  "cookie.close": "Schließen",
+  "cookie.serviceCounter": "Dienst|Dienste",
+  "cookie.usageTitle": "Cookie-Nutzung",
+  "cookie.usageDescription":
+    "Wählen Sie aus, welche Cookie-Kategorien Sie zulassen möchten. Unbedingt erforderliche Cookies bleiben aktiv, damit Navigation und Sicherheit funktionieren.",
+  "cookie.necessaryTitle": "Unbedingt erforderliche Cookies",
+  "cookie.alwaysEnabled": "Immer aktiviert",
+  "cookie.necessaryDescription":
+    "Erforderlich für Navigation, Theme-Einstellungen und Spam-Schutz.",
+  "cookie.analyticsTitle": "Analyse-Cookies",
+  "cookie.analyticsDescription":
+    "Sie helfen uns zu verstehen, wie Besucher die Website über Google Tag Manager und PostHog nutzen.",
+  "cookie.marketingTitle": "Marketing-Cookies",
+  "cookie.marketingDescription":
+    "Nur bei Ihrer Zustimmung für Kampagnenzuordnung und Remarketing verwendet.",
+  "cookie.moreInfoTitle": "Weitere Informationen",
+  "cookie.moreInfoDescription":
+    "Lesen Sie unsere {privacy} oder {contact} bei Fragen zum Datenschutz.",
   "hero.trustedBy": "Entwickelt für führende KI- und Edge-Ökosysteme",
   "pricing.guarantee":
     "Alle Pläne beinhalten 24/7-Support und eine 14-tägige Geld-zurück-Garantie.",

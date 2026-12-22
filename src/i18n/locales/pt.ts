@@ -306,6 +306,32 @@ const PTLocale: I18nStrings = {
   "footer.stayUpdated": "Fique atualizado",
   "footer.newsletterDesc":
     "Atualizações de produto e notas de engenharia direto do nosso changelog.",
+  "cookie.title": "Usamos cookies",
+  "cookie.description":
+    "Usamos cookies para melhorar o desempenho do site e entender o uso anônimo. Ao clicar em Aceitar tudo, você consente com cookies de análise.",
+  "cookie.acceptAll": "Aceitar tudo",
+  "cookie.rejectAll": "Recusar tudo",
+  "cookie.managePreferences": "Gerenciar preferências",
+  "cookie.preferencesTitle": "Preferências de cookies",
+  "cookie.savePreferences": "Salvar preferências",
+  "cookie.close": "Fechar",
+  "cookie.serviceCounter": "Serviço|Serviços",
+  "cookie.usageTitle": "Uso de cookies",
+  "cookie.usageDescription":
+    "Escolha quais categorias de cookies você permite. Os cookies estritamente necessários permanecem ativos para navegação e segurança.",
+  "cookie.necessaryTitle": "Cookies estritamente necessários",
+  "cookie.alwaysEnabled": "Sempre ativos",
+  "cookie.necessaryDescription":
+    "Essenciais para navegação, preferência de tema e proteção contra spam.",
+  "cookie.analyticsTitle": "Cookies de análise",
+  "cookie.analyticsDescription":
+    "Ajudam-nos a entender como os visitantes usam o site por meio do Google Tag Manager e do PostHog.",
+  "cookie.marketingTitle": "Cookies de marketing",
+  "cookie.marketingDescription":
+    "Usados somente se você aceitar atribuição de campanhas e remarketing.",
+  "cookie.moreInfoTitle": "Mais informações",
+  "cookie.moreInfoDescription":
+    "Leia nossa {privacy} ou {contact} sobre questões de privacidade.",
   "hero.trustedBy": "Projetado para os principais ecossistemas de IA e edge",
   "pricing.guarantee":
     "Todos os planos incluem suporte 24/7 e garantia de reembolso de 14 dias.",

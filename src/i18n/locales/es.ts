@@ -306,6 +306,32 @@ const ESLocale: I18nStrings = {
   "footer.stayUpdated": "Mantente al día",
   "footer.newsletterDesc":
     "Novedades del producto y notas de ingeniería desde nuestro changelog.",
+  "cookie.title": "Usamos cookies",
+  "cookie.description":
+    "Usamos cookies para mejorar el rendimiento del sitio y comprender el uso anónimo. Al hacer clic en Aceptar todo, consientes el uso de cookies de análisis.",
+  "cookie.acceptAll": "Aceptar todo",
+  "cookie.rejectAll": "Rechazar todo",
+  "cookie.managePreferences": "Gestionar preferencias",
+  "cookie.preferencesTitle": "Preferencias de cookies",
+  "cookie.savePreferences": "Guardar preferencias",
+  "cookie.close": "Cerrar",
+  "cookie.serviceCounter": "Servicio|Servicios",
+  "cookie.usageTitle": "Uso de cookies",
+  "cookie.usageDescription":
+    "Elige qué categorías de cookies permites. Las cookies estrictamente necesarias permanecen activas para que funcionen la navegación y la seguridad.",
+  "cookie.necessaryTitle": "Cookies estrictamente necesarias",
+  "cookie.alwaysEnabled": "Siempre activas",
+  "cookie.necessaryDescription":
+    "Son esenciales para la navegación, la preferencia de tema y la protección contra spam.",
+  "cookie.analyticsTitle": "Cookies de análisis",
+  "cookie.analyticsDescription":
+    "Nos ayudan a comprender cómo interactúan los visitantes con el sitio mediante Google Tag Manager y PostHog.",
+  "cookie.marketingTitle": "Cookies de marketing",
+  "cookie.marketingDescription":
+    "Solo se usan si aceptas la atribución de campañas y el remarketing.",
+  "cookie.moreInfoTitle": "Más información",
+  "cookie.moreInfoDescription":
+    "Consulta nuestra {privacy} o {contact} si tienes alguna pregunta sobre privacidad.",
   "hero.trustedBy":
     "Diseñado para integrarse con los ecosistemas líderes de IA y edge",
   "pricing.guarantee":

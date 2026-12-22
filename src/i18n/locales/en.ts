@@ -301,6 +301,32 @@ const ENLocale: I18nStrings = {
   "footer.stayUpdated": "Stay updated",
   "footer.newsletterDesc":
     "Product updates and engineering notes straight from our changelog.",
+  "cookie.title": "We use cookies",
+  "cookie.description":
+    "We use cookies to improve site performance and understand anonymous usage. By clicking Accept all, you consent to analytics cookies.",
+  "cookie.acceptAll": "Accept all",
+  "cookie.rejectAll": "Reject all",
+  "cookie.managePreferences": "Manage preferences",
+  "cookie.preferencesTitle": "Cookie Preferences",
+  "cookie.savePreferences": "Save preferences",
+  "cookie.close": "Close",
+  "cookie.serviceCounter": "Service|Services",
+  "cookie.usageTitle": "Cookie Usage",
+  "cookie.usageDescription":
+    "Choose which cookie categories you allow. Strictly necessary cookies remain active so core navigation and security work properly.",
+  "cookie.necessaryTitle": "Strictly Necessary Cookies",
+  "cookie.alwaysEnabled": "Always Enabled",
+  "cookie.necessaryDescription":
+    "Essential for navigation, theme preference, and spam protection.",
+  "cookie.analyticsTitle": "Analytics Cookies",
+  "cookie.analyticsDescription":
+    "Help us understand how visitors interact with the website via Google Tag Manager and PostHog.",
+  "cookie.marketingTitle": "Marketing Cookies",
+  "cookie.marketingDescription":
+    "Used only if you opt in to campaign attribution and remarketing.",
+  "cookie.moreInfoTitle": "More information",
+  "cookie.moreInfoDescription":
+    "Review our {privacy} or {contact} with any privacy question.",
   "hero.trustedBy": "Built to work with leading AI & edge ecosystems",
   "pricing.guarantee":
     "All plans include 24/7 support and a 14-day money-back guarantee.",
